@@ -18,6 +18,7 @@ var player2_health := STARTING_HEALTH:
 		player2_health = value
 		_finish_match_if_needed()
 var ball_damage := 1
+var ball_large_damage := 2
 var projectil_damage := 2
 
 var winning_player := 0

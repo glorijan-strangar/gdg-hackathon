@@ -96,8 +96,11 @@ func _on_body_entered(body: Node) -> void:
 		return
 
 	if body == get_node_or_null("../Player"):
-		GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - GlobalGame.ball_damage)
-		_show_hit_damage.call_deferred(body)
+		var damage := GlobalGame.ball_damage
+		if size_factor > GlobalGame.ball_split_scale:
+			damage = GlobalGame.ball_large_damage
+		GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - damage)
+		_show_hit_damage.call_deferred(body, damage)
 		queue_free()
 		return
 
@@ -118,12 +121,12 @@ func _on_body_entered(body: Node) -> void:
 	set_deferred("linear_velocity", Vector2(horizontal_speed, -bounce_speed))
 
 
-func _show_hit_damage(player: Node) -> void:
+func _show_hit_damage(player: Node, damage: int) -> void:
 	if not is_instance_valid(player):
 		return
 
 	var damage_label := Label.new()
-	damage_label.text = "-%d" % GlobalGame.ball_damage
+	damage_label.text = "-%d" % damage
 	damage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	damage_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	damage_label.position = Vector2(-40, -105)
