@@ -1,0 +1,36 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/player_dash_sprite_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="Atlas_prepare"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 623, 630)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_push_off"]
+atlas = ExtResource("1_sheet")
+region = Rect2(624, 0, 623, 630)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_dash"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 631, 623, 630)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_brake"]
+atlas = ExtResource("1_sheet")
+region = Rect2(624, 631, 623, 630)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [
+{"duration": 1.0, "texture": SubResource("Atlas_prepare")},
+{"duration": 1.0, "texture": SubResource("Atlas_push_off")},
+{"duration": 1.0, "texture": SubResource("Atlas_dash")},
+{"duration": 1.0, "texture": SubResource("Atlas_brake")}
+],
+"loop": false,
+"name": &"dash",
+"speed": 16.0
+}]

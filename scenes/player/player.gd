@@ -42,8 +42,16 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left1", "move_right1")
 	if direction:
 		velocity.x = direction * SPEED * dash_multiplier
+		if direction == 1:
+			$AnimatedSprite2D.play("walking_right")
+			$AnimatedSprite2D.flip_h = false
+		elif direction == -1:
+			$AnimatedSprite2D.flip_h = true
+			$AnimatedSprite2D.play("walking_right")
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+		if not $AnimatedSprite2D.is_playing():
+			$AnimatedSprite2D.play("default")
 	
 	if dash_multiplier > 1:
 		dash_multiplier -= GlobalGame.dash_time
@@ -55,9 +63,11 @@ func _physics_process(delta: float) -> void:
 		Signals.spawn_projectile.emit(global_position)
 		can_shoot = false
 		shoot_timer.start()
+		$AnimatedSprite2D.play("shooting")
 	
 	if Input.is_action_just_pressed("dash1") and can_dash:
 		set_invincibility(true)
+		$AnimatedSprite2D.play("dash")
 		dash_multiplier = 3
 		can_dash = false
 		dash_timer.start()
@@ -68,6 +78,8 @@ func set_invincibility(status):
 	if status:
 		modulate.a = 0.5
 		is_invincible = true
+		$AnimatedSprite2D.play("dash")
 	else:
 		modulate.a = 1
 		is_invincible = false
+		#$AnimatedSprite2D.play("dash")
