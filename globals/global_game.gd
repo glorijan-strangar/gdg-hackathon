@@ -32,7 +32,7 @@ var ceiling_player_move_speed := 300.0
 # Ceiling aim
 var ball_aim_sweep_period := 4.0
 var ball_aim_sweep_angle_degrees := 65.0
-var ball_aim_arrow_length := 104.0
+var ball_aim_arrow_length := 160.0
 
 # Ball
 var ball_launch_speed := 760.0

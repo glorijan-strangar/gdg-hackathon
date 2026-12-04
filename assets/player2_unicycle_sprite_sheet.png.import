@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgpaakcfa51jh"
-path="res://.godot/imported/arena_background.png-5e7d7ffe10423eaab05ee1142ab6f480.ctex"
+uid="uid://dvkcubo8ds2po"
+path="res://.godot/imported/player2_unicycle_sprite_sheet.png-8f29151507cba751a80ce1ffce5ab021.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/arena_background.png"
-dest_files=["res://.godot/imported/arena_background.png-5e7d7ffe10423eaab05ee1142ab6f480.ctex"]
+source_file="res://assets/player2_unicycle_sprite_sheet.png"
+dest_files=["res://.godot/imported/player2_unicycle_sprite_sheet.png-8f29151507cba751a80ce1ffce5ab021.ctex"]
 
 [params]
 

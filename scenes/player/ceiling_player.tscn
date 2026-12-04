@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d1w5ccem33kle" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="Script" uid="uid://drs5tjrytm0fc" path="res://scenes/player/ceiling_player.gd" id="2_ceiling"]
+[ext_resource type="SpriteFrames" path="res://assets/player2_unicycle_red_balloon_frames.tres" id="3_unicycle"]
 
 [node name="CeilingPlayer" unique_id=1023049145 instance=ExtResource("1_player")]
 scale = Vector2(0.5, 0.5)
@@ -14,4 +15,10 @@ show_behind_parent = true
 flip_v = true
 
 [node name="AnimatedSprite2D" parent="." index="4" unique_id=762717844]
-modulate = Color(0, 1, 0, 1)
+show_behind_parent = true
+position = Vector2(0, 34)
+scale = Vector2(1, 1)
+sprite_frames = ExtResource("3_unicycle")
+animation = &"default"
+frame = 0
+frame_progress = 0.0

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxfvku3exmb6c"
-path="res://.godot/imported/arena_rope.png-32fa2dd479797d4f19da5b3e6c5956ec.ctex"
+uid="uid://c27gj7km6mw50"
+path="res://.godot/imported/player2_unicycle_red_balloon.png-e3267b4711a147495c497ebe4c268b20.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/arena_rope.png"
-dest_files=["res://.godot/imported/arena_rope.png-32fa2dd479797d4f19da5b3e6c5956ec.ctex"]
+source_file="res://assets/player2_unicycle_red_balloon.png"
+dest_files=["res://.godot/imported/player2_unicycle_red_balloon.png-e3267b4711a147495c497ebe4c268b20.ctex"]
 
 [params]
 

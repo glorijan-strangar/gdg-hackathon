@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dq02ut7efd7hr"
-path="res://.godot/imported/arena_towers.png-3490e542c28a072cc5fe3a4edf1e55f7.ctex"
+uid="uid://bfnnsp576jiag"
+path="res://.godot/imported/arena_grass_path.png-d8c4171fa412c830b8dcdd98be9dfe2d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/arena_towers.png"
-dest_files=["res://.godot/imported/arena_towers.png-3490e542c28a072cc5fe3a4edf1e55f7.ctex"]
+source_file="res://assets/arena_grass_path.png"
+dest_files=["res://.godot/imported/arena_grass_path.png-d8c4171fa412c830b8dcdd98be9dfe2d.ctex"]
 
 [params]
 

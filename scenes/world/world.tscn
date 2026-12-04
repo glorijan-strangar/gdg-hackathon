@@ -3,10 +3,14 @@
 [ext_resource type="Script" uid="uid://c82k4ur5rcj0i" path="res://scenes/world/world.gd" id="1_6m72w"]
 [ext_resource type="PackedScene" uid="uid://d1w5ccem33kle" path="res://scenes/player/player.tscn" id="2_1fp7r"]
 [ext_resource type="Texture2D" uid="uid://chmq0bgdldt0o" path="res://assets/icons/black_square.svg" id="2_6m72w"]
+[ext_resource type="Texture2D" uid="uid://bfnnsp576jiag" path="res://assets/arena_grass_path.png" id="3_1yooq"]
 [ext_resource type="Texture2D" uid="uid://536ocygefvho" path="res://assets/arena_character_style_background.png" id="3_bq33v"]
-[ext_resource type="PackedScene" path="res://scenes/player/ceiling_player.tscn" id="4_6m72w"]
+[ext_resource type="PackedScene" uid="uid://delxgb2lmw1qw" path="res://scenes/player/ceiling_player.tscn" id="4_6m72w"]
 [ext_resource type="Texture2D" uid="uid://b7jk7bh7h5xxx" path="res://assets/arena_rope_cartoon.png" id="4_bq33v"]
+[ext_resource type="Texture2D" uid="uid://cfjrxf4dnevl8" path="res://assets/arena_sky.png" id="4_gb53w"]
 [ext_resource type="Texture2D" uid="uid://df73hbirfc5ek" path="res://assets/arena_character_style_towers.png" id="5_j2gmx"]
+[ext_resource type="Texture2D" uid="uid://ch0dytyitrsf3" path="res://assets/arena_window_clouds.png" id="6_5qq27"]
+[ext_resource type="Texture2D" uid="uid://boswggvb3yu7b" path="res://assets/arena_window_tree.png" id="7_dlabj"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lpuao"]
 
@@ -65,18 +69,38 @@ modulate = Color(0, 0, 0, 1)
 scale = Vector2(20, 1)
 texture = ExtResource("2_6m72w")
 
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=154322695]
+position = Vector2(103.00001, -212)
+scale = Vector2(1.6806169, 1.2979215)
+texture = ExtResource("3_1yooq")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1180388215]
+position = Vector2(-7, -891.25006)
+scale = Vector2(1.522577, 1.5167435)
+texture = ExtResource("4_gb53w")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1758458934]
-position = Vector2(-2, -452)
-scale = Vector2(1.079295, 1.0993072)
+position = Vector2(1.5000675, -447)
+scale = Vector2(1.0831498, 1.1108544)
 texture = ExtResource("3_bq33v")
 
+[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=1999576759]
+position = Vector2(488, -419)
+scale = Vector2(0.30183414, 0.30701748)
+texture = ExtResource("6_5qq27")
+
+[node name="Sprite2D7" type="Sprite2D" parent="." unique_id=1771973389]
+position = Vector2(-515, -422.99994)
+scale = Vector2(0.28807816, 0.3032297)
+texture = ExtResource("7_dlabj")
+
 [node name="Sprite2D3" type="Sprite2D" parent="." unique_id=942545886]
-position = Vector2(-13.000001, -775)
-scale = Vector2(0.9198895, 0.7790055)
+position = Vector2(-3, -749)
+scale = Vector2(0.9258748, 0.7790055)
 texture = ExtResource("4_bq33v")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2132049930]
-position = Vector2(-3.0000439, -531.5)
+position = Vector2(-6, -505)
 scale = Vector2(1.4779736, 1.2852194)
 texture = ExtResource("5_j2gmx")
 
