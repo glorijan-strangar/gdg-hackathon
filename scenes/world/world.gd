@@ -1,5 +1,7 @@
 extends Node2D
 
+const BALL_SCENE := preload("res://scenes/ball/ball.tscn")
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -8,8 +10,17 @@ func _ready() -> void:
 		p.set_xy(pos.x, pos.y)
 		add_child(p)
 	)
+	
+	Signals.ball_fired.connect(_on_ceiling_player_ball_fired)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_ceiling_player_ball_fired(spawn_position: Vector2, direction: Vector2) -> void:
+	var ball := BALL_SCENE.instantiate() as RigidBody2D
+	ball.position = to_local(spawn_position)
+	var ball_shape := ball.get_node("CollisionShape2D").shape as CircleShape2D
+	var left_edge := to_local($leftWall/CollisionShape2D.global_position).x
+	var right_edge := to_local($rightWall/CollisionShape2D.global_position).x
+	ball.position.x = clampf(ball.position.x, left_edge + ball_shape.radius, right_edge - ball_shape.radius)
+	ball.add_collision_exception_with($CeilingPlayer)
+	ball.linear_velocity = direction * GlobalGame.ball_launch_speed
+	add_child(ball)

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://d3vnnnd2fe8u"]
 
 [ext_resource type="Script" uid="uid://c82k4ur5rcj0i" path="res://scenes/world/world.gd" id="1_6m72w"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_sl2e5"]
 [ext_resource type="PackedScene" uid="uid://d1w5ccem33kle" path="res://scenes/player/player.tscn" id="2_1fp7r"]
-[ext_resource type="PackedScene" uid="uid://duc7fboo8raui" path="res://scenes/ball/ball.tscn" id="3_1fp7r"]
+[ext_resource type="Texture2D" uid="uid://chmq0bgdldt0o" path="res://assets/icons/black_square.svg" id="2_6m72w"]
+[ext_resource type="PackedScene" uid="uid://bd3sdbkbhknq0" path="res://scenes/player/ceiling_player.tscn" id="4_6m72w"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lpuao"]
 
@@ -17,11 +17,23 @@ shape = SubResource("WorldBoundaryShape2D_lpuao")
 
 [node name="Sprite2D" type="Sprite2D" parent="floor" unique_id=1335187067]
 modulate = Color(0, 0, 0, 1)
-scale = Vector2(6.265625, 0.296875)
-texture = ExtResource("1_sl2e5")
+scale = Vector2(45, 1)
+texture = ExtResource("2_6m72w")
+
+[node name="floor2" type="StaticBody2D" parent="." unique_id=1992200190 groups=["ceiling"]]
+position = Vector2(0, -900)
+rotation = 3.1415927
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor2" unique_id=1036161283]
+shape = SubResource("WorldBoundaryShape2D_lpuao")
+
+[node name="Sprite2D" type="Sprite2D" parent="floor2" unique_id=726752399]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(45, 1)
+texture = ExtResource("2_6m72w")
 
 [node name="leftWall" type="StaticBody2D" parent="." unique_id=191614379]
-position = Vector2(-800, -383)
+position = Vector2(-950, -450)
 rotation = 1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="leftWall" unique_id=1814567391]
@@ -29,11 +41,11 @@ shape = SubResource("WorldBoundaryShape2D_lpuao")
 
 [node name="Sprite2D" type="Sprite2D" parent="leftWall" unique_id=710725061]
 modulate = Color(0, 0, 0, 1)
-scale = Vector2(6.265625, 0.296875)
-texture = ExtResource("1_sl2e5")
+scale = Vector2(20, 1)
+texture = ExtResource("2_6m72w")
 
 [node name="rightWall" type="StaticBody2D" parent="." unique_id=803226754]
-position = Vector2(800, -386)
+position = Vector2(950, -450)
 rotation = -1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="rightWall" unique_id=2053434676]
@@ -41,15 +53,15 @@ shape = SubResource("WorldBoundaryShape2D_lpuao")
 
 [node name="Sprite2D" type="Sprite2D" parent="rightWall" unique_id=570942484]
 modulate = Color(0, 0, 0, 1)
-scale = Vector2(6.265625, 0.296875)
-texture = ExtResource("1_sl2e5")
+scale = Vector2(20, 1)
+texture = ExtResource("2_6m72w")
 
 [node name="Player" parent="." unique_id=313823242 instance=ExtResource("2_1fp7r")]
 position = Vector2(8, -195)
 
-[node name="Ball" parent="." unique_id=1802927604 instance=ExtResource("3_1fp7r")]
-position = Vector2(265, -205)
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2106818043]
 position = Vector2(0, -410)
 zoom = Vector2(0.6, 0.6)
+
+[node name="CeilingPlayer" parent="." unique_id=1598858974 instance=ExtResource("4_6m72w")]
+position = Vector2(0, -769)
