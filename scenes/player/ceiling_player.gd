@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@onready var starting_health := maxi(GlobalGame.player2_health, 1)
+
 @onready var shoot_timer = $ShootTimer
 
 var sweep_phase := 0.0
@@ -41,3 +43,17 @@ func _draw() -> void:
 		PackedVector2Array([tip, arrow_base + half_width, arrow_base - half_width]),
 		arrow_color
 	)
+	_draw_health_bar()
+
+
+func _draw_health_bar() -> void:
+	var health_ratio := clampf(float(GlobalGame.player2_health) / starting_health, 0.0, 1.0)
+	var bar := Rect2(-44, -84, 88, 12)
+	draw_rect(bar, Color("#22242b"))
+
+	var colors := [Color("#e74c3c"), Color("#f39c12"), Color("#f1d648"), Color("#41c76a")]
+	var color_index := maxi(ceili(health_ratio * colors.size()) - 1, 0)
+	var fill := bar.grow(-2)
+	fill.size.x *= health_ratio
+	if fill.size.x > 0.0:
+		draw_rect(fill, colors[color_index])
