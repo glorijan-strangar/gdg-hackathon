@@ -1,10 +1,16 @@
 extends CharacterBody2D
 
-signal ball_fired(spawn_position: Vector2, direction: Vector2)
+@onready var shoot_timer = $ShootTimer
 
 var sweep_phase := 0.0
 var aim_direction := Vector2.DOWN
 var shot_cooldown_remaining := 0.0
+
+func _ready() -> void:
+	pass
+	#shoot_timer.timeout.connect(func():
+		#
+	#)
 
 
 func _physics_process(delta: float) -> void:
@@ -17,7 +23,7 @@ func _physics_process(delta: float) -> void:
 	if is_zero_approx(shot_cooldown_remaining) and Input.is_action_just_pressed("shoot2"):
 		shot_cooldown_remaining = GlobalGame.ball_shot_cooldown
 		var spawn_position := global_position + aim_direction * GlobalGame.ball_spawn_distance
-		ball_fired.emit(spawn_position, aim_direction)
+		Signals.ball_fired.emit(spawn_position, aim_direction)
 
 	sweep_phase = fposmod(sweep_phase + delta * TAU / GlobalGame.ball_aim_sweep_period, TAU)
 	var sweep_angle := deg_to_rad(GlobalGame.ball_aim_sweep_angle_degrees)

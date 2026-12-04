@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
+	var direction := Input.get_axis("move_left1", "move_right1")
 	if direction:
 		velocity.x = direction * SPEED * dash_multiplier
 	else:
@@ -50,7 +50,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		set_invincibility(false)
 	
-	if Input.is_action_just_pressed("shoot") and can_shoot:
+	if Input.is_action_just_pressed("shoot1") and can_shoot:
 		Signals.spawn_projectile.emit(global_position)
 		can_shoot = false
 		shoot_timer.start()
