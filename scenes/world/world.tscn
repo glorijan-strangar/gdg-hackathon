@@ -3,16 +3,17 @@
 [ext_resource type="Script" uid="uid://c82k4ur5rcj0i" path="res://scenes/world/world.gd" id="1_6m72w"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_sl2e5"]
 [ext_resource type="PackedScene" uid="uid://d1w5ccem33kle" path="res://scenes/player/player.tscn" id="2_1fp7r"]
-[ext_resource type="PackedScene" uid="uid://duc7fboo8raui" path="res://scenes/ball/ball.tscn" id="3_1fp7r"]
+[ext_resource type="PackedScene" path="res://scenes/player/ceiling_player.tscn" id="3_ceiling"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lpuao"]
 
 [node name="World" type="Node2D" unique_id=149384274]
 script = ExtResource("1_6m72w")
 
-[node name="floor" type="StaticBody2D" parent="." unique_id=1338312466]
+[node name="floor" type="StaticBody2D" parent="." unique_id=1338312466 groups=["floor"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=295299485]
+position = Vector2(0, -19)
 shape = SubResource("WorldBoundaryShape2D_lpuao")
 
 [node name="Sprite2D" type="Sprite2D" parent="floor" unique_id=1335187067]
@@ -37,6 +38,7 @@ position = Vector2(-800, -383)
 rotation = 1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="leftWall" unique_id=1814567391]
+position = Vector2(0, -19)
 shape = SubResource("WorldBoundaryShape2D_lpuao")
 
 [node name="Sprite2D" type="Sprite2D" parent="leftWall" unique_id=710725061]
@@ -49,6 +51,7 @@ position = Vector2(800, -386)
 rotation = -1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="rightWall" unique_id=2053434676]
+position = Vector2(0, -19)
 shape = SubResource("WorldBoundaryShape2D_lpuao")
 
 [node name="Sprite2D" type="Sprite2D" parent="rightWall" unique_id=570942484]
@@ -56,12 +59,14 @@ modulate = Color(0, 0, 0, 1)
 scale = Vector2(6.265625, 0.296875)
 texture = ExtResource("1_sl2e5")
 
-[node name="Player" parent="." unique_id=313823242 instance=ExtResource("2_1fp7r")]
+[node name="Player" parent="." unique_id=313823242 groups=["ball_target"] instance=ExtResource("2_1fp7r")]
 position = Vector2(8, -195)
 
-[node name="Ball" parent="." unique_id=1802927604 instance=ExtResource("3_1fp7r")]
-position = Vector2(265, -205)
+[node name="CeilingPlayer" parent="." unique_id=1532528134 instance=ExtResource("3_ceiling")]
+position = Vector2(0, -737)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2106818043]
 position = Vector2(0, -410)
 zoom = Vector2(0.6, 0.6)
+
+[connection signal="ball_fired" from="CeilingPlayer" to="." method="_on_ceiling_player_ball_fired"]

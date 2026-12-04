@@ -1,0 +1,37 @@
+extends CharacterBody2D
+
+signal ball_fired(spawn_position: Vector2, direction: Vector2)
+
+var sweep_phase := 0.0
+var aim_direction := Vector2.DOWN
+var shot_cooldown_remaining := 0.0
+
+
+func _physics_process(delta: float) -> void:
+	var speed := GlobalGame.ceiling_player_move_speed
+	velocity.x = Input.get_axis("move_left2", "move_right2") * speed
+	velocity.y = -speed
+	move_and_slide()
+
+	shot_cooldown_remaining = move_toward(shot_cooldown_remaining, 0.0, delta)
+	if is_zero_approx(shot_cooldown_remaining) and Input.is_action_just_pressed("shoot2"):
+		shot_cooldown_remaining = GlobalGame.ball_shot_cooldown
+		var spawn_position := global_position + aim_direction * GlobalGame.ball_spawn_distance
+		ball_fired.emit(spawn_position, aim_direction)
+
+	sweep_phase = fposmod(sweep_phase + delta * TAU / GlobalGame.ball_aim_sweep_period, TAU)
+	var sweep_angle := deg_to_rad(GlobalGame.ball_aim_sweep_angle_degrees)
+	aim_direction = Vector2.DOWN.rotated(-sin(sweep_phase) * sweep_angle)
+	queue_redraw()
+
+
+func _draw() -> void:
+	var tip := aim_direction * GlobalGame.ball_aim_arrow_length
+	var arrow_base := tip - aim_direction * 20.0
+	var half_width := aim_direction.orthogonal() * 11.0
+	var arrow_color := Color("#ffe477")
+	draw_line(Vector2.ZERO, arrow_base, arrow_color, 5.0, true)
+	draw_colored_polygon(
+		PackedVector2Array([tip, arrow_base + half_width, arrow_base - half_width]),
+		arrow_color
+	)
