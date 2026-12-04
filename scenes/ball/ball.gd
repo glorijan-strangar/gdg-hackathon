@@ -5,11 +5,18 @@ var size_factor := 1.0
 func _ready() -> void:
 	add_to_group("balls")
 
+	var size_multiplier := GlobalGame.ball_large_size_multiplier
+	if size_factor <= GlobalGame.ball_min_size:
+		size_multiplier = GlobalGame.ball_small_size_multiplier
+	elif size_factor <= GlobalGame.ball_split_scale:
+		size_multiplier = GlobalGame.ball_medium_size_multiplier
+	var physical_size_factor := size_factor * size_multiplier
+
 	var shape_copy := $CollisionShape2D.shape.duplicate() as CircleShape2D
-	shape_copy.radius = GlobalGame.ball_base_radius * size_factor
+	shape_copy.radius = GlobalGame.ball_base_radius * physical_size_factor
 	$CollisionShape2D.shape = shape_copy
 
-	$Sprite2D.scale = GlobalGame.ball_base_sprite_scale * size_factor
+	$Sprite2D.scale = GlobalGame.ball_base_sprite_scale * physical_size_factor
 
 
 func set_size_factor(new_size: float) -> void:
@@ -20,6 +27,7 @@ func split() -> void:
 		queue_free()
 		return
 
+	_play_split_pop.call_deferred()
 	var new_size := size_factor * GlobalGame.ball_split_scale
 
 	for direction in [Vector2(-1, -1), Vector2(1, -1)]:
@@ -38,6 +46,41 @@ func split() -> void:
 
 	queue_free()
 
+
+func _play_split_pop() -> void:
+	var burst := CPUParticles2D.new()
+	burst.name = "BallSplitPop"
+	burst.position = position
+	burst.z_index = 2
+	burst.emitting = false
+	burst.one_shot = true
+	burst.explosiveness = 1.0
+	burst.amount = 12
+	burst.lifetime = 0.24
+	burst.spread = 180.0
+	burst.gravity = Vector2(0, 110)
+	burst.initial_velocity_min = 145.0
+	burst.initial_velocity_max = 245.0
+	burst.scale_amount_min = 3.0
+	burst.scale_amount_max = 6.0
+	burst.color_ramp = Gradient.new()
+	burst.color_ramp.colors = PackedColorArray([Color("#ffd3cc"), Color("#ff574900")])
+	burst.finished.connect(burst.queue_free)
+
+	var ring := Line2D.new()
+	ring.width = 3.0
+	ring.default_color = Color("#ffc2ab")
+	ring.antialiased = true
+	ring.closed = true
+	for point in range(24):
+		ring.add_point(Vector2.from_angle(TAU * point / 24.0) * 24.0)
+	burst.add_child(ring)
+	get_parent().add_child(burst)
+	burst.emitting = true
+
+	var tween := ring.create_tween().set_parallel()
+	tween.tween_property(ring, "scale", Vector2(2, 2), 0.17)
+	tween.tween_property(ring, "modulate:a", 0.0, 0.17)
 
 
 func _enter_tree() -> void:
@@ -63,7 +106,15 @@ func _on_body_entered(body: Node) -> void:
 
 	var horizontal_limit := GlobalGame.ball_max_bounce_horizontal_speed
 	var horizontal_speed := clampf(linear_velocity.x, -horizontal_limit, horizontal_limit)
-	var bounce_speed := sqrt(2.0 * get_gravity().y * GlobalGame.ball_floor_bounce_height)
+	var bounce_height := GlobalGame.ball_large_floor_bounce_height
+	if size_factor <= GlobalGame.ball_min_size:
+		bounce_height = GlobalGame.ball_small_floor_bounce_height
+	elif size_factor <= GlobalGame.ball_split_scale:
+		bounce_height = GlobalGame.ball_medium_floor_bounce_height
+
+	var ball_shape := $CollisionShape2D.shape as CircleShape2D
+	var vertical_rise := maxf(0.0, bounce_height - 2.0 * ball_shape.radius)
+	var bounce_speed := sqrt(2.0 * get_gravity().y * vertical_rise)
 	set_deferred("linear_velocity", Vector2(horizontal_speed, -bounce_speed))
 
 
