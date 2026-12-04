@@ -16,11 +16,103 @@ func _ready() -> void:
 
 func _on_ceiling_player_ball_fired(spawn_position: Vector2, direction: Vector2) -> void:
 	var ball := BALL_SCENE.instantiate() as RigidBody2D
+	var is_medium := randf() < GlobalGame.ball_medium_shot_chance
+	if is_medium:
+		ball.set_size_factor(GlobalGame.ball_split_scale)
+
 	ball.position = to_local(spawn_position)
-	var ball_shape := ball.get_node("CollisionShape2D").shape as CircleShape2D
+	var radius := GlobalGame.ball_base_radius * GlobalGame.ball_large_size_multiplier
+	if is_medium:
+		radius = GlobalGame.ball_base_radius * GlobalGame.ball_split_scale * GlobalGame.ball_medium_size_multiplier
 	var left_edge := to_local($leftWall/CollisionShape2D.global_position).x
 	var right_edge := to_local($rightWall/CollisionShape2D.global_position).x
-	ball.position.x = clampf(ball.position.x, left_edge + ball_shape.radius, right_edge - ball_shape.radius)
+	ball.position.x = clampf(ball.position.x, left_edge + radius, right_edge - radius)
 	ball.add_collision_exception_with($CeilingPlayer)
 	ball.linear_velocity = direction * GlobalGame.ball_launch_speed
 	add_child(ball)
+
+	if not is_medium:
+		_play_large_ball_launch_effect(ball.position, direction)
+		_add_large_ball_fire_trail(ball)
+
+
+func _add_large_ball_fire_trail(ball: RigidBody2D) -> void:
+	var embers := CPUParticles2D.new()
+	embers.name = "Embers"
+	embers.local_coords = false
+	embers.amount = 24
+	embers.lifetime = 0.28
+	embers.lifetime_randomness = 0.45
+	embers.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	embers.emission_sphere_radius = 27.0
+	embers.spread = 180.0
+	embers.gravity = Vector2(0, -65)
+	embers.initial_velocity_min = 35.0
+	embers.initial_velocity_max = 100.0
+	embers.scale_amount_min = 2.0
+	embers.scale_amount_max = 5.0
+	embers.color_ramp = Gradient.new()
+	embers.color_ramp.colors = PackedColorArray([Color("#ffd479e6"), Color("#ff572600")])
+	embers.z_index = 1
+	ball.add_child(embers)
+
+	var smoke_texture := GradientTexture2D.new()
+	smoke_texture.width = 34
+	smoke_texture.height = 34
+	smoke_texture.fill = GradientTexture2D.FILL_RADIAL
+	smoke_texture.fill_from = Vector2(0.5, 0.5)
+	smoke_texture.fill_to = Vector2(1.0, 0.5)
+	smoke_texture.gradient = Gradient.new()
+	smoke_texture.gradient.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0)])
+
+	var smoke := CPUParticles2D.new()
+	smoke.name = "Smoke"
+	smoke.local_coords = false
+	smoke.texture = smoke_texture
+	smoke.amount = 12
+	smoke.lifetime = 0.55
+	smoke.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	smoke.emission_sphere_radius = 15.0
+	smoke.direction = Vector2.UP
+	smoke.spread = 45.0
+	smoke.gravity = Vector2(0, -36)
+	smoke.initial_velocity_min = 10.0
+	smoke.initial_velocity_max = 32.0
+	smoke.scale_amount_min = 0.55
+	smoke.scale_amount_max = 1.15
+	smoke.color_ramp = Gradient.new()
+	smoke.color_ramp.colors = PackedColorArray([Color("#66595170"), Color("#66595100")])
+	smoke.z_index = -1
+	ball.add_child(smoke)
+
+
+func _play_large_ball_launch_effect(launch_position: Vector2, direction: Vector2) -> void:
+	var burst := CPUParticles2D.new()
+	burst.position = launch_position
+	burst.emitting = false
+	burst.one_shot = true
+	burst.amount = 14
+	burst.lifetime = 0.25
+	burst.explosiveness = 1.0
+	burst.direction = direction
+	burst.spread = 135.0
+	burst.gravity = Vector2.ZERO
+	burst.initial_velocity_min = 145.0
+	burst.initial_velocity_max = 260.0
+	burst.scale_amount_min = 3.0
+	burst.scale_amount_max = 6.0
+	var fade := Gradient.new()
+	fade.colors = PackedColorArray([Color("#ffda9166"), Color("#ff8c4000")])
+	burst.color_ramp = fade
+	burst.z_index = 1
+	burst.finished.connect(burst.queue_free)
+	add_child(burst)
+	burst.emitting = true
+
+	var camera := $Camera2D as Camera2D
+	var rest_offset := camera.offset
+	var shake_offset := direction * GlobalGame.ball_large_launch_shake_strength
+	var shake := create_tween()
+	shake.tween_property(camera, "offset", rest_offset - shake_offset, 0.035)
+	shake.tween_property(camera, "offset", rest_offset + shake_offset * 0.5, 0.045)
+	shake.tween_property(camera, "offset", rest_offset, 0.1)

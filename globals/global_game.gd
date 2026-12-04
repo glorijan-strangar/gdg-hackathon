@@ -24,9 +24,17 @@ var ball_aim_arrow_length := 104.0
 # Ball
 var ball_launch_speed := 760.0
 var ball_spawn_distance := 76.0
-var ball_shot_cooldown := 3.0
-var ball_floor_bounce_height := 300.0 # Vertical rise in pixels from the point of contact.
+var ball_shot_cooldown := 5.0
+var ball_medium_shot_chance := 0.7
+var ball_large_launch_shake_strength := 28.0
+# Bounce targets measured from the floor to the top of the ball.
+var ball_large_floor_bounce_height := 500.0
+var ball_medium_floor_bounce_height := 400.0
+var ball_small_floor_bounce_height := 325.0
 var ball_max_bounce_horizontal_speed := 240.0
+var ball_large_size_multiplier := 1.06
+var ball_medium_size_multiplier := 1.6016
+var ball_small_size_multiplier := 2.812
 
 var ball_split_scale := 0.5
 var ball_min_size := 0.25
