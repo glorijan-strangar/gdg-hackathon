@@ -33,4 +33,5 @@ func _on_ceiling_player_ball_fired(spawn_position: Vector2, direction: Vector2) 
 	add_child(ball)
 
 func spawn_power_up(pos, power_up_type):
-	pass
+	var p = Scenes.power_up.instantiate()
+	power_up_type.set_type(power_up_type)
