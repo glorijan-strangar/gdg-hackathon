@@ -17,3 +17,7 @@ var ball_shot_cooldown := 3.0
 var ball_floor_bounce_height := 380.0 # Vertical rise in pixels from the point of contact.
 var ball_max_bounce_horizontal_speed := 240.0
 var ball_max_floor_bounces := 4
+var ball_split_scale := 0.5
+var ball_min_size := 0.25
+var ball_base_radius := 50
+var ball_base_sprite_scale := Vector2(0.6, 0.6)

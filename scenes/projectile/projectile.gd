@@ -3,6 +3,7 @@ extends Area2D
 var x = 0
 var y = 0
 var can_move = false
+var spent := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,11 +14,7 @@ func _ready() -> void:
 	global_position.y = y
 	$CollisionShape2D2.shape = RectangleShape2D.new()
 	
-	body_entered.connect(func(body):
-		if body.is_in_group("ceiling"):
-			queue_free()
-	)
-
+	body_entered.connect(_on_body_entered)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -32,3 +29,16 @@ func _process(delta: float) -> void:
 func set_xy(new_x, new_y):
 	x = new_x
 	y = new_y
+	
+	
+func _on_body_entered(body: Node2D) -> void:
+	if spent:
+		return
+
+	if body.is_in_group("ceiling"):
+		spent = true
+		queue_free()
+	elif body.is_in_group("balls"):
+		spent = true
+		body.call("split")
+		queue_free()
