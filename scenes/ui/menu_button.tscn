@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://lrcvgf8bvc3y"]
+
+[ext_resource type="Script" uid="uid://ddx2abc8id53c" path="res://scenes/ui/menu_button.gd" id="1_65sc8"]
+[ext_resource type="FontFile" uid="uid://bthrtqkf4wqa0" path="res://assets/fonts/Blackbold.ttf" id="1_x83m7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14o44"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.827451, 0.25490198, 0.25882354, 1)
+border_width_left = 3
+border_width_top = 8
+border_color = Color(0.8784314, 0.33333334, 0.33333334, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0.25, 0.06, 0.12, 0.85)
+shadow_size = 4
+shadow_offset = Vector2(2, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4wm8l"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.6901961, 0.17254902, 0.20784314, 1)
+border_width_left = 3
+border_width_top = 8
+border_color = Color(0.8784314, 0.33333334, 0.33333334, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+shadow_color = Color(0.25, 0.06, 0.12, 0.85)
+shadow_size = 4
+shadow_offset = Vector2(2, 5)
+
+[node name="MenuButton" type="Button" unique_id=1212638292]
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("1_x83m7")
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxFlat_14o44")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4wm8l")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4wm8l")
+text = "BUTTON"
+script = ExtResource("1_65sc8")
