@@ -6,6 +6,11 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_e66aj"]
 radius = 341.99936
 
+[sub_resource type="Gradient" id="Gradient_2dulq"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2dulq"]
+
 [node name="Projectile" type="Area2D" unique_id=1235989032]
 script = ExtResource("1_2dulq")
 
@@ -18,3 +23,10 @@ scale = Vector2(0.046874996, 0.046874996)
 shape = SubResource("CircleShape2D_e66aj")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=651949187]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 3.0
+gradient = SubResource("Gradient_2dulq")
+texture_mode = 2
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=267166611]
+shape = SubResource("RectangleShape2D_2dulq")

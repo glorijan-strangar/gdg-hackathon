@@ -20,6 +20,18 @@ modulate = Color(0, 0, 0, 1)
 scale = Vector2(6.265625, 0.296875)
 texture = ExtResource("1_sl2e5")
 
+[node name="floor2" type="StaticBody2D" parent="." unique_id=1992200190 groups=["ceiling"]]
+position = Vector2(0, -800)
+rotation = 3.1415927
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor2" unique_id=1036161283]
+shape = SubResource("WorldBoundaryShape2D_lpuao")
+
+[node name="Sprite2D" type="Sprite2D" parent="floor2" unique_id=726752399]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(6.265625, 0.296875)
+texture = ExtResource("1_sl2e5")
+
 [node name="leftWall" type="StaticBody2D" parent="." unique_id=191614379]
 position = Vector2(-800, -383)
 rotation = 1.5707964
