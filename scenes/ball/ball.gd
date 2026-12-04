@@ -49,7 +49,12 @@ func _enter_tree() -> void:
 
 
 func _on_body_entered(body: Node) -> void:
+	if is_queued_for_deletion():
+		return
+
 	if body == get_node_or_null("../Player"):
+		GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - GlobalGame.ball_damage)
+		_show_hit_damage.call_deferred(body)
 		queue_free()
 		return
 
@@ -60,3 +65,26 @@ func _on_body_entered(body: Node) -> void:
 	var horizontal_speed := clampf(linear_velocity.x, -horizontal_limit, horizontal_limit)
 	var bounce_speed := sqrt(2.0 * get_gravity().y * GlobalGame.ball_floor_bounce_height)
 	set_deferred("linear_velocity", Vector2(horizontal_speed, -bounce_speed))
+
+
+func _show_hit_damage(player: Node) -> void:
+	if not is_instance_valid(player):
+		return
+
+	var damage_label := Label.new()
+	damage_label.text = "-%d" % GlobalGame.ball_damage
+	damage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	damage_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	damage_label.position = Vector2(-40, -105)
+	damage_label.size.x = 80
+	damage_label.z_index = 2
+	damage_label.add_theme_color_override("font_color", Color("#ff4d55"))
+	damage_label.add_theme_color_override("font_outline_color", Color("#291117"))
+	damage_label.add_theme_constant_override("outline_size", 5)
+	damage_label.add_theme_font_size_override("font_size", 34)
+	player.add_child(damage_label)
+
+	var tween := damage_label.create_tween().set_parallel()
+	tween.tween_property(damage_label, "position:y", -145.0, 0.85)
+	tween.tween_property(damage_label, "modulate:a", 0.0, 0.35).set_delay(0.5)
+	tween.chain().tween_callback(damage_label.queue_free)

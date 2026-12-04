@@ -35,8 +35,11 @@ func _on_body_entered(body: Node2D) -> void:
 	if spent:
 		return
 	
-	if body.is_in_group("ceiling"):
+	var hit_ceiling_player := body == get_node_or_null("../CeilingPlayer")
+	if hit_ceiling_player or body.is_in_group("ceiling"):
 		spent = true
+		if hit_ceiling_player:
+			GlobalGame.player2_health = maxi(0, GlobalGame.player2_health - GlobalGame.projectil_damage)
 		Signals.projectile_despawned.emit()
 		queue_free()
 	elif body.is_in_group("ball"):
