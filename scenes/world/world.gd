@@ -10,6 +10,8 @@ func _ready() -> void:
 		p.set_xy(pos.x, pos.y)
 		add_child(p)
 	)
+	
+	Signals.ball_fired.connect(_on_ceiling_player_ball_fired)
 
 
 func _on_ceiling_player_ball_fired(spawn_position: Vector2, direction: Vector2) -> void:

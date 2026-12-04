@@ -13,7 +13,7 @@ func _ready() -> void:
 	global_position.x = x
 	global_position.y = y
 	$CollisionShape2D2.shape = RectangleShape2D.new()
-	
+
 	body_entered.connect(_on_body_entered)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -22,9 +22,9 @@ func _process(delta: float) -> void:
 		position.y -= GlobalGame.projectile_speed
 		#$Line2D.get_point_position(1).y += 1
 		#print($Line2D.get_point_position(1))
-		$Line2D.set_point_position(1, Vector2($Line2D.get_point_position(1).x, $Line2D.get_point_position(1).y + 4))
-		$CollisionShape2D2.shape.size.y += 4
-		$CollisionShape2D2.position.y += 2
+		$Line2D.set_point_position(1, Vector2($Line2D.get_point_position(1).x, $Line2D.get_point_position(1).y + GlobalGame.projectile_speed))
+		$CollisionShape2D2.shape.size.y += GlobalGame.projectile_speed
+		$CollisionShape2D2.position.y += GlobalGame.projectile_speed / 2
 
 func set_xy(new_x, new_y):
 	x = new_x
@@ -37,6 +37,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 	if body.is_in_group("ceiling"):
 		spent = true
+		Signals.projectile_despawned.emit()
 		queue_free()
 	elif body.is_in_group("balls"):
 		spent = true
