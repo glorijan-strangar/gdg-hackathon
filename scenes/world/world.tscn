@@ -60,7 +60,8 @@ texture = ExtResource("1_sl2e5")
 position = Vector2(8, -195)
 
 [node name="Ball" parent="." unique_id=1802927604 instance=ExtResource("3_1fp7r")]
-position = Vector2(265, -205)
+position = Vector2(-1, -612)
+scale = Vector2(3.2818077, 3.2818077)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2106818043]
 position = Vector2(0, -410)
