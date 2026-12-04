@@ -39,14 +39,15 @@ func _physics_process(delta: float) -> void:
 
 func _draw() -> void:
 	var tip := aim_direction * GlobalGame.ball_aim_arrow_length
-	var arrow_base := tip - aim_direction * 20.0
-	var half_width := aim_direction.orthogonal() * 11.0
+	var arrow_base := tip - aim_direction * 28.0
+	var half_width := aim_direction.orthogonal() * 16.0
 	var arrow_color := Color("#ffe477")
-	draw_line(Vector2.ZERO, arrow_base, arrow_color, 5.0, true)
-	draw_colored_polygon(
-		PackedVector2Array([tip, arrow_base + half_width, arrow_base - half_width]),
-		arrow_color
-	)
+	var outline_color := Color("#241b14")
+	var arrow_head := PackedVector2Array([tip, arrow_base + half_width, arrow_base - half_width])
+	draw_polyline(PackedVector2Array([arrow_head[0], arrow_head[1], arrow_head[2], arrow_head[0]]), outline_color, 6.0, true)
+	draw_line(Vector2.ZERO, arrow_base, outline_color, 15.0, true)
+	draw_line(Vector2.ZERO, arrow_base, arrow_color, 9.0, true)
+	draw_colored_polygon(arrow_head, arrow_color)
 	_draw_shot_cooldown()
 	if is_instance_valid(arena_ceiling):
 		var top_origin := to_local(arena_ceiling.global_position) + Vector2(-210, -46)
