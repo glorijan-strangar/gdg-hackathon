@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chmq0bgdldt0o"
-path="res://.godot/imported/black_square.svg-39ccc3523a18912073a901780c999f88.ctex"
+uid="uid://bf4bjdw3a4yt6"
+path="res://.godot/imported/heal.svg-b86668368d26cf3a59978411cada4d86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://svg/black_square.svg"
-dest_files=["res://.godot/imported/black_square.svg-39ccc3523a18912073a901780c999f88.ctex"]
+source_file="res://assets/icons/heal.svg"
+dest_files=["res://.godot/imported/heal.svg-b86668368d26cf3a59978411cada4d86.ctex"]
 
 [params]
 

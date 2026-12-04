@@ -5,6 +5,13 @@ const BALL_SCENE := preload("res://scenes/ball/ball.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Signals.projectile_despawned.connect(func(pos):
+		var rand = randi_range(1, 100)
+		
+		if rand <= GlobalGame.power_up_chance:
+			var type = GlobalGame.power_ups.pick_random()
+			spawn_power_up(pos, type)
+	)
 	Signals.spawn_projectile.connect(func(pos):
 		var p = Scenes.projectile.instantiate()
 		p.set_xy(pos.x, pos.y)
@@ -116,3 +123,6 @@ func _play_large_ball_launch_effect(launch_position: Vector2, direction: Vector2
 	shake.tween_property(camera, "offset", rest_offset - shake_offset, 0.035)
 	shake.tween_property(camera, "offset", rest_offset + shake_offset * 0.5, 0.045)
 	shake.tween_property(camera, "offset", rest_offset, 0.1)
+
+func spawn_power_up(pos, power_up_type):
+	pass
