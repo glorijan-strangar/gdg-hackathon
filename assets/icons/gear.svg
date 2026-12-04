@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="20.312067mm"
+   height="19.969721mm"
+   viewBox="0 0 20.312067 19.969721"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="gear.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="7.3176234"
+     inkscape:cx="802.99295"
+     inkscape:cy="503.92044"
+     inkscape:window-width="1920"
+     inkscape:window-height="1006"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="20.312067"
+       height="19.969721"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-200.08149,-120.21857)">
+    <path
+       id="path8"
+       style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#c8c8c8;fill-opacity:1;stroke:#000000;stroke-linejoin:bevel;stroke-opacity:1;enable-background:accumulate;stop-color:#000000"
+       d="m 208.28961,120.71821 -0.93534,2.87115 -2.74247,-1.26763 -2.99982,3.48609 1.65985,2.52388 -2.69906,1.35341 0.85525,4.51755 3.00601,0.27544 -0.6227,2.95279 4.0659,2.15077 2.09032,-2.17971 1.91978,2.32802 4.21472,-1.83813 -0.40204,-2.99206 3.01946,-0.0486 1.19114,-4.44366 -2.58951,-1.55081 1.8433,-2.39261 -2.73007,-3.699 -2.82825,1.05885 -0.72088,-2.93367 z m 1.9482,6.66471 a 2.8202462,2.8202462 0 0 1 2.81999,2.8205 2.8202462,2.8202462 0 0 1 -2.81999,2.8205 2.8202462,2.8202462 0 0 1 -2.8205,-2.8205 2.8202462,2.8202462 0 0 1 2.8205,-2.8205 z"
+       inkscape:export-filename="gear.svg"
+       inkscape:export-xdpi="96.338615"
+       inkscape:export-ydpi="96.338615" />
+  </g>
+</svg>
