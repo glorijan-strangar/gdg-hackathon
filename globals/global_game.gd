@@ -6,17 +6,23 @@ var power_up_chance = 100   # should be 20
 var health_power_up_gain = 5
 
 # Health and damage
-var max_health = 10
-var player1_health := 10:
+const STARTING_HEALTH := 10
+
+var max_health = STARTING_HEALTH
+var player1_health := STARTING_HEALTH:
 	set(value):
 		player1_health = value
-		_quit_if_match_over()
-var player2_health := 10:
+		_finish_match_if_needed()
+var player2_health := STARTING_HEALTH:
 	set(value):
 		player2_health = value
-		_quit_if_match_over()
+		_finish_match_if_needed()
 var ball_damage := 1
 var projectil_damage := 2
+
+var winning_player := 0
+var match_duration_seconds := 0
+var _match_started_at_msec := -1
 
 # Players and harpoon
 var floor_player_move_speed := 300.0
@@ -54,10 +60,20 @@ var dash_time = 0.05
 var dash_cooldown = 3
 
 
-func _ready() -> void:
-	_quit_if_match_over()
+func start_match() -> void:
+	_match_started_at_msec = -1
+	player1_health = max_health
+	player2_health = max_health
+	winning_player = 0
+	match_duration_seconds = 0
+	_match_started_at_msec = Time.get_ticks_msec()
 
 
-func _quit_if_match_over() -> void:
-	if is_inside_tree() and (player1_health <= 0 or player2_health <= 0):
-		get_tree().quit()
+func _finish_match_if_needed() -> void:
+	if _match_started_at_msec < 0 or (player1_health > 0 and player2_health > 0):
+		return
+
+	winning_player = 2 if player1_health <= 0 else 1
+	match_duration_seconds = floori((Time.get_ticks_msec() - _match_started_at_msec) / 1000.0)
+	_match_started_at_msec = -1
+	get_tree().change_scene_to_file.call_deferred("res://scenes/ui/game_over.tscn")
