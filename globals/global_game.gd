@@ -11,7 +11,7 @@ var ball_aim_sweep_angle_degrees := 65.0
 var ball_aim_arrow_length := 104.0
 
 # Ball
-var ball_launch_speed := 800.0
+var ball_launch_speed := 760.0
 var ball_spawn_distance := 76.0
 var ball_shot_cooldown := 3.0
 var ball_floor_bounce_height := 380.0 # Vertical rise in pixels from the point of contact.
