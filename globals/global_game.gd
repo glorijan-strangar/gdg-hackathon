@@ -1,5 +1,8 @@
 extends Node
 
+var power_ups = ["heal"]
+var power_up_chance = 0.2
+
 # Health and damage
 var player1_health := 10
 var player2_health := 10
