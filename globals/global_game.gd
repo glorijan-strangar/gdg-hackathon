@@ -1,9 +1,10 @@
 extends Node
 
+<<<<<<< HEAD
 # Players and harpoon
 var floor_player_move_speed := 300.0
 var ceiling_player_move_speed := 300.0
-var projectile_speed := 4.0
+#var projectile_speed := 4.0
 
 # Ceiling aim
 var ball_aim_sweep_period := 4.0
@@ -17,3 +18,9 @@ var ball_shot_cooldown := 3.0
 var ball_floor_bounce_height := 380.0 # Vertical rise in pixels from the point of contact.
 var ball_max_bounce_horizontal_speed := 240.0
 var ball_max_floor_bounces := 4
+=======
+var projectile_speed = 8
+var shoot_timer_time = 2
+var dash_time = 0.05
+var dash_cooldown = 3
+>>>>>>> 5b25fbede5b2cdafa7fee6422b4eb43a5dc9b7fa

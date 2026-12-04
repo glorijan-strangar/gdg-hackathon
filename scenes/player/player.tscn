@@ -15,3 +15,10 @@ texture = ExtResource("2_gmlin")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=803546919]
 position = Vector2(0, 1)
 shape = SubResource("CircleShape2D_e66aj")
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=100153380]
+wait_time = 0.5
+one_shot = true
+
+[node name="DashTimer" type="Timer" parent="." unique_id=1495486241]
+one_shot = true
