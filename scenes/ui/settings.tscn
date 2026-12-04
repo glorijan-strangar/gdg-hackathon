@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://lrcvgf8bvc3y" path="res://scenes/ui/menu_button.tscn" id="2_button"]
 [ext_resource type="FontFile" uid="uid://bthrtqkf4wqa0" path="res://assets/fonts/Blackbold.ttf" id="3_font"]
 [ext_resource type="Script" uid="uid://cgx8dq2kj53q1" path="res://scenes/ui/title.gd" id="4_title"]
+[ext_resource type="Texture2D" path="res://assets/icons/x.svg" id="5_close"]
 
 [node name="Settings" type="Control" unique_id=537774705]
 layout_mode = 3
@@ -60,3 +61,20 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 30
 toggle_mode = true
 text = "MUSIC"
+
+[node name="CloseButton" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 72.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_close")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="CloseButton" to="." method="_on_back_pressed"]
