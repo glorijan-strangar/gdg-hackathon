@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://2vd0o0esfqj4"]
+
+[ext_resource type="Script" uid="uid://iir2x82oj0wt" path="res://scenes/ui/settings.gd" id="1_settings"]
+[ext_resource type="PackedScene" uid="uid://lrcvgf8bvc3y" path="res://scenes/ui/menu_button.tscn" id="2_button"]
+[ext_resource type="FontFile" uid="uid://bthrtqkf4wqa0" path="res://assets/fonts/Blackbold.ttf" id="3_font"]
+[ext_resource type="Script" uid="uid://cgx8dq2kj53q1" path="res://scenes/ui/title.gd" id="4_title"]
+
+[node name="Settings" type="Control" unique_id=537774705]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1700812756]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.2
+anchor_right = 0.5
+anchor_bottom = 0.2
+offset_left = -213.0
+offset_right = 213.0
+offset_bottom = 245.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1163955304]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=511170392]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.9372549, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 64
+text = "SETTINGS"
+horizontal_alignment = 1
+script = ExtResource("4_title")
+
+[node name="AudioButtons" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1463586569]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 18
+
+[node name="SoundEffectsButton" parent="CenterContainer/VBoxContainer/AudioButtons" unique_id=481472890 instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+toggle_mode = true
+text = "SOUND EFFECTS"
+
+[node name="MusicButton" parent="CenterContainer/VBoxContainer/AudioButtons" unique_id=861527392 instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+toggle_mode = true
+text = "MUSIC"
