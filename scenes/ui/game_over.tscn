@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://bthrtqkf4wqa0" path="res://assets/fonts/Blackbold.ttf" id="3_title_font"]
 [ext_resource type="Script" uid="uid://cgx8dq2kj53q1" path="res://scenes/ui/title.gd" id="4_title"]
 [ext_resource type="FontFile" uid="uid://mylj6nrm53h6" path="res://assets/fonts/FredokaOne-Regular.ttf" id="5_details_font"]
+[ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="6_bubble_pile"]
 
 [node name="GameOver" type="Control" unique_id=8921304]
 layout_mode = 3
@@ -14,6 +15,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_game_over")
+
+[node name="BubblePile" parent="." instance=ExtResource("6_bubble_pile")]
+layout_mode = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1108890297]
 layout_mode = 1
