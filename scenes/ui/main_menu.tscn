@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://bthrtqkf4wqa0" path="res://assets/fonts/Blackbold.ttf" id="2_m1kxf"]
 [ext_resource type="Script" uid="uid://cc5v2cowpnrbr" path="res://scenes/ui/main_menu.gd" id="2_main_menu"]
 [ext_resource type="Script" uid="uid://cgx8dq2kj53q1" path="res://scenes/ui/title.gd" id="3_title"]
+[ext_resource type="Script" uid="uid://bw7nwl68k1af2" path="res://scenes/ui/credits_label.gd" id="4_credits"]
 
 [node name="MainMenu" type="Control" unique_id=1350572383]
 layout_mode = 3
@@ -38,7 +39,7 @@ theme_override_constants/outline_size = 4
 theme_override_constants/shadow_outline_size = 10
 theme_override_fonts/font = ExtResource("2_m1kxf")
 theme_override_font_sizes/font_size = 64
-text = "MAIN MENU"
+text = "BUBBLE MAYHEM"
 script = ExtResource("3_title")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1995035640]
@@ -56,3 +57,21 @@ custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "SHOP"
+
+[node name="Label" type="Label" parent="." unique_id=851048950]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_font_sizes/font_size = 24
+text = "CREDITS"
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("4_credits")
