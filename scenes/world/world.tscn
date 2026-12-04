@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://c82k4ur5rcj0i" path="res://scenes/world/world.gd" id="1_6m72w"]
 [ext_resource type="PackedScene" uid="uid://d1w5ccem33kle" path="res://scenes/player/player.tscn" id="2_1fp7r"]
 [ext_resource type="Texture2D" uid="uid://chmq0bgdldt0o" path="res://assets/icons/black_square.svg" id="2_6m72w"]
-[ext_resource type="PackedScene" uid="uid://bd3sdbkbhknq0" path="res://scenes/player/ceiling_player.tscn" id="4_6m72w"]
+[ext_resource type="Texture2D" uid="uid://bgcynxaahgfuw" path="res://assets/arena_background_small_bricks.png" id="2_t5ptc"]
+[ext_resource type="Texture2D" uid="uid://ck7xrm1du14xw" path="res://assets/arena_towers_cartoon.png" id="3_t5ptc"]
+[ext_resource type="PackedScene" path="res://scenes/player/ceiling_player.tscn" id="4_6m72w"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lpuao"]
 
@@ -62,12 +64,22 @@ modulate = Color(0, 0, 0, 1)
 scale = Vector2(20, 1)
 texture = ExtResource("2_6m72w")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1758458934]
+position = Vector2(-2, -452)
+scale = Vector2(1.079295, 1.0993072)
+texture = ExtResource("2_t5ptc")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2132049930]
+position = Vector2(-3.0000439, -531.5)
+scale = Vector2(1.4779736, 1.2852194)
+texture = ExtResource("3_t5ptc")
+
 [node name="Player" parent="." unique_id=313823242 instance=ExtResource("2_1fp7r")]
 position = Vector2(8, -195)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2106818043]
-position = Vector2(0, -410)
-zoom = Vector2(0.6, 0.6)
+position = Vector2(-10, -450)
+zoom = Vector2(0.5, 0.4)
 
 [node name="CeilingPlayer" parent="." unique_id=1598858974 instance=ExtResource("4_6m72w")]
 position = Vector2(0, -769)
