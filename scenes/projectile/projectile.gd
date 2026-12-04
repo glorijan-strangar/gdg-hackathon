@@ -34,12 +34,12 @@ func set_xy(new_x, new_y):
 func _on_body_entered(body: Node2D) -> void:
 	if spent:
 		return
-
+	
 	if body.is_in_group("ceiling"):
 		spent = true
 		Signals.projectile_despawned.emit()
 		queue_free()
-	elif body.is_in_group("balls"):
+	elif body.is_in_group("ball"):
 		spent = true
-		body.call("split")
+		body.split()
 		queue_free()

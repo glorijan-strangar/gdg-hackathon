@@ -9,7 +9,6 @@ var size_factor := 1.0
 func _ready() -> void:
 	add_to_group("balls")
 
-	# Napravi poseban oblik sudara za ovu loptu.
 	var shape_copy := $CollisionShape2D.shape.duplicate() as CircleShape2D
 	shape_copy.radius = GlobalGame.ball_base_radius * size_factor
 	$CollisionShape2D.shape = shape_copy
@@ -36,7 +35,8 @@ func split() -> void:
 		var ceiling_player := get_parent().get_node("CeilingPlayer") as PhysicsBody2D
 		new_ball.add_collision_exception_with(ceiling_player)
 
-		get_parent().add_child(new_ball)
+		#get_parent().add_child(new_ball)
+		get_parent().call_deferred("add_child", new_ball)
 		new_ball.global_position = global_position + Vector2(
 		direction.x * GlobalGame.ball_base_radius * size_factor,0)
 
