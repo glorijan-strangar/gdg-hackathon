@@ -1,6 +1,9 @@
 extends CharacterBody2D
 
-@onready var starting_health := maxi(GlobalGame.player2_health, 1)
+@onready var player1_starting_health := maxi(GlobalGame.player1_health, 1)
+@onready var player2_starting_health := maxi(GlobalGame.player2_health, 1)
+@onready var arena_ceiling := get_node_or_null("../floor2") as Node2D
+@onready var arena_floor := get_node_or_null("../floor") as Node2D
 
 @onready var shoot_timer = $ShootTimer
 
@@ -43,17 +46,28 @@ func _draw() -> void:
 		PackedVector2Array([tip, arrow_base + half_width, arrow_base - half_width]),
 		arrow_color
 	)
-	_draw_health_bar()
+	if is_instance_valid(arena_ceiling):
+		var top_origin := to_local(arena_ceiling.global_position) + Vector2(-210, -46)
+		_draw_health_bar(top_origin, GlobalGame.player2_health, player2_starting_health)
+	if is_instance_valid(arena_floor):
+		var bottom_origin := to_local(arena_floor.global_position) + Vector2(-210, 26)
+		_draw_health_bar(bottom_origin, GlobalGame.player1_health, player1_starting_health)
 
 
-func _draw_health_bar() -> void:
-	var health_ratio := clampf(float(GlobalGame.player2_health) / starting_health, 0.0, 1.0)
-	var bar := Rect2(-44, -84, 88, 12)
-	draw_rect(bar, Color("#22242b"))
-
+func _draw_health_bar(bar_origin: Vector2, health: int, starting_health: int) -> void:
+	var health_ratio := clampf(float(health) / starting_health, 0.0, 1.0)
 	var colors := [Color("#e74c3c"), Color("#f39c12"), Color("#f1d648"), Color("#41c76a")]
 	var color_index := maxi(ceili(health_ratio * colors.size()) - 1, 0)
-	var fill := bar.grow(-2)
-	fill.size.x *= health_ratio
-	if fill.size.x > 0.0:
-		draw_rect(fill, colors[color_index])
+	var segment_count := 10
+	var filled_segments := health_ratio * segment_count
+	var bar := Rect2(bar_origin, Vector2(420, 20))
+	draw_rect(bar.grow(1), Color("#596472"))
+	draw_rect(bar, Color("#161922"))
+
+	for index in range(segment_count):
+		var segment := Rect2(bar_origin + Vector2(5 + index * 41, 4), Vector2(37, 12))
+		draw_rect(segment, Color("#303645"))
+		var fill_ratio := clampf(filled_segments - index, 0.0, 1.0)
+		if fill_ratio > 0.0:
+			segment.size.x *= fill_ratio
+			draw_rect(segment, colors[color_index])
