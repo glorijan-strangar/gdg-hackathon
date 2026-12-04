@@ -99,9 +99,11 @@ func _on_body_entered(body: Node) -> void:
 		var damage := GlobalGame.ball_damage
 		if size_factor > GlobalGame.ball_split_scale:
 			damage = GlobalGame.ball_large_damage
-		GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - damage)
-		_show_hit_damage.call_deferred(body, damage)
-		queue_free()
+		if "is_invincible" in body:
+			if not body.is_invincible:
+				GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - damage)
+				_show_hit_damage.call_deferred(body, damage)
+				queue_free()
 		return
 
 	if body != get_node_or_null("../floor"):

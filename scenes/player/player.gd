@@ -78,8 +78,10 @@ func set_invincibility(status):
 	if status:
 		modulate.a = 0.5
 		is_invincible = true
+		set_collision_layer_value(1, false)
 		$AnimatedSprite2D.play("dash")
 	else:
 		modulate.a = 1
 		is_invincible = false
+		set_collision_layer_value(1, true)
 		#$AnimatedSprite2D.play("dash")
