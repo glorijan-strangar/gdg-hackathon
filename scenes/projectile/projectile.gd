@@ -40,10 +40,10 @@ func _on_body_entered(body: Node2D) -> void:
 		spent = true
 		if hit_ceiling_player:
 			GlobalGame.player2_health = maxi(0, GlobalGame.player2_health - GlobalGame.projectil_damage)
-		Signals.projectile_despawned.emit()
+		Signals.projectile_despawned.emit(global_position)
 		queue_free()
 	elif body.is_in_group("ball"):
 		spent = true
-		Signals.projectile_despawned.emit()
+		Signals.projectile_despawned.emit(global_position)
 		body.split()
 		queue_free()
