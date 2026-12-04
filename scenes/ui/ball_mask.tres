@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[sub_resource type="Shader" id="Shader_ball_mask"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec3 sprite_color = texture(TEXTURE, UV).rgb;
+	float white_mark = smoothstep(0.55, 0.85, min(sprite_color.r, min(sprite_color.g, sprite_color.b)));
+	COLOR.a *= 1.0 - white_mark;
+}"
+
+[resource]
+shader = SubResource("Shader_ball_mask")
