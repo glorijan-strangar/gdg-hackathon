@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scenes/player/ceiling_player.gd" id="2_ceiling"]
+
+[node name="CeilingPlayer" instance=ExtResource("1_player")]
+up_direction = Vector2(0, 1)
+script = ExtResource("2_ceiling")
+
+[node name="Sprite2D" parent="." index="0"]
+self_modulate = Color(1, 0.65, 0.45, 1)
+show_behind_parent = true
+flip_v = true
