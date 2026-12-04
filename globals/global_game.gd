@@ -3,7 +3,10 @@ extends Node
 var power_ups = ["heal"]
 var power_up_chance = 100   # should be 20
 
+var health_power_up_gain = 5
+
 # Health and damage
+var max_health = 10
 var player1_health := 10:
 	set(value):
 		player1_health = value

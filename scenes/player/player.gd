@@ -15,7 +15,8 @@ var is_invincible = false
 var can_shoot = true
 
 func _ready() -> void:
-	Signals.projectile_despawned.connect(func():
+	add_to_group("player1")
+	Signals.projectile_despawned.connect(func(pos):
 		can_shoot = true
 	)
 	dash_timer.wait_time = GlobalGame.dash_cooldown
