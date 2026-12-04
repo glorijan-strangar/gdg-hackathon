@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://bw7nwl68k1af2" path="res://scenes/ui/credits_label.gd" id="4_credits"]
 [ext_resource type="FontFile" uid="uid://mylj6nrm53h6" path="res://assets/fonts/FredokaOne-Regular.ttf" id="5_uhagc"]
 [ext_resource type="Texture2D" uid="uid://bcwisusnm300f" path="res://assets/icons/gear.svg" id="7_btxxm"]
+[ext_resource type="Texture2D" path="res://assets/ball.png" id="8_logo_ball"]
+[ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="9_bubble_pile"]
+[ext_resource type="Material" path="res://scenes/ui/ball_mask.tres" id="10_ball_mask"]
 
 [node name="MainMenu" type="Control" unique_id=1350572383]
 layout_mode = 3
@@ -17,6 +20,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_main_menu")
 metadata/_edit_horizontal_guides_ = [-298.0]
+
+[node name="BubblePile" parent="." instance=ExtResource("9_bubble_pile")]
+layout_mode = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1850555814]
 layout_mode = 1
@@ -38,6 +44,19 @@ theme_override_constants/separation = 24
 custom_minimum_size = Vector2(360, 178)
 layout_mode = 2
 mouse_filter = 2
+
+[node name="LogoBall" type="TextureRect" parent="CenterContainer/VBoxContainer/TitleGroup"]
+material = ExtResource("10_ball_mask")
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -195.0
+offset_top = -16.0
+offset_right = -105.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("8_logo_ball")
+expand_mode = 1
 
 [node name="Bubble" type="Label" parent="CenterContainer/VBoxContainer/TitleGroup" unique_id=73138543]
 layout_mode = 1
