@@ -2,6 +2,9 @@ extends Node2D
 
 const BALL_SCENE := preload("res://scenes/ball/ball.tscn")
 
+func _enter_tree() -> void:
+	GlobalGame.start_match()
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

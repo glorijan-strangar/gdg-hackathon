@@ -9,6 +9,7 @@ func _ready() -> void:
 
 	var normal := get_theme_stylebox("normal").duplicate() as StyleBoxFlat
 	normal.bg_color = GlobalUI.BUTTON_COLOR
+	normal.border_color = GlobalUI.BUTTON_HIGHLIGHT_COLOR
 	add_theme_stylebox_override("normal", normal)
 
 	var hover := normal.duplicate() as StyleBoxFlat
@@ -17,6 +18,8 @@ func _ready() -> void:
 
 	var pressed := normal.duplicate() as StyleBoxFlat
 	pressed.bg_color = GlobalUI.BUTTON_HOVER_COLOR
+	pressed.shadow_size = 2
+	pressed.shadow_offset = Vector2(1, 2)
 	add_theme_stylebox_override("pressed", pressed)
 	add_theme_stylebox_override("hover_pressed", pressed)
 
