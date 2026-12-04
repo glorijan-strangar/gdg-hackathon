@@ -27,6 +27,7 @@ corner_radius_bottom_left = 3
 corner_detail = 5
 
 [node name="MenuButton" type="Button" unique_id=1212638292]
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 0
