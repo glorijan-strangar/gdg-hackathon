@@ -1,6 +1,12 @@
 extends Button
 
+var hover_tween: Tween
+@onready var resting_scale := scale
+
 func _ready() -> void:
+	mouse_entered.connect(_animate_hover.bind(true))
+	mouse_exited.connect(_animate_hover.bind(false))
+
 	var normal := get_theme_stylebox("normal").duplicate() as StyleBoxFlat
 	normal.bg_color = GlobalUI.BUTTON_COLOR
 	add_theme_stylebox_override("normal", normal)
@@ -18,3 +24,16 @@ func _ready() -> void:
 	add_theme_color_override("font_hover_color", GlobalUI.SECONDARY_COLOR)
 	add_theme_color_override("font_pressed_color", GlobalUI.TEXT_COLOR)
 	add_theme_color_override("font_hover_pressed_color", GlobalUI.SECONDARY_COLOR)
+
+func _animate_hover(is_hovered_now: bool) -> void:
+	if hover_tween and hover_tween.is_running():
+		hover_tween.kill()
+
+	pivot_offset = size * 0.5
+	hover_tween = create_tween()
+	if is_hovered_now:
+		hover_tween.tween_property(self, "scale", resting_scale * 1.05, 0.30) \
+			.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	else:
+		hover_tween.tween_property(self, "scale", resting_scale, 0.18) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

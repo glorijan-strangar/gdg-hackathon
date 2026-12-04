@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cc5v2cowpnrbr" path="res://scenes/ui/main_menu.gd" id="2_main_menu"]
 [ext_resource type="Script" uid="uid://cgx8dq2kj53q1" path="res://scenes/ui/title.gd" id="3_title"]
 [ext_resource type="Script" uid="uid://bw7nwl68k1af2" path="res://scenes/ui/credits_label.gd" id="4_credits"]
+[ext_resource type="FontFile" uid="uid://mylj6nrm53h6" path="res://assets/fonts/FredokaOne-Regular.ttf" id="5_uhagc"]
 
 [node name="MainMenu" type="Control" unique_id=1350572383]
 layout_mode = 3
@@ -58,7 +59,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "SHOP"
 
-[node name="Label" type="Label" parent="." unique_id=851048950]
+[node name="Credits" type="Label" parent="." unique_id=851048950]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -70,7 +71,8 @@ offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 1
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("5_uhagc")
+theme_override_font_sizes/font_size = 18
 text = "CREDITS"
 horizontal_alignment = 1
 vertical_alignment = 2
