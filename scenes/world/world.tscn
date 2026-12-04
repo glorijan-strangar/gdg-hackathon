@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d3vnnnd2fe8u"]
 
+[ext_resource type="Script" uid="uid://c82k4ur5rcj0i" path="res://scenes/world/world.gd" id="1_6m72w"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_sl2e5"]
 [ext_resource type="PackedScene" uid="uid://d1w5ccem33kle" path="res://scenes/player/player.tscn" id="2_1fp7r"]
 [ext_resource type="PackedScene" uid="uid://duc7fboo8raui" path="res://scenes/ball/ball.tscn" id="3_1fp7r"]
@@ -7,6 +8,7 @@
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lpuao"]
 
 [node name="World" type="Node2D" unique_id=149384274]
+script = ExtResource("1_6m72w")
 
 [node name="floor" type="StaticBody2D" parent="." unique_id=1338312466]
 
