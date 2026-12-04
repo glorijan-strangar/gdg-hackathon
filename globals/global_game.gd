@@ -1,5 +1,11 @@
 extends Node
 
+# Health and damage
+var player1_health := 10
+var player2_health := 10
+var ball_damage := 1
+var projectil_damage := 2
+
 # Players and harpoon
 var floor_player_move_speed := 300.0
 var ceiling_player_move_speed := 300.0
