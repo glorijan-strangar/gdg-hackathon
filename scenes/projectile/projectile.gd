@@ -45,5 +45,6 @@ func _on_body_entered(body: Node2D) -> void:
 	elif body.is_in_group("ball"):
 		spent = true
 		Signals.projectile_despawned.emit(global_position)
+		Signals.spawn_power_up.emit(global_position)
 		body.split()
 		queue_free()

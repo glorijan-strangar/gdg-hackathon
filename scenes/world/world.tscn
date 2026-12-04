@@ -3,14 +3,17 @@
 [ext_resource type="Script" uid="uid://c82k4ur5rcj0i" path="res://scenes/world/world.gd" id="1_6m72w"]
 [ext_resource type="PackedScene" uid="uid://d1w5ccem33kle" path="res://scenes/player/player.tscn" id="2_1fp7r"]
 [ext_resource type="Texture2D" uid="uid://chmq0bgdldt0o" path="res://assets/icons/black_square.svg" id="2_6m72w"]
-[ext_resource type="PackedScene" path="res://scenes/player/ceiling_player.tscn" id="4_6m72w"]
+[ext_resource type="PackedScene" uid="uid://bd3sdbkbhknq0" path="res://scenes/player/ceiling_player.tscn" id="4_6m72w"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lpuao"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e66aj"]
+size = Vector2(3500, 20)
 
 [node name="World" type="Node2D" unique_id=149384274]
 script = ExtResource("1_6m72w")
 
-[node name="floor" type="StaticBody2D" parent="." unique_id=1338312466]
+[node name="floor" type="StaticBody2D" parent="." unique_id=1338312466 groups=["floor"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=295299485]
 shape = SubResource("WorldBoundaryShape2D_lpuao")
@@ -19,6 +22,9 @@ shape = SubResource("WorldBoundaryShape2D_lpuao")
 modulate = Color(0, 0, 0, 1)
 scale = Vector2(45, 1)
 texture = ExtResource("2_6m72w")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="floor" unique_id=1957496047]
+shape = SubResource("RectangleShape2D_e66aj")
 
 [node name="floor2" type="StaticBody2D" parent="." unique_id=1992200190 groups=["ceiling"]]
 position = Vector2(0, -900)
