@@ -8,6 +8,11 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="6_bubble_pile"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_poses.tscn" id="menu_poses"]
 
+[ext_resource type="Texture2D" path="res://assets/icons/speaker_on.png" id="speaker_on"]
+[ext_resource type="Texture2D" path="res://assets/icons/music_on.png" id="music_on"]
+
+[ext_resource type="StyleBox" path="res://scenes/ui/menu_panel_style.tres" id="menu_panel"]
+
 [node name="Settings" type="Control" unique_id=537774705]
 layout_mode = 3
 anchors_preset = 15
@@ -53,25 +58,61 @@ text = "SETTINGS"
 horizontal_alignment = 1
 script = ExtResource("4_title")
 
-[node name="AudioButtons" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1463586569]
-custom_minimum_size = Vector2(400, 0)
+[node name="AudioPanel" type="PanelContainer" parent="CenterContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_styles/panel = ExtResource("menu_panel")
+
+[node name="AudioButtons" type="VBoxContainer" parent="CenterContainer/VBoxContainer/AudioPanel" unique_id=1463586569]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="SoundEffectsButton" parent="CenterContainer/VBoxContainer/AudioButtons" unique_id=481472890 instance=ExtResource("2_button")]
+[node name="SoundEffectsRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer/AudioPanel/AudioButtons"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="SoundEffectsButton" parent="CenterContainer/VBoxContainer/AudioPanel/AudioButtons/SoundEffectsRow" unique_id=481472890 instance=ExtResource("2_button")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 toggle_mode = true
 text = "SOUND EFFECTS"
 
-[node name="MusicButton" parent="CenterContainer/VBoxContainer/AudioButtons" unique_id=861527392 instance=ExtResource("2_button")]
+[node name="SoundEffectsIcon" type="TextureRect" parent="CenterContainer/VBoxContainer/AudioPanel/AudioButtons/SoundEffectsRow"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("speaker_on")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MusicRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer/AudioPanel/AudioButtons"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="MusicButton" parent="CenterContainer/VBoxContainer/AudioPanel/AudioButtons/MusicRow" unique_id=861527392 instance=ExtResource("2_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 toggle_mode = true
 text = "MUSIC"
+
+[node name="MusicIcon" type="TextureRect" parent="CenterContainer/VBoxContainer/AudioPanel/AudioButtons/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("music_on")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="CloseButton" type="TextureButton" parent="."]
 layout_mode = 1

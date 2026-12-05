@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btrbv8fu88i6k"
-path="res://.godot/imported/Sound Icon Version 2.png-6e2290d8591562f29618c55548707aa4.ctex"
+uid="uid://cxvlstqlnc23x"
+path="res://.godot/imported/speaker_off.png-d39b4ffb214f5e6585d69e171c63c25f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sound Icon Version 2.png"
-dest_files=["res://.godot/imported/Sound Icon Version 2.png-6e2290d8591562f29618c55548707aa4.ctex"]
+source_file="res://assets/icons/speaker_off.png"
+dest_files=["res://.godot/imported/speaker_off.png-d39b4ffb214f5e6585d69e171c63c25f.ctex"]
 
 [params]
 

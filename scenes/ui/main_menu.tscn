@@ -25,7 +25,7 @@ metadata/_edit_horizontal_guides_ = [-298.0]
 [node name="BubblePile" parent="." unique_id=580501928 instance=ExtResource("9_bubble_pile")]
 layout_mode = 1
 
-[node name="MenuPoses" parent="." instance=ExtResource("menu_poses")]
+[node name="MenuPoses" parent="." unique_id=446883926 instance=ExtResource("menu_poses")]
 layout_mode = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1850555814]

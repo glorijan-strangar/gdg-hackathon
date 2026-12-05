@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dne8jb78e623a"]
 
 [ext_resource type="Texture2D" uid="uid://wc0yux083pt3" path="res://assets/player_2x/menu_pose.png" id="11_menu_pose"]
 [ext_resource type="Texture2D" uid="uid://ctp48235vgqyj" path="res://assets/player_2x/player2_menu_pose.png" id="12_player2_pose"]
 
-[node name="MenuPoses" type="Control"]
+[node name="MenuPoses" type="Control" unique_id=322879918]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

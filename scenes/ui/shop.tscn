@@ -8,21 +8,7 @@
 [ext_resource type="Script" path="res://scenes/ui/title.gd" id="4_title"]
 [ext_resource type="Texture2D" path="res://assets/icons/x.svg" id="5_close"]
 
-[sub_resource type="StyleBoxFlat" id="cards_panel"]
-bg_color = Color(0.47058824, 0.46666667, 0.46666667, 1)
-border_width_top = 5
-border_width_left = 2
-border_width_right = 2
-border_width_bottom = 3
-border_color = Color(0.57, 0.57, 0.57, 1)
-content_margin_left = 20.0
-content_margin_top = 20.0
-content_margin_right = 20.0
-content_margin_bottom = 20.0
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
+[ext_resource type="StyleBox" path="res://scenes/ui/menu_panel_style.tres" id="menu_panel"]
 
 [node name="Looks" type="Control" unique_id=1226991659]
 layout_mode = 3
@@ -74,7 +60,7 @@ size_flags_vertical = 3
 
 [node name="CardsPanel" type="PanelContainer" parent="Layout/Scroll/Center"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("cards_panel")
+theme_override_styles/panel = ExtResource("menu_panel")
 
 [node name="Cards" type="HBoxContainer" parent="Layout/Scroll/Center/CardsPanel"]
 unique_name_in_owner = true
