@@ -5,7 +5,7 @@
 [ext_resource type="SpriteFrames" uid="uid://djr1xw7sv7iw0" path="res://assets/player2_unicycle_red_balloon_frames.tres" id="3_unicycle"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e5nxj"]
-radius = 70.0
+radius = 55.0
 
 [node name="CeilingPlayer" unique_id=1023049145 instance=ExtResource("1_player")]
 up_direction = Vector2(0, 1)
@@ -16,12 +16,12 @@ self_modulate = Color(1, 0.65, 0.45, 1)
 show_behind_parent = true
 flip_v = true
 
-[node name="CollisionShape2D" parent="." index="1" unique_id=803546919]
-shape = SubResource("CircleShape2D_e5nxj")
-
-[node name="AnimatedSprite2D" parent="." index="4" unique_id=762717844]
+[node name="AnimatedSprite2D" parent="." index="3" unique_id=762717844]
 show_behind_parent = true
-position = Vector2(0, 34)
-scale = Vector2(0.5, 0.5)
+position = Vector2(0, -102)
+scale = Vector2(0.225, 0.225)
 sprite_frames = ExtResource("3_unicycle")
-animation = &"default"
+frame_progress = 0.11183588
+
+[node name="CollisionShape2D" parent="." index="8" unique_id=803546919]
+shape = SubResource("CircleShape2D_e5nxj")

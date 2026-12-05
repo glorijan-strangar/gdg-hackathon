@@ -1,5 +1,15 @@
 extends Node
 
+signal player_damaged(player_number: int, health_lost: int)
+signal match_finished(winner: int)
+
+var save_data_path = "user://bubble_vs_trouble.json"
+
+var inventory = {
+	"devil_skins": [],
+	"ball_skins": []
+}
+
 var power_ups = ["heal", "shield"]
 var power_up_chance = 10   # should be 20 or 10
 
@@ -13,15 +23,21 @@ const PLAYER2_HIT_SOUND := preload("res://assets/sounds/getting_hit_player2.mp3"
 var max_health = STARTING_HEALTH
 var player1_health := STARTING_HEALTH:
 	set(value):
-		if value < mini(player1_health, max_health) and _match_started_at_msec >= 0:
-			play_match_sound.call_deferred(PLAYER1_HIT_SOUND)
+		var lost := mini(player1_health, max_health) - maxi(value, 0)
 		player1_health = value
+		if lost > 0:
+			if _match_started_at_msec >= 0:
+				play_match_sound.call_deferred(PLAYER1_HIT_SOUND)
+			player_damaged.emit(1, lost)
 		_finish_match_if_needed()
 var player2_health := STARTING_HEALTH:
 	set(value):
-		if value < mini(player2_health, max_health) and _match_started_at_msec >= 0:
-			play_match_sound.call_deferred(PLAYER2_HIT_SOUND)
+		var lost := mini(player2_health, max_health) - maxi(value, 0)
 		player2_health = value
+		if lost > 0:
+			if _match_started_at_msec >= 0:
+				play_match_sound.call_deferred(PLAYER2_HIT_SOUND)
+			player_damaged.emit(2, lost)
 		_finish_match_if_needed()
 var ball_damage := 1
 var ball_large_damage := 2
@@ -30,6 +46,7 @@ var projectil_damage := 2
 var winning_player := 0
 var match_duration_seconds := 0
 var _match_started_at_msec := -1
+var _paused_at_msec := -1
 
 # Players and harpoon
 var floor_player_move_speed := 300.0
@@ -72,16 +89,18 @@ var shoot_timer_time = 2
 var dash_time = 0.05
 var dash_cooldown = 3
 
-
 @onready var match_sound_player := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
+	load_data()
+	match_sound_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	match_sound_player.bus = &"SFX"
 	match_sound_player.volume_db = -8.0
 	add_child(match_sound_player)
 	var menu_sounds := preload("res://scenes/ui/menu_sounds.gd").new()
 	menu_sounds.name = "MenuSounds"
+	menu_sounds.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(menu_sounds)
 
 
@@ -92,11 +111,22 @@ func play_match_sound(sound: AudioStream) -> void:
 
 func start_match() -> void:
 	_match_started_at_msec = -1
+	_paused_at_msec = -1
 	player1_health = max_health
 	player2_health = max_health
 	winning_player = 0
 	match_duration_seconds = 0
 	_match_started_at_msec = Time.get_ticks_msec()
+
+
+func set_match_paused(value: bool) -> void:
+	if value and _paused_at_msec < 0:
+		_paused_at_msec = Time.get_ticks_msec()
+	elif not value and _paused_at_msec >= 0:
+		if _match_started_at_msec >= 0:
+			_match_started_at_msec += Time.get_ticks_msec() - _paused_at_msec
+		_paused_at_msec = -1
+	get_tree().paused = value
 
 
 func _finish_match_if_needed() -> void:
@@ -106,4 +136,23 @@ func _finish_match_if_needed() -> void:
 	winning_player = 2 if player1_health <= 0 else 1
 	match_duration_seconds = floori((Time.get_ticks_msec() - _match_started_at_msec) / 1000.0)
 	_match_started_at_msec = -1
-	get_tree().change_scene_to_file.call_deferred("res://scenes/ui/game_over.tscn")
+	match_finished.emit(winning_player)
+
+func save_data():
+	var file = FileAccess.open(save_data_path, FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_string(str(inventory))
+	print("ASDASDASD")
+	file.close()
+
+func load_data():
+	var file = FileAccess.open(save_data_path, FileAccess.READ)
+	if not file:
+		save_data()
+		return
+
+	var txt = file.get_as_text()
+	var dict = JSON.parse_string(txt)
+	if dict is Dictionary:
+		inventory.merge(dict, true)

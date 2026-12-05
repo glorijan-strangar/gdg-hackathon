@@ -1,7 +1,7 @@
 extends Node
 
 const SKIN_PRICE_RSD := 198
-const FRONT := preload("res://assets/player_2x/Front.png")
+const FRONT := preload("res://assets/Front.png")
 const BALL := preload("res://assets/ball.png")
 const FLOOR_FRAMES := preload("res://assets/devil_floor_frames.tres")
 const CEILING_FRAMES := preload("res://assets/player2_unicycle_red_balloon_frames.tres")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btrbv8fu88i6k"
-path="res://.godot/imported/Sound Icon Version 2.png-6e2290d8591562f29618c55548707aa4.ctex"
+uid="uid://dj5ipsihjo8c8"
+path="res://.godot/imported/player2_unicycle_red_balloon_1.png-798fa11a88a4caf8014045701e697e13.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sound Icon Version 2.png"
-dest_files=["res://.godot/imported/Sound Icon Version 2.png-6e2290d8591562f29618c55548707aa4.ctex"]
+source_file="res://assets/player2_unicycle_red_balloon_1.png"
+dest_files=["res://.godot/imported/player2_unicycle_red_balloon_1.png-798fa11a88a4caf8014045701e697e13.ctex"]
 
 [params]
 

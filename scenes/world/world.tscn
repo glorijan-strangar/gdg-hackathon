@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://boswggvb3yu7b" path="res://assets/arena_window_tree.png" id="7_dlabj"]
 [ext_resource type="Texture2D" uid="uid://bdrvovs3xqfj1" path="res://assets/arena_carpet.png" id="7_srmg5"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause_menu"]
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lpuao"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e66aj"]
@@ -21,6 +23,8 @@ size = Vector2(3500, 20)
 
 [node name="World" type="Node2D" unique_id=149384274]
 script = ExtResource("1_6m72w")
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause_menu")]
 
 [node name="floor" type="StaticBody2D" parent="." unique_id=1338312466 groups=["floor"]]
 position = Vector2(0, -44)
@@ -37,7 +41,7 @@ texture = ExtResource("2_6m72w")
 shape = SubResource("RectangleShape2D_e66aj")
 
 [node name="floor2" type="StaticBody2D" parent="." unique_id=1992200190 groups=["ceiling"]]
-position = Vector2(0, -900)
+position = Vector2(4, -964)
 rotation = 3.1415927
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="floor2" unique_id=1036161283]
@@ -117,6 +121,7 @@ scale = Vector2(1.4779736, 1.5375289)
 texture = ExtResource("5_j2gmx")
 
 [node name="Player" parent="." unique_id=313823242 instance=ExtResource("2_1fp7r")]
+z_index = 1
 position = Vector2(4, -232)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2106818043]
@@ -124,4 +129,4 @@ position = Vector2(-10, -520)
 zoom = Vector2(0.5, 0.385)
 
 [node name="CeilingPlayer" parent="." unique_id=1598858974 instance=ExtResource("4_6m72w")]
-position = Vector2(-9, -869)
+position = Vector2(0, -1028)

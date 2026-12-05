@@ -35,7 +35,6 @@ func _on_body_entered(body: Node) -> void:
 		elif not body.is_invincible:
 			var damage := GlobalGame.blue_ball_damage
 			GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - damage)
-			_show_hit_damage.call_deferred(body, damage)
 		queue_free()
 	elif body == get_node_or_null("../floor"):
 		_leave_ice.call_deferred(body.position.y)

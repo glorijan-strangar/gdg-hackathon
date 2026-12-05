@@ -37,8 +37,11 @@ func _refresh_actions() -> void:
 	var group := Looks.category
 	for card in cards.get_children():
 		var id := String(card.name)
-		var action: Button = card.get_node("Column/Action")
-		if id == Looks.equipped[group]:
+		var action: Button = card.get_node("Column/Action")		
+		if id in GlobalGame.inventory.get("devil_skins"):
+			action.text = "EQUIP"
+			action.disabled = true
+		elif id == Looks.equipped[group]:
 			action.text = "EQUIPPED"
 			action.disabled = true
 		elif id in Looks.owned[group]:
@@ -73,7 +76,11 @@ func _on_purchase_finished(
 	success: bool,
 	message: String
 ) -> void:
+	print("look id: ",  look_id)
+	if success and not look_id in GlobalGame.inventory['devil_skins']:
+		GlobalGame.inventory['devil_skins'].append(look_id)
 	print(message)
+	GlobalGame.save_data()
 
 	if success and selecting_skin and Looks.category == group:
 		_refresh_actions()

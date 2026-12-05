@@ -21,7 +21,20 @@ const NEAR_RIDGE: Array[Vector2] = [
 	Vector2(1.0, 0.71),
 ]
 
+var wall_shadow := GradientTexture2D.new()
+
 func _ready() -> void:
+	var falloff := Gradient.new()
+	falloff.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	falloff.colors = PackedColorArray([
+		Color(0.24, 0.12, 0.15, 0.5),
+		Color(0.24, 0.12, 0.15, 0.28),
+		Color(0.24, 0.12, 0.15, 0.0),
+	])
+	wall_shadow.gradient = falloff
+	wall_shadow.fill = GradientTexture2D.FILL_RADIAL
+	wall_shadow.fill_from = Vector2(0.5, 0.5)
+	wall_shadow.fill_to = Vector2(1.0, 0.5)
 	resized.connect(queue_redraw)
 
 func _draw() -> void:
@@ -40,6 +53,8 @@ func _draw_ridge(profile: Array[Vector2], ridge_height: float, diameter: float, 
 	var rows := ceili(ridge_height / row_spacing) + 1
 	var random := RandomNumberGenerator.new()
 	random.seed = layout_seed
+	var bubble_bounds: Array[Rect2] = []
+	var bubble_tints := PackedColorArray()
 
 	for row in rows:
 		for column in columns:
@@ -55,7 +70,15 @@ func _draw_ridge(profile: Array[Vector2], ridge_height: float, diameter: float, 
 			var tint := color.darkened(random.randf_range(0.04, 0.22))
 			if y - radius < size.y:
 				var bounds := Rect2(Vector2(x - radius, y - radius), Vector2.ONE * radius * 2.0)
-				draw_texture_rect_region(BALL, bounds, BALL_REGION, tint)
+				bubble_bounds.append(bounds)
+				bubble_tints.append(tint)
+				# Cast down and right, away from the highlight painted on the ball.
+				var shadow_bounds := bounds.grow(radius * 0.36)
+				shadow_bounds.position += Vector2(0.24, 0.34) * radius
+				draw_texture_rect(wall_shadow, shadow_bounds, false)
+
+	for i in bubble_bounds.size():
+		draw_texture_rect_region(BALL, bubble_bounds[i], BALL_REGION, bubble_tints[i])
 
 func _sample_ridge(profile: Array[Vector2], across: float) -> float:
 	for i in range(1, profile.size()):
