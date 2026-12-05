@@ -3,7 +3,7 @@ extends Node
 var power_ups = ["heal"]
 var power_up_chance = 10   # should be 20
 
-var health_power_up_gain = 5
+var health_power_up_gain = 2
 
 # Health and damage
 const STARTING_HEALTH := 10
