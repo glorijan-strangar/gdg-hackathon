@@ -15,6 +15,9 @@ var power_ups = ["heal", "shield"]
 var power_up_chance = 10   # should be 20 or 10
 
 var health_power_up_gain = 2
+var ceiling_heal_spawn_interval := 25.0
+var ceiling_heal_lifetime := 6.0
+var ceiling_heal_blink_duration := 2.0
 
 # Health and damage
 const STARTING_HEALTH := 10
