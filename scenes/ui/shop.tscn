@@ -4,10 +4,9 @@
 [ext_resource type="FontFile" uid="uid://bthrtqkf4wqa0" path="res://assets/fonts/Blackbold.ttf" id="3_font"]
 [ext_resource type="Script" uid="uid://cgx8dq2kj53q1" path="res://scenes/ui/title.gd" id="4_title"]
 [ext_resource type="Texture2D" uid="uid://ciw61wk6h2t30" path="res://assets/icons/x.svg" id="5_close"]
+[ext_resource type="StyleBox" path="res://scenes/ui/menu_panel_style.tres" id="menu_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_poses.tscn" id="menu_poses"]
 [ext_resource type="Script" uid="uid://cc3j8uu2neqoq" path="res://scenes/ui/shop.gd" id="shop"]
-
-[ext_resource type="StyleBox" path="res://scenes/ui/menu_panel_style.tres" id="menu_panel"]
 
 [node name="Looks" type="Control" unique_id=1226991659]
 layout_mode = 3
