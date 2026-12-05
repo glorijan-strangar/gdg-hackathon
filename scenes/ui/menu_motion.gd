@@ -66,10 +66,44 @@ func _drop_title(title: Control, delay: float) -> Tween:
 	drop.tween_callback(title.show)
 	drop.tween_property(title, "position:y", 0.0, 0.18).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	drop.parallel().tween_property(title, "scale", Vector2(1.13, 0.86), 0.18)
-	drop.tween_callback(_on_title_impact)
-	drop.tween_property(title, "scale", Vector2(0.98, 1.04), 0.09).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	drop.tween_property(title, "scale", Vector2.ONE, 0.12).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	_add_title_landing(drop, title)
 	return drop
+
+
+func _slam_title_from_camera(title: Control, delay: float) -> Tween:
+	title.pivot_offset = title.size * 0.5
+	title.position = _title_camera_position(title)
+	title.scale = _title_camera_scale(title)
+	var resting_z := title.z_index
+	title.z_index = 5
+
+	var slam := create_tween()
+	slam.tween_interval(delay)
+	slam.tween_callback(title.show)
+	slam.tween_interval(0.025)
+	slam.tween_property(title, "scale", Vector2.ONE * 1.58, 0.095).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	slam.parallel().tween_property(title, "position", title.position * 0.24, 0.095).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	slam.tween_property(title, "scale", Vector2(1.13, 0.86), 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	slam.parallel().tween_property(title, "position", Vector2.ZERO, 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_add_title_landing(slam, title)
+	slam.tween_callback(title.set_z_index.bind(resting_z))
+	return slam
+
+
+func _title_camera_position(title: Control) -> Vector2:
+	var slot := title.get_parent() as Control
+	return get_viewport_rect().get_center() - slot.global_position - title.pivot_offset
+
+
+func _title_camera_scale(title: Control) -> Vector2:
+	var viewport_ratio := get_viewport_rect().size / title.size
+	return Vector2.ONE * maxf(viewport_ratio.x, viewport_ratio.y) * 1.5
+
+
+func _add_title_landing(motion: Tween, title: Control) -> void:
+	motion.tween_callback(_on_title_impact)
+	motion.tween_property(title, "scale", Vector2(0.98, 1.04), 0.09).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	motion.tween_property(title, "scale", Vector2.ONE, 0.12).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 
 
 func _menu_exit(title: Control, exit_sides: Dictionary[Control, float]) -> Tween:

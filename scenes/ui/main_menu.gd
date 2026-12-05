@@ -35,7 +35,7 @@ func _ready() -> void:
 		return
 	_slide_in(start_button, -26.0, START_SLIDE_TIME)
 	_slide_in(shop_button, 26.0, SHOP_SLIDE_TIME)
-	await _drop_title(title_group, TITLE_DELAY).finished
+	await _slam_title_from_camera(title_group, TITLE_DELAY).finished
 
 	entering = false
 	if next_scene.is_empty():

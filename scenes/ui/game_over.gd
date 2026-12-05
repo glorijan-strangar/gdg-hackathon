@@ -41,7 +41,7 @@ func _ready() -> void:
 	await _stage_menu_entrance(title, slide_sides)
 	if not is_inside_tree():
 		return
-	_drop_title(title, 0.0)
+	_slam_title_from_camera(title, 0.0)
 	_slide_in(%Rematch, -26.0, BUTTON_SLIDE_TIME, 0.25)
 	var back_slide := _slide_in(%BackToMenu, 26.0, BUTTON_SLIDE_TIME, 0.35)
 	_slide_in(%Winner, 14.0, DETAIL_SLIDE_TIME, 0.40, DETAIL_BOUNCE_TIME)
