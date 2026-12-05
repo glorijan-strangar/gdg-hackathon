@@ -73,6 +73,9 @@ func _on_purchase_finished(
 	success: bool,
 	message: String
 ) -> void:
+	print("look id: ",  look_id)
+	if success and not look_id in GlobalGame.inventory['devil_skins']:
+		GlobalGame.inventory['devil_skins'].append(look_id)
 	print(message)
 	GlobalGame.save_data()
 

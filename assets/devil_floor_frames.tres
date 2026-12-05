@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dujiitv7aonsi" path="res://assets/player_2x/player_dash_sprite_sheet.png" id="3_75vfm"]
 [ext_resource type="Texture2D" uid="uid://qqb8xr5ifbjn" path="res://assets/player_2x/player_harpoon_sprite_sheet.png" id="3_gmlin"]
-[ext_resource type="Texture2D" path="res://assets/Back.png" id="4_p47bc"]
+[ext_resource type="Texture2D" uid="uid://d2r25erudr1bq" path="res://assets/Back.png" id="4_p47bc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qek5x"]
 atlas = ExtResource("3_75vfm")
