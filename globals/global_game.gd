@@ -37,7 +37,7 @@ var ball_aim_arrow_length := 160.0
 # Ball
 var ball_launch_speed := 760.0
 var ball_spawn_distance := 76.0
-var ball_shot_cooldown := 5.0
+var ball_shot_cooldown := 4.0
 var ball_medium_shot_chance := 0.7
 var ball_large_launch_shake_strength := 28.0
 # Bounce targets measured from the floor to the top of the ball.
@@ -55,7 +55,7 @@ var ball_base_radius := 50
 var ball_base_sprite_scale := Vector2(0.6, 0.6)
 
 
-var projectile_speed = 12
+var projectile_speed = 25
 var shoot_timer_time = 2
 var dash_time = 0.05
 var dash_cooldown = 3
