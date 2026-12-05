@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://boswggvb3yu7b" path="res://assets/arena_window_tree.png" id="7_dlabj"]
 [ext_resource type="Texture2D" uid="uid://bdrvovs3xqfj1" path="res://assets/arena_carpet.png" id="7_srmg5"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause_menu"]
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lpuao"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e66aj"]
@@ -21,6 +23,8 @@ size = Vector2(3500, 20)
 
 [node name="World" type="Node2D" unique_id=149384274]
 script = ExtResource("1_6m72w")
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause_menu")]
 
 [node name="floor" type="StaticBody2D" parent="." unique_id=1338312466 groups=["floor"]]
 position = Vector2(0, -44)

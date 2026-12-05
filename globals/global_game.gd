@@ -40,6 +40,7 @@ var projectil_damage := 2
 var winning_player := 0
 var match_duration_seconds := 0
 var _match_started_at_msec := -1
+var _paused_at_msec := -1
 
 # Players and harpoon
 var floor_player_move_speed := 300.0
@@ -88,11 +89,22 @@ func _ready() -> void:
 
 func start_match() -> void:
 	_match_started_at_msec = -1
+	_paused_at_msec = -1
 	player1_health = max_health
 	player2_health = max_health
 	winning_player = 0
 	match_duration_seconds = 0
 	_match_started_at_msec = Time.get_ticks_msec()
+
+
+func set_match_paused(value: bool) -> void:
+	if value and _paused_at_msec < 0:
+		_paused_at_msec = Time.get_ticks_msec()
+	elif not value and _paused_at_msec >= 0:
+		if _match_started_at_msec >= 0:
+			_match_started_at_msec += Time.get_ticks_msec() - _paused_at_msec
+		_paused_at_msec = -1
+	get_tree().paused = value
 
 
 func _finish_match_if_needed() -> void:
