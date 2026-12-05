@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://4ws72oo1xlmr" path="res://scenes/player/player.gd" id="1_dovo2"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_gmlin"]
-[ext_resource type="Texture2D" path="res://assets/player_2x/player_dash_sprite_sheet.png" id="3_75vfm"]
-[ext_resource type="Texture2D" path="res://assets/player_2x/player_harpoon_sprite_sheet.png" id="3_gmlin"]
-[ext_resource type="Texture2D" path="res://assets/player_2x/Front.png" id="3_lvxji"]
-[ext_resource type="Texture2D" path="res://assets/player_2x/Back.png" id="4_p47bc"]
+[ext_resource type="Texture2D" uid="uid://dujiitv7aonsi" path="res://assets/player_2x/player_dash_sprite_sheet.png" id="3_75vfm"]
+[ext_resource type="Texture2D" uid="uid://qqb8xr5ifbjn" path="res://assets/player_2x/player_harpoon_sprite_sheet.png" id="3_gmlin"]
+[ext_resource type="Texture2D" uid="uid://bd2ee562qek48" path="res://assets/player_2x/Front.png" id="3_lvxji"]
+[ext_resource type="Texture2D" uid="uid://dkuu1plvlsaeq" path="res://assets/player_2x/Back.png" id="4_p47bc"]
+[ext_resource type="Texture2D" uid="uid://ckfep07fsxl1i" path="res://assets/icons/shield.svg" id="7_0owmy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e66aj"]
-radius = 64.03124
+radius = 70.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qek5x"]
 atlas = ExtResource("3_75vfm")
@@ -118,5 +119,11 @@ position = Vector2(0, -19)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_7lqv5")
 animation = &"dash"
-frame = 2
-frame_progress = 0.097654626
+
+[node name="AttackStun" type="Timer" parent="." unique_id=1319228482]
+wait_time = 0.2
+one_shot = true
+
+[node name="Shield" type="Sprite2D" parent="." unique_id=2137734339]
+visible = false
+texture = ExtResource("7_0owmy")

@@ -19,6 +19,8 @@ func _ready() -> void:
 			if type == "heal":
 				GlobalGame.player1_health += GlobalGame.health_power_up_gain
 				GlobalGame.player1_health = clamp(GlobalGame.player1_health, 0, GlobalGame.max_health)
+			elif type == "shield":
+				body.spawn_shield()
 			queue_free()
 			return
 	)
@@ -31,4 +33,6 @@ func _process(delta: float) -> void:
 
 func set_type(new_type):
 	type = new_type
+	if type == "shield":
+		$Sprite2D.scale = Vector2(0.5, 0.5)
 	$Sprite2D.texture = Scenes.power_up_images[type]

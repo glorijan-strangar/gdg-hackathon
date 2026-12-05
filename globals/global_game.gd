@@ -1,7 +1,7 @@
 extends Node
 
-var power_ups = ["heal"]
-var power_up_chance = 10   # should be 20
+var power_ups = ["heal", "shield"]
+var power_up_chance = 10   # should be 20 or 10
 
 var health_power_up_gain = 5
 
