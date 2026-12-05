@@ -13,3 +13,6 @@ script = ExtResource("1_4i33q")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1878734301]
 position = Vector2(0, 1)
 shape = SubResource("CircleShape2D_e66aj")
+
+[node name="StayTimer" type="Timer" parent="." unique_id=47829717]
+one_shot = true
