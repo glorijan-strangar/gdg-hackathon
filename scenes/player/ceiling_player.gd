@@ -33,11 +33,11 @@ func _physics_process(delta: float) -> void:
 	var speed := GlobalGame.ceiling_player_move_speed
 	var movement := Input.get_axis("move_left2", "move_right2")
 	velocity.x = movement * speed
-	velocity.y = -speed
+	#velocity.y = -speed
 	move_and_slide()
 	if is_instance_valid(arena_top_trim):
 		var riding_line := to_local(arena_top_trim.to_global(Vector2(0, TRIM_RIDING_LINE_Y)))
-		player_sprite.position.y = riding_line.y - UNICYCLE_WHEEL_BOTTOM_Y * player_sprite.scale.y
+		#player_sprite.position.y = riding_line.y - UNICYCLE_WHEEL_BOTTOM_Y * player_sprite.scale.y
 
 	shot_cooldown_remaining = move_toward(shot_cooldown_remaining, 0.0, delta)
 	blue_shot_cooldown_remaining = move_toward(blue_shot_cooldown_remaining, 0.0, delta)
