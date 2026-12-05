@@ -25,8 +25,8 @@ var category := "devils"
 var owned := {"devils": ["classic"], "bubbles": ["classic"]}
 var equipped := {"devils": "classic", "bubbles": "classic"}
 
-#func current(group: String) -> Dictionary:
-	#return CATALOG[group][equipped[group]]
+func current(group: String) -> Dictionary:
+	return CATALOG[group][equipped[group]]
 
 func select(group: String, id: String) -> void:
 	if id not in owned[group]:

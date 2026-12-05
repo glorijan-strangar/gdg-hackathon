@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 const ARENA_HEALTH_HUD := preload("res://scenes/player/arena_health_hud.gd")
+const CEILING_HEAL_PICKUP := preload("res://scenes/power_up/ceiling_heal_pickup.gd")
 const TRIM_RIDING_LINE_Y := -12.0
 const UNICYCLE_WHEEL_BOTTOM_Y := 194.5
 
@@ -33,6 +34,12 @@ func _ready() -> void:
 	hud.dash_timer = get_node_or_null("../Player/DashTimer") as Timer
 	hud.cooldown_scale_reference = self
 	hud_layer.add_child(hud)
+	if is_instance_valid(arena_top_trim):
+		var heal_pickup := CEILING_HEAL_PICKUP.new()
+		heal_pickup.name = "CeilingHealPickup"
+		heal_pickup.rider = self
+		heal_pickup.position.y = TRIM_RIDING_LINE_Y - 24.0
+		arena_top_trim.add_child.call_deferred(heal_pickup)
 
 
 func _physics_process(delta: float) -> void:
