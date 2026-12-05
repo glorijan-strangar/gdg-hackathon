@@ -1,5 +1,8 @@
 extends RigidBody2D
 
+const POP_SOUND := preload("res://assets/sounds/dragon-studio-pop-402324.mp3")
+const SHIELD_IMPACT_SOUND := preload("res://assets/sounds/impactGlass_heavy_004.ogg")
+
 var size_factor := 1.0
 
 func _ready() -> void:
@@ -53,6 +56,7 @@ func split() -> void:
 
 
 func _play_split_pop() -> void:
+	_play_ball_sound(POP_SOUND, "BalloonPopSound")
 	var burst := CPUParticles2D.new()
 	burst.name = "BallSplitPop"
 	burst.position = position
@@ -88,7 +92,9 @@ func _play_split_pop() -> void:
 	tween.tween_property(ring, "modulate:a", 0.0, 0.17)
 
 
-func _play_balloon_pop() -> void:
+func _play_balloon_pop(with_sound := true) -> void:
+	if with_sound:
+		_play_ball_sound(POP_SOUND, "BalloonPopSound")
 	var pop := Node2D.new()
 	pop.name = "BalloonPop"
 	pop.position = position
@@ -127,6 +133,17 @@ func _play_balloon_pop() -> void:
 	tween.chain().tween_callback(pop.queue_free)
 
 
+func _play_ball_sound(stream: AudioStream, sound_name: String) -> void:
+	var sound := AudioStreamPlayer.new()
+	sound.name = sound_name
+	sound.stream = stream
+	sound.bus = &"SFX"
+	sound.volume_db = -8.0
+	sound.finished.connect(sound.queue_free)
+	get_parent().add_child(sound)
+	sound.play()
+
+
 func _enter_tree() -> void:
 	can_sleep = false
 	continuous_cd = CCD_MODE_CAST_SHAPE
@@ -146,10 +163,15 @@ func _on_body_entered(body: Node) -> void:
 		if "is_invincible" in body:
 			if not body.is_invincible and not body.has_shield:
 				GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - damage)
+
+				_play_balloon_pop.call_deferred(false)
+
 				_play_balloon_pop.call_deferred()
+
 				queue_free()
 			if body.has_shield:
 				body.remove_shield()
+				_play_ball_sound.call_deferred(SHIELD_IMPACT_SOUND, "ShieldImpactSound")
 				queue_free()
 		return
 

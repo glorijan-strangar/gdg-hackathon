@@ -31,6 +31,7 @@ func _on_body_entered(body: Node) -> void:
 	if body == get_node_or_null("../Player"):
 		if body.has_shield:
 			body.remove_shield()
+			_play_ball_sound.call_deferred(SHIELD_IMPACT_SOUND, "ShieldImpactSound")
 		elif not body.is_invincible:
 			var damage := GlobalGame.blue_ball_damage
 			GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - damage)

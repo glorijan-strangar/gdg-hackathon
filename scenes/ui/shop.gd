@@ -62,8 +62,11 @@ func _refresh_actions() -> void:
 	var group := Looks.category
 	for card in cards.get_children():
 		var id := String(card.name)
-		var action: Button = card.get_node("Column/Action")
-		if id == Looks.equipped[group]:
+		var action: Button = card.get_node("Column/Action")		
+		if id in GlobalGame.inventory.get("devil_skins"):
+			action.text = "EQUIP"
+			action.disabled = true
+		elif id == Looks.equipped[group]:
 			action.text = "EQUIPPED"
 			action.disabled = true
 		elif id in Looks.owned[group]:

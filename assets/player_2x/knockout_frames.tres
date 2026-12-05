@@ -1,61 +1,70 @@
-[gd_resource type="SpriteFrames" format=3]
-
-[ext_resource type="Texture2D" path="res://assets/player_2x/bubble_knockout_sheet.png" id="bubble"]
-
-[ext_resource type="Texture2D" path="res://assets/player_2x/trouble_knockout_sheet.png" id="trouble"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dtfy3xb5gdowr"]
 
 [sub_resource type="AtlasTexture" id="bubble_0"]
-atlas = ExtResource("bubble")
 region = Rect2(0, 0, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="bubble_1"]
-atlas = ExtResource("bubble")
 region = Rect2(1000, 0, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="bubble_2"]
-atlas = ExtResource("bubble")
 region = Rect2(0, 1000, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="bubble_3"]
-atlas = ExtResource("bubble")
 region = Rect2(1000, 1000, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="trouble_0"]
-atlas = ExtResource("trouble")
 region = Rect2(0, 0, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="trouble_1"]
-atlas = ExtResource("trouble")
 region = Rect2(1000, 0, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="trouble_2"]
-atlas = ExtResource("trouble")
 region = Rect2(0, 1000, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="trouble_3"]
-atlas = ExtResource("trouble")
 region = Rect2(1000, 1000, 1000, 1000)
 filter_clip = true
 
 [resource]
-animations = [
-{"frames": [
-{"duration": 1.0, "texture": SubResource("bubble_0")},
-{"duration": 1.0, "texture": SubResource("bubble_1")},
-{"duration": 1.0, "texture": SubResource("bubble_2")},
-{"duration": 1.0, "texture": SubResource("bubble_3")}
-], "loop": 0, "name": &"bubble", "speed": 8.0},
-{"frames": [
-{"duration": 1.0, "texture": SubResource("trouble_0")},
-{"duration": 1.0, "texture": SubResource("trouble_1")},
-{"duration": 1.0, "texture": SubResource("trouble_2")},
-{"duration": 1.0, "texture": SubResource("trouble_3")}
-], "loop": 0, "name": &"trouble", "speed": 8.0}
-]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("bubble_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("bubble_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("bubble_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("bubble_3")
+}],
+"loop": 0,
+"name": &"bubble",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("trouble_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("trouble_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("trouble_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("trouble_3")
+}],
+"loop": 0,
+"name": &"trouble",
+"speed": 8.0
+}]
