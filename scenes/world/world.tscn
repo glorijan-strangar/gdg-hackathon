@@ -107,8 +107,8 @@ scale = Vector2(0.28807816, 0.3032297)
 texture = ExtResource("7_dlabj")
 
 [node name="Konopac" type="Sprite2D" parent="." unique_id=942545886]
-position = Vector2(-3, -749)
-scale = Vector2(0.9258748, 0.7790055)
+position = Vector2(-1, -742)
+scale = Vector2(0.9258748, 0.4744476)
 texture = ExtResource("4_bq33v")
 
 [node name="Toranj" type="Sprite2D" parent="." unique_id=2132049930]
