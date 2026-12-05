@@ -74,6 +74,7 @@ func _on_purchase_finished(
 	message: String
 ) -> void:
 	print(message)
+	GlobalGame.save_data()
 
 	if success and selecting_skin and Looks.category == group:
 		_refresh_actions()

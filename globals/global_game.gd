@@ -1,5 +1,12 @@
 extends Node
 
+var save_data_path = "user://bubble_vs_trouble.json"
+
+var inventory = {
+	"devil_skins": [],
+	"ball_skins": []
+}
+
 var power_ups = ["heal", "shield"]
 var power_up_chance = 10   # should be 20 or 10
 
@@ -66,6 +73,9 @@ var shoot_timer_time = 2
 var dash_time = 0.05
 var dash_cooldown = 3
 
+func _ready() -> void:
+	load_data()
+
 
 func start_match() -> void:
 	_match_started_at_msec = -1
@@ -84,3 +94,19 @@ func _finish_match_if_needed() -> void:
 	match_duration_seconds = floori((Time.get_ticks_msec() - _match_started_at_msec) / 1000.0)
 	_match_started_at_msec = -1
 	get_tree().change_scene_to_file.call_deferred("res://scenes/ui/game_over.tscn")
+
+func save_data():
+	var file = FileAccess.open(save_data_path, FileAccess.WRITE)
+	file.store_string(str(inventory))
+	print("ASDASDASD")
+	file.close()
+
+func load_data():
+	var file = FileAccess.open(save_data_path, FileAccess.READ)
+	if not file:
+		save_data()
+		return
+	
+	var txt = file.get_as_text()
+	var dict = JSON.parse_string(txt)
+	inventory = dict
