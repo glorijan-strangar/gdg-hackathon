@@ -7,7 +7,8 @@ var save_data_path = "user://bubble_vs_trouble.json"
 
 var inventory = {
 	"devil_skins": [],
-	"ball_skins": []
+	"ball_skins": [],
+	"current_devil_skin": null
 }
 
 var power_ups = ["heal", "shield"]
@@ -151,7 +152,7 @@ func save_data():
 
 
 	file.store_string(str(inventory))
-	print("ASDASDASD")
+	print("Saving data...")
 	file.close()
 
 func load_data():

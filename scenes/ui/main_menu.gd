@@ -15,6 +15,10 @@ var next_scene := ""
 
 
 func _ready() -> void:
+	$ControlsButton.pressed.connect(func():
+		get_tree().change_scene_to_file("res://scenes/ui/controls/controls.tscn")
+	)
+	
 	title_group.hide()
 	credits.hide()
 	for button in [start_button, shop_button]:
