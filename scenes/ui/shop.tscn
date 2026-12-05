@@ -1,12 +1,11 @@
 [gd_scene format=3 uid="uid://ddcasc4s7xupl"]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="1_bubble_pile"]
+[ext_resource type="FontFile" uid="uid://bthrtqkf4wqa0" path="res://assets/fonts/Blackbold.ttf" id="3_font"]
+[ext_resource type="Script" uid="uid://cgx8dq2kj53q1" path="res://scenes/ui/title.gd" id="4_title"]
+[ext_resource type="Texture2D" uid="uid://ciw61wk6h2t30" path="res://assets/icons/x.svg" id="5_close"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_poses.tscn" id="menu_poses"]
-
-[ext_resource type="Script" path="res://scenes/ui/shop.gd" id="shop"]
-[ext_resource type="FontFile" path="res://assets/fonts/Blackbold.ttf" id="3_font"]
-[ext_resource type="Script" path="res://scenes/ui/title.gd" id="4_title"]
-[ext_resource type="Texture2D" path="res://assets/icons/x.svg" id="5_close"]
+[ext_resource type="Script" uid="uid://cc3j8uu2neqoq" path="res://scenes/ui/shop.gd" id="shop"]
 
 [ext_resource type="StyleBox" path="res://scenes/ui/menu_panel_style.tres" id="menu_panel"]
 
@@ -19,30 +18,31 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("shop")
 
-[node name="BubblePile" parent="." instance=ExtResource("1_bubble_pile")]
+[node name="BubblePile" parent="." unique_id=2032126188 instance=ExtResource("1_bubble_pile")]
 layout_mode = 1
 
-[node name="MenuPoses" parent="." instance=ExtResource("menu_poses")]
+[node name="MenuPoses" parent="." unique_id=1291563922 instance=ExtResource("menu_poses")]
 layout_mode = 1
 
-[node name="Layout" type="VBoxContainer" parent="."]
+[node name="Layout" type="VBoxContainer" parent="." unique_id=525965274]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 18.0
 offset_top = 26.0
 offset_right = -18.0
 offset_bottom = -26.0
-theme_override_constants/separation = 4
 mouse_filter = 2
+theme_override_constants/separation = 4
 
 [node name="Title" type="Label" parent="Layout" unique_id=511170392]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9490196, 0.9372549, 0, 1)
 theme_override_colors/font_shadow_color = Color(0.29, 0.11, 0.22, 1)
-theme_override_constants/outline_size = 16
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 16
 theme_override_constants/shadow_outline_size = 16
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 64
@@ -50,25 +50,27 @@ text = "LOOKS"
 horizontal_alignment = 1
 script = ExtResource("4_title")
 
-[node name="Scroll" type="ScrollContainer" parent="Layout"]
+[node name="Scroll" type="ScrollContainer" parent="Layout" unique_id=1565469665]
+layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
 
-[node name="Center" type="CenterContainer" parent="Layout/Scroll"]
+[node name="Center" type="CenterContainer" parent="Layout/Scroll" unique_id=528750244]
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="CardsPanel" type="PanelContainer" parent="Layout/Scroll/Center"]
+[node name="CardsPanel" type="PanelContainer" parent="Layout/Scroll/Center" unique_id=532060658]
 layout_mode = 2
 theme_override_styles/panel = ExtResource("menu_panel")
 
-[node name="Cards" type="HBoxContainer" parent="Layout/Scroll/Center/CardsPanel"]
+[node name="Cards" type="HBoxContainer" parent="Layout/Scroll/Center/CardsPanel" unique_id=929359978]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="Close" type="TextureButton" parent="."]
+[node name="Close" type="TextureButton" parent="." unique_id=851129274]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 1
