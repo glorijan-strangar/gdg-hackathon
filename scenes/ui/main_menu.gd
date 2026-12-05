@@ -8,7 +8,7 @@ const MUSIC_AFTER_IMPACT := 0.19
 @onready var start_button: Button = %StartButton
 @onready var shop_button: Button = %ShopButton
 @onready var title_group: Control = %TitleGroup
-@onready var credits: Label = $Credits
+@onready var credits: Button = $Credits
 @onready var settings_button: TextureButton = $TextureButton
 
 var entering := true
@@ -18,6 +18,9 @@ var next_scene := ""
 func _ready() -> void:
 	$ControlsButton.pressed.connect(func():
 		get_tree().change_scene_to_file("res://scenes/ui/controls/controls.tscn")
+	)
+	$Credits.pressed.connect(func():
+		get_tree().change_scene_to_file("res://scenes/ui/credits/credits.tscn")
 	)
 	
 	title_group.hide()
@@ -84,7 +87,3 @@ func _leave_menu() -> void:
 	var exit_sides: Dictionary[Control, float] = {start_button: 1.0, shop_button: -1.0}
 	await _menu_exit(title_group, exit_sides).finished
 	get_tree().change_scene_to_file(next_scene)
-
-func _on_credits_pressed() -> void:
-	pass
-	#get_tree().change_scene_to_file()

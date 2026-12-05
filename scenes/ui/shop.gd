@@ -62,11 +62,15 @@ func _refresh_actions() -> void:
 	var group := Looks.category
 	for card in cards.get_children():
 		var id := String(card.name)
-		var action: Button = card.get_node("Column/Action")		
+		var action: Button = card.get_node("Column/Action")
 		if id == Looks.equipped[group]:
 			action.text = "EQUIPPED"
 			action.disabled = true
-		elif id in Looks.owned[group] or id in GlobalGame.inventory.get("devil_skins", []):
+		#elif id in Looks.owned[group] or id in GlobalGame.inventory.get("devil_skins", []):
+			#print("OWNED: ", id)
+			#action.text = "EQUIP"
+			#action.disabled = false
+		elif id in GlobalGame.inventory.get("devil_skins", []):
 			action.text = "EQUIP"
 			action.disabled = false
 		else:
@@ -78,14 +82,19 @@ func _on_action(id: String) -> void:
 		return
 	var group := Looks.category
 
-	if id in Looks.owned[group] or id in GlobalGame.inventory.get("devil_skins", []):
+	#if id in Looks.owned[group] or id in GlobalGame.inventory.get("devil_skins", []):
+	#if id in Looks.owned[group] or id in GlobalGame.inventory.get("devil_skins", []):
+	if id in GlobalGame.inventory.get("devil_skins", []):
+		Looks.select(group, id)
 		GlobalGame.inventory["current_devil_skin"] = id
 		Looks.select(group, id)
 		_refresh_actions()
-	elif group == "devils" and id == "ember":
+	#elif group == "devils" and id == "ember":
+		#PaymentClient.buy_skin("skin1", group, id)
+	elif group == "devils" and id == "clown":
 		PaymentClient.buy_skin("skin1", group, id)
 	else:
-		print("Za sada je povezano samo plaćanje za Ember Imp.")
+		print("Za sada je povezano samo plaćanje za Clown.")
 
 func _open_category(group: String) -> void:
 	if not next_scene.is_empty():

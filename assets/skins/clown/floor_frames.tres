@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" format=3 uid="uid://ch35htyg1lxkb"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://c2asv6gigl30o"]
 
 [ext_resource type="Texture2D" uid="uid://buowjvqbhs1k8" path="res://assets/skins/clown/Back.png" id="Back"]
 [ext_resource type="Texture2D" uid="uid://nfjfglmg365p" path="res://assets/skins/clown/player_dash_sprite_sheet.png" id="player_dash_sprite_sheet"]

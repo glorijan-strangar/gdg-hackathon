@@ -20,6 +20,15 @@ var can_move = true
 var can_shoot = true
 
 func _ready() -> void:
+	$clown.hide()
+	$AnimatedSprite2D.hide()
+	if GlobalGame.inventory["current_devil_skin"]:
+		if GlobalGame.inventory["current_devil_skin"] == "clown":
+			$clown.show()
+		else:
+			$AnimatedSprite2D.show()
+	else:
+		$AnimatedSprite2D.show()
 	$Shield.hide()
 	$AnimatedSprite2D.sprite_frames = Looks.current("devils").floor
 	add_to_group("player1")
