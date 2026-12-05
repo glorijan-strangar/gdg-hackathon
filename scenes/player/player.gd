@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var shoot_timer = $ShootTimer
 @onready var dash_timer = $DashTimer
 @onready var attack_stun = $AttackStun
+@onready var shield_before_blinking = $ShieldBeforeBlinking
 
 var has_shield = false
 
@@ -31,6 +32,12 @@ func _ready() -> void:
 	)
 	attack_stun.timeout.connect(func():
 		can_move = true
+	)
+	shield_before_blinking.timeout.connect(func():
+		$ShieldAnimation.play("shield_blink")
+	)
+	$ShieldAnimation.animation_finished.connect(func(anim):
+		remove_shield()
 	)
 	#shoot_timer.wait_time = GlobalGame.shoot_timer_time
 	#shoot_timer.timeout.connect(func():
@@ -105,6 +112,7 @@ func set_invincibility(status):
 func spawn_shield():
 	has_shield = true
 	$Shield.show()
+	shield_before_blinking.start()
 
 func remove_shield():
 	has_shield = false
