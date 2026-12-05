@@ -8,3 +8,7 @@ var power_up_images = {
 	"heal": preload("res://assets/icons/heal.svg"),
 	"shield": preload("res://assets/icons/shield.svg")
 }
+
+#var devil_skins = {
+	#"clown": preload("clo")
+#}
