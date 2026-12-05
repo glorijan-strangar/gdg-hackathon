@@ -1,7 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://dtfy3xb5gdowr"]
 
-[ext_resource type="Texture2D" path="res://assets/player_2x/bubble_knockout_sheet.png" id="bubble"]
-[ext_resource type="Texture2D" path="res://assets/player_2x/trouble_knockout_sheet.png" id="trouble"]
+[ext_resource type="Texture2D" uid="uid://cjr7crdu7jv3m" path="res://assets/player_2x/bubble_knockout_sheet.png" id="bubble"]
+[ext_resource type="Texture2D" uid="uid://dpeyj6148vts0" path="res://assets/player_2x/trouble_knockout_sheet.png" id="trouble"]
 
 [sub_resource type="AtlasTexture" id="bubble_0"]
 atlas = ExtResource("bubble")
