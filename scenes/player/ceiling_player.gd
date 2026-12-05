@@ -23,7 +23,10 @@ func _ready() -> void:
 	var hud_layer := CanvasLayer.new()
 	hud_layer.name = "ArenaHealth"
 	add_child(hud_layer)
-	hud_layer.add_child(ARENA_HEALTH_HUD.new())
+	var hud := ARENA_HEALTH_HUD.new()
+	hud.dash_timer = get_node_or_null("../Player/DashTimer") as Timer
+	hud.cooldown_scale_reference = self
+	hud_layer.add_child(hud)
 
 
 func _physics_process(delta: float) -> void:
@@ -110,7 +113,7 @@ func _draw_shot_cooldown(center: Vector2, remaining: float, cooldown: float, fil
 	if cooldown > 0.0:
 		progress = clampf(1.0 - remaining / cooldown, 0.0, 1.0)
 
-	draw_circle(center, 25.0, Color("#171c25"), true, -1.0, true)
+	draw_circle(center, ARENA_HEALTH_HUD.COOLDOWN_RADIUS, Color("#171c25"), true, -1.0, true)
 	draw_arc(center, 19.0, 0.0, TAU, 40, Color("#515d6c"), 5.0, true)
 	if is_equal_approx(progress, 1.0):
 		draw_circle(center, 16.0, ready, true, -1.0, true)

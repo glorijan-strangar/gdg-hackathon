@@ -4,7 +4,10 @@ const HIT_DURATION := 0.45
 const BAR_SIZE := Vector2(384, 48)
 const EDGE_PADDING := Vector2(28, 24)
 const SEGMENT_COUNT := 10
+const COOLDOWN_RADIUS := 25.0
 
+var dash_timer: Timer
+var cooldown_scale_reference: Node2D
 var last_health := Vector2i.ZERO
 var health_before_hit := Vector2i.ZERO
 var hit_remaining := Vector2.ZERO
@@ -28,6 +31,31 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	_draw_health_bar(1, EDGE_PADDING)
 	_draw_health_bar(0, get_viewport_rect().size - BAR_SIZE - EDGE_PADDING)
+	if is_instance_valid(dash_timer):
+		_draw_dash_cooldown()
+
+
+func _draw_dash_cooldown() -> void:
+	var player := dash_timer.get_parent() as Node2D
+	var center := player.get_global_transform_with_canvas().origin + Vector2(46, -11)
+	var indicator_scale := cooldown_scale_reference.get_global_transform_with_canvas().get_scale().abs()
+	if center.x + (COOLDOWN_RADIUS + 2.0) * indicator_scale.x > get_viewport_rect().size.x:
+		center.x -= 92.0
+	draw_set_transform(center, 0.0, indicator_scale)
+
+	var ready := dash_timer.is_stopped()
+	var progress := clampf(1.0 - dash_timer.time_left / dash_timer.wait_time, 0.0, 1.0)
+	var color := Color("#7cf0aa") if ready else Color("#ffbc68")
+	draw_circle(Vector2.ZERO, COOLDOWN_RADIUS, Color("#171c25"), true, -1.0, true)
+	draw_arc(Vector2.ZERO, 19.0, 0.0, TAU, 40, Color("#515d6c"), 5.0, true)
+	if progress > 0.0:
+		var ring_radius := 19.0 if ready else 24.0
+		draw_arc(Vector2.ZERO, ring_radius, -PI / 2.0, -PI / 2.0 + TAU * progress, 40, color, 5.0, true)
+	var bolt := PackedVector2Array([
+		Vector2(3, -13), Vector2(-7, 1), Vector2(-1, 1),
+		Vector2(-3, 12), Vector2(8, -3), Vector2(1, -3)
+	])
+	draw_colored_polygon(bolt, color if ready else Color("#a9907b"))
 
 
 func _draw_health_bar(index: int, origin: Vector2) -> void:
