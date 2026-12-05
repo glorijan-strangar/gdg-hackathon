@@ -49,7 +49,7 @@ func _ready() -> void:
 	harpoon_sound.bus = &"SFX"
 	harpoon_sound.volume_db = -8.0
 	add_child(harpoon_sound)
-	Signals.spawn_projectile.connect(func(_position: Vector2): harpoon_sound.play())
+	#Signals.spawn_projectile.connect(func(_position: Vector2): harpoon_sound.play())
 
 
 func _exit_tree() -> void:

@@ -89,6 +89,7 @@ func _physics_process(delta: float) -> void:
 		set_invincibility(false)
 	
 	if Input.is_action_just_pressed("shoot1") and can_shoot:
+		$AudioStreamPlayer2.play()
 		can_move = false
 		attack_stun.start()
 		Signals.spawn_projectile.emit(global_position)
