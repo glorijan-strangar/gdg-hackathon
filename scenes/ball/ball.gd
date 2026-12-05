@@ -27,6 +27,8 @@ func set_size_factor(new_size: float) -> void:
 
 func split() -> void:
 	if size_factor <= GlobalGame.ball_min_size:
+		if not is_queued_for_deletion():
+			_play_balloon_pop.call_deferred()
 		queue_free()
 		return
 
@@ -86,6 +88,45 @@ func _play_split_pop() -> void:
 	tween.tween_property(ring, "modulate:a", 0.0, 0.17)
 
 
+func _play_balloon_pop() -> void:
+	var pop := Node2D.new()
+	pop.name = "BalloonPop"
+	pop.position = position
+	pop.z_index = 2
+	get_parent().add_child(pop)
+
+	var ball_shape := $CollisionShape2D.shape as CircleShape2D
+	var flash := Polygon2D.new()
+	flash.color = Color("#fff1dc")
+	var flash_points := PackedVector2Array()
+	for point in range(8):
+		var tip_length := ball_shape.radius * (0.7 if point % 2 == 0 else 0.2)
+		flash_points.append(Vector2.from_angle(TAU * point / 8.0) * tip_length)
+	flash.polygon = flash_points
+	pop.add_child(flash)
+
+	var tween := pop.create_tween().set_parallel()
+	tween.tween_property(flash, "scale", Vector2(1.4, 1.4), 0.09)
+	tween.tween_property(flash, "modulate:a", 0.0, 0.09)
+
+	var scrap_colors := [Color("#f05a58"), Color("#ff8580"), Color("#b52e40")]
+	for index in range(6):
+		var angle := TAU * index / 6.0
+		var direction := Vector2.from_angle(angle)
+		var scrap := Polygon2D.new()
+		scrap.polygon = PackedVector2Array([Vector2(-5, -3), Vector2(6, -2), Vector2(2, 1), Vector2(5, 5), Vector2(-3, 3)])
+		scrap.color = scrap_colors[index % scrap_colors.size()]
+		scrap.position = direction * ball_shape.radius * 0.36
+		scrap.rotation = angle
+		pop.add_child(scrap)
+
+		var target := direction * (ball_shape.radius + 18.0) + Vector2(0, 11)
+		tween.tween_property(scrap, "position", target, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_property(scrap, "rotation", angle + 1.2, 0.22)
+		tween.tween_property(scrap, "modulate:a", 0.0, 0.14).set_delay(0.08)
+	tween.chain().tween_callback(pop.queue_free)
+
+
 func _enter_tree() -> void:
 	can_sleep = false
 	continuous_cd = CCD_MODE_CAST_SHAPE
@@ -106,6 +147,7 @@ func _on_body_entered(body: Node) -> void:
 			if not body.is_invincible and not body.has_shield:
 				GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - damage)
 				_show_hit_damage.call_deferred(body, damage)
+				_play_balloon_pop.call_deferred()
 				queue_free()
 			if body.has_shield:
 				body.remove_shield()
