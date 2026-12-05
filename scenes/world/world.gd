@@ -45,6 +45,7 @@ func _exit_tree() -> void:
 func _play_match_end(winner: int) -> void:
 	var tree := get_tree()
 	knockout_active = true
+	Soundtrack.stop_backing()
 	tree.paused = true
 	var bubble_lost := winner == 1
 	var player: Node2D = $CeilingPlayer if bubble_lost else $Player
@@ -72,6 +73,7 @@ func _play_match_end(winner: int) -> void:
 
 
 func _reveal_winner(winner: int) -> Tween:
+	Soundtrack.play_winner(winner)
 	var overlay := CanvasLayer.new()
 	overlay.name = "WinnerReveal"
 	overlay.layer = 10

@@ -3,6 +3,7 @@ extends "res://scenes/ui/menu_motion.gd"
 const START_SLIDE_TIME := 0.49
 const SHOP_SLIDE_TIME := 0.59
 const TITLE_DELAY := 0.55
+const MUSIC_AFTER_IMPACT := 0.19
 
 @onready var start_button: Button = %StartButton
 @onready var shop_button: Button = %ShopButton
@@ -50,8 +51,12 @@ func _ready() -> void:
 
 
 func _on_title_impact() -> void:
+	$LogoWallImpact.play()
 	credits.show()
 	_shake_menu(STRONG_TITLE_IMPACT)
+	var music_entry := create_tween()
+	music_entry.tween_interval(MUSIC_AFTER_IMPACT)
+	music_entry.tween_callback(Soundtrack.play_menu)
 
 
 func _on_start_pressed() -> void:

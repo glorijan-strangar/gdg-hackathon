@@ -22,6 +22,7 @@ Scenes="*uid://cw7edkr75afcv"
 Signals="*uid://8h23u2cc7lkk"
 GlobalGame="*uid://uhb27mqto03u"
 PaymentClient="*uid://dwwac6oevf3t1"
+Soundtrack="*res://globals/soundtrack.gd"
 
 [display]
 

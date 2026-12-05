@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="9_bubble_pile"]
 [ext_resource type="Material" uid="uid://n7mu45vc3qdl" path="res://scenes/ui/ball_mask.tres" id="10_ball_mask"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_poses.tscn" id="menu_poses"]
+[ext_resource type="AudioStream" path="res://assets/sounds/logo_wall_impact.wav" id="logo_wall_impact"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7suek"]
 bg_color = Color(0, 0, 0, 0.19607843)
@@ -216,6 +217,11 @@ theme_override_font_sizes/font_size = 65
 theme_override_styles/normal = SubResource("StyleBoxFlat_7suek")
 theme_override_styles/hover = SubResource("StyleBoxFlat_otr3d")
 text = "?"
+
+[node name="LogoWallImpact" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("logo_wall_impact")
+volume_db = -7.0
+bus = &"SFX"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/StartSlot/StartButton" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/ShopSlot/ShopButton" to="." method="_on_shop_pressed"]

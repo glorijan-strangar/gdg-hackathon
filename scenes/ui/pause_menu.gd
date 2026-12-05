@@ -8,6 +8,7 @@ func _input(event: InputEvent) -> void:
 		_resume()
 	elif not get_tree().paused:
 		GlobalGame.set_match_paused(true)
+		Soundtrack.set_arena_paused(true)
 		show()
 		%Continue.grab_focus(true)
 
@@ -20,6 +21,7 @@ func _exit_tree() -> void:
 func _resume() -> void:
 	hide()
 	GlobalGame.set_match_paused(false)
+	Soundtrack.set_arena_paused(false)
 
 
 func _rematch() -> void:
