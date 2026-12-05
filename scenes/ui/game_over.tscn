@@ -6,8 +6,10 @@
 [ext_resource type="Script" uid="uid://cgx8dq2kj53q1" path="res://scenes/ui/title.gd" id="4_title"]
 [ext_resource type="FontFile" uid="uid://mylj6nrm53h6" path="res://assets/fonts/FredokaOne-Regular.ttf" id="5_details_font"]
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="6_bubble_pile"]
-[ext_resource type="Texture2D" path="res://assets/player_2x/menu_pose.png" id="trouble_default"]
-[ext_resource type="Texture2D" path="res://assets/player_2x/player2_menu_pose.png" id="bubble_default"]
+[ext_resource type="Texture2D" uid="uid://ckbj86e4vhdav" path="res://assets/player_2x/bubble_loss.png" id="bubble_loss"]
+[ext_resource type="Texture2D" uid="uid://cctodpwynwbj5" path="res://assets/player_2x/bubble_win_ez.png" id="bubble_win"]
+[ext_resource type="Texture2D" uid="uid://bl0ucrlt8fo4l" path="res://assets/player_2x/trouble_loss.png" id="trouble_loss"]
+[ext_resource type="Texture2D" uid="uid://clim4ant071w4" path="res://assets/player_2x/trouble_win.png" id="trouble_win"]
 
 [node name="GameOver" type="Control" unique_id=8921304]
 layout_mode = 3
@@ -21,25 +23,72 @@ script = ExtResource("1_game_over")
 [node name="BubblePile" parent="." unique_id=725649980 instance=ExtResource("6_bubble_pile")]
 layout_mode = 1
 
-[node name="TroublePose" type="TextureRect" parent="."]
+[node name="TroubleWinPose" type="TextureRect" parent="." unique_id=1852687377]
+visible = false
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.01
 anchor_top = 0.12
 anchor_right = 0.31
 anchor_bottom = 0.94
+offset_left = -178.52
+offset_top = -204.76
+offset_right = 296.0
+offset_bottom = 524.81445
+rotation = -0.018019902
 mouse_filter = 2
-texture = ExtResource("trouble_default")
+texture = ExtResource("trouble_win")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="BubblePose" type="TextureRect" parent="."]
+[node name="TroubleLossPose" type="TextureRect" parent="." unique_id=1706087111]
 layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.01
+anchor_top = 0.12
+anchor_right = 0.31
+anchor_bottom = 0.94
+offset_left = -130.52
+offset_top = -69.759995
+offset_right = 151.0
+offset_bottom = 363.07697
+mouse_filter = 2
+texture = ExtResource("trouble_loss")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BubbleWinPose" type="TextureRect" parent="." unique_id=836419978]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.69
 anchor_top = 0.12
 anchor_right = 0.99
 anchor_bottom = 0.94
+offset_left = -293.88
+offset_top = -210.76
+offset_right = 65.86401
+offset_bottom = 342.34644
+rotation = -0.05700405
 mouse_filter = 2
-texture = ExtResource("bubble_default")
+texture = ExtResource("bubble_win")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BubbleLossPose" type="TextureRect" parent="." unique_id=1399509008]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.69
+anchor_top = 0.12
+anchor_right = 0.99
+anchor_bottom = 0.94
+offset_left = -119.879944
+offset_top = -198.76001
+offset_right = 342.24
+offset_bottom = 511.74963
+rotation = 0.17490178
+mouse_filter = 2
+texture = ExtResource("bubble_loss")
 expand_mode = 1
 stretch_mode = 5
 
@@ -79,7 +128,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_details_font")
 theme_override_font_sizes/font_size = 26
-text = "BUBBLE WINS"
+text = "TROUBLE WINS"
 
 [node name="MatchDuration" type="Label" parent="CenterContainer/VBoxContainer/MatchDetails" unique_id=1575210900]
 unique_name_in_owner = true
