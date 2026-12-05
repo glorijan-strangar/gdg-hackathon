@@ -57,6 +57,7 @@ func split() -> void:
 
 func _play_split_pop() -> void:
 	_play_ball_sound(POP_SOUND, "BalloonPopSound")
+	var radius := ($CollisionShape2D.shape as CircleShape2D).radius
 	var burst := CPUParticles2D.new()
 	burst.name = "BallSplitPop"
 	burst.position = position
@@ -64,32 +65,48 @@ func _play_split_pop() -> void:
 	burst.emitting = false
 	burst.one_shot = true
 	burst.explosiveness = 1.0
-	burst.amount = 12
-	burst.lifetime = 0.24
+	burst.amount = 26
+	burst.lifetime = 0.38
 	burst.spread = 180.0
 	burst.gravity = Vector2(0, 110)
-	burst.initial_velocity_min = 145.0
-	burst.initial_velocity_max = 245.0
-	burst.scale_amount_min = 3.0
-	burst.scale_amount_max = 6.0
+	burst.initial_velocity_min = 165.0
+	burst.initial_velocity_max = 340.0
+	burst.scale_amount_min = 4.0
+	burst.scale_amount_max = 9.0
 	burst.color_ramp = Gradient.new()
-	burst.color_ramp.colors = PackedColorArray([Color("#ffd3cc"), Color("#ff574900")])
+	burst.color_ramp.colors = PackedColorArray([Color("#fff4bd"), Color("#ff9948"), Color("#ff574900")])
 	burst.finished.connect(burst.queue_free)
 
 	var ring := Line2D.new()
-	ring.width = 3.0
-	ring.default_color = Color("#ffc2ab")
+	ring.width = 5.0
+	ring.default_color = Color("#fff1a8")
 	ring.antialiased = true
 	ring.closed = true
 	for point in range(24):
-		ring.add_point(Vector2.from_angle(TAU * point / 24.0) * 24.0)
+		ring.add_point(Vector2.from_angle(TAU * point / 24.0) * radius * 0.65)
 	burst.add_child(ring)
 	get_parent().add_child(burst)
 	burst.emitting = true
 
-	var tween := ring.create_tween().set_parallel()
-	tween.tween_property(ring, "scale", Vector2(2, 2), 0.17)
-	tween.tween_property(ring, "modulate:a", 0.0, 0.17)
+	var tween := ring.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(ring, "scale", Vector2(2.4, 2.4), 0.27)
+	tween.tween_property(ring, "modulate:a", 0.0, 0.27)
+
+	for side in [-1.0, 1.0]:
+		var direction := Vector2(side, -1.0).normalized()
+		for index in range(3):
+			var streak_direction := direction.rotated((index - 1) * 0.24)
+			var streak := Line2D.new()
+			streak.width = 4.0
+			streak.antialiased = true
+			streak.default_color = Color("#ffe39a") if index == 1 else Color("#ff9e57")
+			streak.points = PackedVector2Array([
+				streak_direction * radius * 0.15,
+				streak_direction * radius * (0.82 if index == 1 else 0.58)
+			])
+			burst.add_child(streak)
+			tween.tween_property(streak, "position", streak_direction * radius * 1.7, 0.24)
+			tween.tween_property(streak, "modulate:a", 0.0, 0.18).set_delay(0.06)
 
 
 func _play_balloon_pop(with_sound := true) -> void:
@@ -104,32 +121,36 @@ func _play_balloon_pop(with_sound := true) -> void:
 	var ball_shape := $CollisionShape2D.shape as CircleShape2D
 	var flash := Polygon2D.new()
 	flash.color = Color("#fff1dc")
+	flash.antialiased = true
 	var flash_points := PackedVector2Array()
-	for point in range(8):
-		var tip_length := ball_shape.radius * (0.7 if point % 2 == 0 else 0.2)
-		flash_points.append(Vector2.from_angle(TAU * point / 8.0) * tip_length)
+	for point in range(12):
+		var tip_length := ball_shape.radius * (0.96 if point % 2 == 0 else 0.23)
+		flash_points.append(Vector2.from_angle(TAU * point / 12.0) * tip_length)
 	flash.polygon = flash_points
 	pop.add_child(flash)
 
 	var tween := pop.create_tween().set_parallel()
-	tween.tween_property(flash, "scale", Vector2(1.4, 1.4), 0.09)
-	tween.tween_property(flash, "modulate:a", 0.0, 0.09)
+	tween.tween_property(flash, "scale", Vector2(1.5, 1.5), 0.11)
+	tween.tween_property(flash, "modulate:a", 0.0, 0.09).set_delay(0.02)
 
-	var scrap_colors := [Color("#f05a58"), Color("#ff8580"), Color("#b52e40")]
-	for index in range(6):
-		var angle := TAU * index / 6.0
+	var scrap_colors := [Color("#f05a58"), Color("#ff9e93"), Color("#b52e40"), Color("#ffe0b8")]
+	for index in range(12):
+		var angle := TAU * index / 12.0 + randf_range(-0.13, 0.13)
 		var direction := Vector2.from_angle(angle)
 		var scrap := Polygon2D.new()
 		scrap.polygon = PackedVector2Array([Vector2(-5, -3), Vector2(6, -2), Vector2(2, 1), Vector2(5, 5), Vector2(-3, 3)])
 		scrap.color = scrap_colors[index % scrap_colors.size()]
+		scrap.antialiased = true
+		scrap.scale = Vector2.ONE * randf_range(0.75, 1.45)
 		scrap.position = direction * ball_shape.radius * 0.36
 		scrap.rotation = angle
 		pop.add_child(scrap)
 
-		var target := direction * (ball_shape.radius + 18.0) + Vector2(0, 11)
-		tween.tween_property(scrap, "position", target, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tween.tween_property(scrap, "rotation", angle + 1.2, 0.22)
-		tween.tween_property(scrap, "modulate:a", 0.0, 0.14).set_delay(0.08)
+		var target := direction * (ball_shape.radius * 1.2 + randf_range(20.0, 48.0)) + Vector2(0, 18)
+		tween.tween_property(scrap, "position", target, 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_property(scrap, "rotation", angle + randf_range(-2.5, 2.5), 0.34)
+		tween.tween_property(scrap, "scale", Vector2.ZERO, 0.2).set_delay(0.14)
+		tween.tween_property(scrap, "modulate:a", 0.0, 0.19).set_delay(0.15)
 	tween.chain().tween_callback(pop.queue_free)
 
 
