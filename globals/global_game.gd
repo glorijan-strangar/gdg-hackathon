@@ -41,12 +41,12 @@ var ball_shot_cooldown := 5.0
 var ball_medium_shot_chance := 0.7
 var ball_large_launch_shake_strength := 28.0
 # Bounce targets measured from the floor to the top of the ball.
-var ball_large_floor_bounce_height := 500.0
-var ball_medium_floor_bounce_height := 400.0
-var ball_small_floor_bounce_height := 325.0
+var ball_large_floor_bounce_height := 675.0
+var ball_medium_floor_bounce_height := 567.0
+var ball_small_floor_bounce_height := 460.6875
 var ball_max_bounce_horizontal_speed := 240.0
 var ball_large_size_multiplier := 1.06
-var ball_medium_size_multiplier := 1.6016
+var ball_medium_size_multiplier := 1.68168
 var ball_small_size_multiplier := 2.812
 
 var ball_split_scale := 0.5
