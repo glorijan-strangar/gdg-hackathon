@@ -17,7 +17,7 @@ var shot_interval_remaining := 0.0
 var preparing_blue_shot := false
 
 func _ready() -> void:
-	player_sprite.sprite_frames = Looks.current("devils").ceiling
+	#player_sprite.sprite_frames = Looks.current("devils").ceiling
 	player_sprite.frame_changed.connect(_on_sprite_frame_changed)
 	player_sprite.play(&"default")
 	var hud_layer := CanvasLayer.new()

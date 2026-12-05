@@ -46,6 +46,7 @@ _data = {
 radius = 55.0
 
 [node name="Player" type="CharacterBody2D" unique_id=313823242]
+top_level = true
 script = ExtResource("1_dovo2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1294112302]
