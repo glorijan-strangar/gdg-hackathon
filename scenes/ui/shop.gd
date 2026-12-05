@@ -6,20 +6,19 @@ const CARD := preload("res://scenes/ui/look_card.tscn")
 
 func _ready() -> void:
 	%Close.pressed.connect(_back)
-	%Balance.visible = selecting_skin
 	if selecting_skin:
 		%Title.text = Looks.category.to_upper()
 		for id in Looks.CATALOG[Looks.category]:
 			var skin: Dictionary = Looks.CATALOG[Looks.category][id]
 			var card := _add_card(skin.name.to_upper(), skin.preview)
 			card.name = id
-			card.get_node("Column/Price").text = "%d COINS" % skin.price
+			card.get_node("Column/Price").text = "%d RSD" % Looks.SKIN_PRICE_RSD
 			card.get_node("Column/Action").pressed.connect(_select.bind(id))
 		_refresh_actions()
 	else:
 		for group in Looks.CATALOG:
 			var card := _add_card(group.to_upper(), Looks.current(group).preview)
-			card.custom_minimum_size.x = 244
+			card.custom_minimum_size.x = 304
 			card.get_node("Column/Price").hide()
 			var action: Button = card.get_node("Column/Action")
 			action.text = "CHANGE"
@@ -34,7 +33,6 @@ func _add_card(title: String, texture: Texture2D) -> PanelContainer:
 
 func _refresh_actions() -> void:
 	var group := Looks.category
-	%Balance.text = "%d COINS" % Looks.coins
 	for card in cards.get_children():
 		var id := String(card.name)
 		var action: Button = card.get_node("Column/Action")
@@ -46,13 +44,11 @@ func _refresh_actions() -> void:
 			action.disabled = false
 		else:
 			action.text = "PURCHASE"
-			action.disabled = Looks.CATALOG[group][id].price > Looks.coins
+			action.disabled = false
 
 func _select(id: String) -> void:
-	if Looks.select(Looks.category, id) == OK:
-		_refresh_actions()
-	else:
-		%Balance.text = "Could not save selection"
+	Looks.select(Looks.category, id)
+	_refresh_actions()
 
 func _open_category(group: String) -> void:
 	Looks.category = group
