@@ -163,7 +163,11 @@ func _on_body_entered(body: Node) -> void:
 		if "is_invincible" in body:
 			if not body.is_invincible and not body.has_shield:
 				GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - damage)
+
 				_play_balloon_pop.call_deferred(false)
+
+				_play_balloon_pop.call_deferred()
+
 				queue_free()
 			if body.has_shield:
 				body.remove_shield()

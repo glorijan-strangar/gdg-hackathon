@@ -1,7 +1,10 @@
 extends Node2D
 
 const BALL_SCENE := preload("res://scenes/ball/ball.tscn")
+
 const CARPET_FOOTSTEPS := preload("res://scenes/player/carpet_footsteps.gd")
+
+
 const DAMAGE_FLASH := preload("res://scenes/player/damage_flash.gdshader")
 const DAMAGE_FONT := preload("res://assets/fonts/Blackbold.ttf")
 const KNOCKOUT_FRAMES := preload("res://assets/player_2x/knockout_frames.tres")
@@ -146,7 +149,6 @@ func _show_damage_feedback(player_number: int, health_lost: int) -> void:
 	rise.tween_property(popup, "position:x", popup.position.x + side * 50.0, 0.75).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	rise.tween_property(popup, "modulate:a", 0.0, 0.25).set_delay(0.50)
 	rise.chain().tween_callback(popup.queue_free)
-
 
 func _on_ceiling_player_ball_fired(spawn_position: Vector2, direction: Vector2, is_blue := false) -> void:
 	var ball_scene := preload("res://scenes/ball/blue_ball.tscn") if is_blue else BALL_SCENE
