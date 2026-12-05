@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cr5pnxs7gsq0q" path="res://scenes/ui/game_over.gd" id="1_game_over"]
 [ext_resource type="PackedScene" uid="uid://lrcvgf8bvc3y" path="res://scenes/ui/menu_button.tscn" id="2_button"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu_title.tscn" id="menu_title"]
 [ext_resource type="FontFile" uid="uid://mylj6nrm53h6" path="res://assets/fonts/FredokaOne-Regular.ttf" id="5_details_font"]
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="6_bubble_pile"]
 [ext_resource type="Texture2D" uid="uid://ckbj86e4vhdav" path="res://assets/player_2x/bubble_loss.png" id="bubble_loss"]
 [ext_resource type="Texture2D" uid="uid://cctodpwynwbj5" path="res://assets/player_2x/bubble_win_ez.png" id="bubble_win"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_title.tscn" id="menu_title"]
 [ext_resource type="Texture2D" uid="uid://bl0ucrlt8fo4l" path="res://assets/player_2x/trouble_loss.png" id="trouble_loss"]
 [ext_resource type="Texture2D" uid="uid://clim4ant071w4" path="res://assets/player_2x/trouble_win.png" id="trouble_win"]
 
@@ -23,7 +23,6 @@ script = ExtResource("1_game_over")
 layout_mode = 1
 
 [node name="TroubleWinPose" type="TextureRect" parent="." unique_id=1852687377]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.01
@@ -41,6 +40,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="TroubleLossPose" type="TextureRect" parent="." unique_id=1706087111]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.01
@@ -57,6 +57,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="BubbleWinPose" type="TextureRect" parent="." unique_id=836419978]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.69
@@ -74,7 +75,6 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="BubbleLossPose" type="TextureRect" parent="." unique_id=1399509008]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.69
@@ -103,7 +103,7 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_constants/separation = 22
 
-[node name="TitleSlot" type="Control" parent="CenterContainer/VBoxContainer"]
+[node name="TitleSlot" type="Control" parent="CenterContainer/VBoxContainer" unique_id=1573942040]
 custom_minimum_size = Vector2(0, 87)
 layout_mode = 2
 mouse_filter = 2
@@ -111,8 +111,11 @@ mouse_filter = 2
 [node name="Title" parent="CenterContainer/VBoxContainer/TitleSlot" unique_id=1515429940 instance=ExtResource("menu_title")]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "GAME OVER"
 
 [node name="MatchDetails" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=257964439]
@@ -120,7 +123,7 @@ layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="WinnerSlot" type="Control" parent="CenterContainer/VBoxContainer/MatchDetails"]
+[node name="WinnerSlot" type="Control" parent="CenterContainer/VBoxContainer/MatchDetails" unique_id=1618406754]
 custom_minimum_size = Vector2(202, 32)
 layout_mode = 2
 mouse_filter = 2
@@ -128,15 +131,18 @@ mouse_filter = 2
 [node name="Winner" type="Label" parent="CenterContainer/VBoxContainer/MatchDetails/WinnerSlot" unique_id=23566025]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_details_font")
 theme_override_font_sizes/font_size = 26
 text = "TROUBLE WINS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MatchDurationSlot" type="Control" parent="CenterContainer/VBoxContainer/MatchDetails"]
+[node name="MatchDurationSlot" type="Control" parent="CenterContainer/VBoxContainer/MatchDetails" unique_id=557584752]
 custom_minimum_size = Vector2(224, 32)
 layout_mode = 2
 mouse_filter = 2
@@ -144,28 +150,34 @@ mouse_filter = 2
 [node name="MatchDuration" type="Label" parent="CenterContainer/VBoxContainer/MatchDetails/MatchDurationSlot" unique_id=1575210900]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_details_font")
 theme_override_font_sizes/font_size = 26
 text = "DURATION 00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RematchSlot" type="Control" parent="CenterContainer/VBoxContainer"]
+[node name="RematchSlot" type="Control" parent="CenterContainer/VBoxContainer" unique_id=588198797]
 custom_minimum_size = Vector2(400, 78)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 
-[node name="Rematch" parent="CenterContainer/VBoxContainer/RematchSlot" instance=ExtResource("2_button")]
+[node name="Rematch" parent="CenterContainer/VBoxContainer/RematchSlot" unique_id=1553401786 instance=ExtResource("2_button")]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "REMATCH"
 
-[node name="BackToMenuSlot" type="Control" parent="CenterContainer/VBoxContainer"]
+[node name="BackToMenuSlot" type="Control" parent="CenterContainer/VBoxContainer" unique_id=1479910378]
 custom_minimum_size = Vector2(400, 78)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -174,8 +186,11 @@ mouse_filter = 2
 [node name="BackToMenu" parent="CenterContainer/VBoxContainer/BackToMenuSlot" unique_id=1179527608 instance=ExtResource("2_button")]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "BACK TO MENU"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/RematchSlot/Rematch" to="." method="_on_rematch_pressed"]

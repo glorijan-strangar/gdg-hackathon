@@ -1,14 +1,11 @@
 extends Node2D
 
 const BALL_SCENE := preload("res://scenes/ball/ball.tscn")
-
-const CARPET_FOOTSTEPS := preload("res://scenes/player/carpet_footsteps.gd")
-
-
 const DAMAGE_FLASH := preload("res://scenes/player/damage_flash.gdshader")
 const DAMAGE_FONT := preload("res://assets/fonts/Blackbold.ttf")
 const KNOCKOUT_FRAMES := preload("res://assets/player_2x/knockout_frames.tres")
 const MENU_TITLE := preload("res://scenes/ui/menu_title.tscn")
+const CARPET_FOOTSTEPS := preload("res://scenes/player/carpet_footsteps.gd")
 const KNOCKOUT_HOLD_TIME := 0.55
 const WINNER_TITLE_DROP_TIME := 0.45
 const WINNER_TITLE_HOLD_TIME := 1.70
@@ -39,18 +36,10 @@ func _ready() -> void:
 	
 	Signals.ball_fired.connect(_on_ceiling_player_ball_fired)
 	Signals.blue_ball_fired.connect(_on_ceiling_player_ball_fired.bind(true))
+
 	var footsteps := CARPET_FOOTSTEPS.new()
 	footsteps.name = "CarpetFootsteps"
 	$Player.add_child(footsteps)
-
-	var harpoon_sound := AudioStreamPlayer.new()
-	harpoon_sound.name = "HarpoonLaunchSound"
-	harpoon_sound.stream = preload("res://assets/sounds/harpoon_launch.wav")
-	harpoon_sound.bus = &"SFX"
-	harpoon_sound.volume_db = -8.0
-	add_child(harpoon_sound)
-	#Signals.spawn_projectile.connect(func(_position: Vector2): harpoon_sound.play())
-
 
 func _exit_tree() -> void:
 	if knockout_active:
@@ -149,6 +138,7 @@ func _show_damage_feedback(player_number: int, health_lost: int) -> void:
 	rise.tween_property(popup, "position:x", popup.position.x + side * 50.0, 0.75).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	rise.tween_property(popup, "modulate:a", 0.0, 0.25).set_delay(0.50)
 	rise.chain().tween_callback(popup.queue_free)
+
 
 func _on_ceiling_player_ball_fired(spawn_position: Vector2, direction: Vector2, is_blue := false) -> void:
 	var ball_scene := preload("res://scenes/ball/blue_ball.tscn") if is_blue else BALL_SCENE

@@ -18,7 +18,7 @@ var preparing_blue_shot := false
 var air_blow_sound := AudioStreamPlayer.new()
 
 func _ready() -> void:
-	player_sprite.sprite_frames = Looks.current("devils").ceiling
+	#player_sprite.sprite_frames = Looks.current("devils").ceiling
 	player_sprite.frame_changed.connect(_on_sprite_frame_changed)
 	player_sprite.play(&"default")
 	air_blow_sound.name = "AirBlowSound"

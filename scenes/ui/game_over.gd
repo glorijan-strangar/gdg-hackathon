@@ -24,6 +24,8 @@ var entering := true
 var next_scene := ""
 
 func _ready() -> void:
+	var title_slot := title.get_parent() as Control
+	title_slot.custom_minimum_size = title_slot.custom_minimum_size.max(title.get_combined_minimum_size())
 	if Engine.is_editor_hint():
 		_show_result(preview_winner)
 		return
