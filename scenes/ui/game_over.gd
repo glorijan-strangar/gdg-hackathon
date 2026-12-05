@@ -1,8 +1,15 @@
 extends Control
 
 func _ready() -> void:
-	if GlobalGame.winning_player > 0:
-		%Winner.text = "PLAYER %d WINS" % GlobalGame.winning_player
+	match GlobalGame.winning_player:
+		1:
+			%Winner.text = "TROUBLE WINS"
+			$TroublePose.texture = preload("res://assets/player_2x/trouble_win.png")
+			$BubblePose.texture = preload("res://assets/player_2x/bubble_loss.png")
+		2:
+			%Winner.text = "BUBBLE WINS"
+			$TroublePose.texture = preload("res://assets/player_2x/trouble_loss.png")
+			$BubblePose.texture = preload("res://assets/player_2x/bubble_win.png")
 
 	var seconds := GlobalGame.match_duration_seconds
 	var minutes := floori(seconds / 60.0)

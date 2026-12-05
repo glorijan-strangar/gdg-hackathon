@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ddcasc4s7xupl"]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="1_bubble_pile"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_poses.tscn" id="menu_poses"]
 
 [node name="Credits" type="Control" unique_id=1226991659]
 layout_mode = 3
@@ -11,4 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="BubblePile" parent="." instance=ExtResource("1_bubble_pile")]
+layout_mode = 1
+
+[node name="MenuPoses" parent="." instance=ExtResource("menu_poses")]
 layout_mode = 1

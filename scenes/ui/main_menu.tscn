@@ -7,9 +7,10 @@
 [ext_resource type="Script" uid="uid://bw7nwl68k1af2" path="res://scenes/ui/credits_label.gd" id="4_credits"]
 [ext_resource type="FontFile" uid="uid://mylj6nrm53h6" path="res://assets/fonts/FredokaOne-Regular.ttf" id="5_uhagc"]
 [ext_resource type="Texture2D" uid="uid://bcwisusnm300f" path="res://assets/icons/gear.svg" id="7_btxxm"]
-[ext_resource type="Texture2D" path="res://assets/ball.png" id="8_logo_ball"]
+[ext_resource type="Texture2D" uid="uid://bjh4hn4s6f3ic" path="res://assets/ball.png" id="8_logo_ball"]
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="9_bubble_pile"]
-[ext_resource type="Material" path="res://scenes/ui/ball_mask.tres" id="10_ball_mask"]
+[ext_resource type="Material" uid="uid://k5pfrs8veyer" path="res://scenes/ui/ball_mask.tres" id="10_ball_mask"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_poses.tscn" id="menu_poses"]
 
 [node name="MainMenu" type="Control" unique_id=1350572383]
 layout_mode = 3
@@ -21,7 +22,10 @@ grow_vertical = 2
 script = ExtResource("2_main_menu")
 metadata/_edit_horizontal_guides_ = [-298.0]
 
-[node name="BubblePile" parent="." instance=ExtResource("9_bubble_pile")]
+[node name="BubblePile" parent="." unique_id=580501928 instance=ExtResource("9_bubble_pile")]
+layout_mode = 1
+
+[node name="MenuPoses" parent="." instance=ExtResource("menu_poses")]
 layout_mode = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1850555814]
@@ -45,15 +49,17 @@ custom_minimum_size = Vector2(360, 178)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="LogoBall" type="TextureRect" parent="CenterContainer/VBoxContainer/TitleGroup"]
+[node name="LogoBall" type="TextureRect" parent="CenterContainer/VBoxContainer/TitleGroup" unique_id=434288697]
 material = ExtResource("10_ball_mask")
 layout_mode = 1
+anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -195.0
 offset_top = -16.0
 offset_right = -105.0
 offset_bottom = 74.0
+grow_horizontal = 2
 mouse_filter = 2
 texture = ExtResource("8_logo_ball")
 expand_mode = 1
@@ -67,9 +73,9 @@ offset_bottom = 85.399994
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.9490196, 0.9372549, 0, 1)
 theme_override_colors/font_shadow_color = Color(0.29, 0.11, 0.22, 1)
-theme_override_constants/outline_size = 16
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 16
 theme_override_constants/shadow_outline_size = 16
 theme_override_fonts/font = ExtResource("2_m1kxf")
 theme_override_font_sizes/font_size = 64
@@ -87,9 +93,9 @@ offset_bottom = 166.4
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.9490196, 0.9372549, 0, 1)
 theme_override_colors/font_shadow_color = Color(0.29, 0.11, 0.22, 1)
-theme_override_constants/outline_size = 16
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 16
 theme_override_constants/shadow_outline_size = 16
 theme_override_fonts/font = ExtResource("2_m1kxf")
 theme_override_font_sizes/font_size = 64
@@ -107,9 +113,9 @@ offset_bottom = 120.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0.29, 0.11, 0.22, 1)
-theme_override_constants/outline_size = 10
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 10
 theme_override_constants/shadow_outline_size = 10
 theme_override_fonts/font = ExtResource("2_m1kxf")
 theme_override_font_sizes/font_size = 54

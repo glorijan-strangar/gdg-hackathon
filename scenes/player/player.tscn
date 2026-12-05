@@ -2,45 +2,45 @@
 
 [ext_resource type="Script" uid="uid://4ws72oo1xlmr" path="res://scenes/player/player.gd" id="1_dovo2"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_gmlin"]
-[ext_resource type="Texture2D" uid="uid://b18guq8gr6h5s" path="res://assets/player_dash_sprite_sheet.png" id="3_75vfm"]
-[ext_resource type="Texture2D" uid="uid://t4xw1kicyx2f" path="res://assets/player_harpoon_sprite_sheet.png" id="3_gmlin"]
-[ext_resource type="Texture2D" uid="uid://blbmr72xt48sg" path="res://assets/Front.png" id="3_lvxji"]
-[ext_resource type="Texture2D" uid="uid://d2r25erudr1bq" path="res://assets/Back.png" id="4_p47bc"]
+[ext_resource type="Texture2D" path="res://assets/player_2x/player_dash_sprite_sheet.png" id="3_75vfm"]
+[ext_resource type="Texture2D" path="res://assets/player_2x/player_harpoon_sprite_sheet.png" id="3_gmlin"]
+[ext_resource type="Texture2D" path="res://assets/player_2x/Front.png" id="3_lvxji"]
+[ext_resource type="Texture2D" path="res://assets/player_2x/Back.png" id="4_p47bc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e66aj"]
 radius = 64.03124
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qek5x"]
 atlas = ExtResource("3_75vfm")
-region = Rect2(0, 0, 623, 630)
+region = Rect2(0, 0, 1246, 1260)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5gtgg"]
 atlas = ExtResource("3_75vfm")
-region = Rect2(623, 0, 623, 630)
+region = Rect2(1246, 0, 1246, 1260)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h17s1"]
 atlas = ExtResource("3_75vfm")
-region = Rect2(0, 630, 623, 630)
+region = Rect2(0, 1260, 1246, 1260)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_je7p5"]
 atlas = ExtResource("3_75vfm")
-region = Rect2(623, 630, 623, 630)
+region = Rect2(1246, 1260, 1246, 1260)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
 atlas = ExtResource("3_gmlin")
-region = Rect2(443, 0, 443, 443)
+region = Rect2(886, 0, 886, 886)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p47bc"]
 atlas = ExtResource("3_gmlin")
-region = Rect2(886, 0, 443, 443)
+region = Rect2(1772, 0, 886, 886)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_75vfm"]
 atlas = ExtResource("3_gmlin")
-region = Rect2(0, 0, 443, 443)
+region = Rect2(0, 0, 886, 886)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0owmy"]
 atlas = ExtResource("3_gmlin")
-region = Rect2(1329, 0, 443, 443)
+region = Rect2(2658, 0, 886, 886)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7lqv5"]
 animations = [{
@@ -115,7 +115,7 @@ one_shot = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=762717844]
 position = Vector2(0, -19)
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_7lqv5")
 animation = &"dash"
 frame = 2

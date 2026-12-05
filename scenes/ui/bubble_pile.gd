@@ -29,7 +29,7 @@ func _draw() -> void:
 		return
 
 	var diameter := clampf(minf(size.x / 24.0, size.y / 15.0), 18.0, 58.0)
-	_draw_ridge(FAR_RIDGE, size.y * 0.34, diameter * 0.55, Color(0.56, 0.76, 0.94), 813, 0.22)
+	_draw_ridge(FAR_RIDGE, size.y * 0.34, diameter * 0.55, Color(0.94, 0.76, 0.76), 813, 0.22)
 	_draw_ridge(NEAR_RIDGE, size.y * 0.21, diameter * 0.86, Color.WHITE, 2471)
 
 func _draw_ridge(profile: Array[Vector2], ridge_height: float, diameter: float, color: Color,
