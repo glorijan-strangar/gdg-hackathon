@@ -90,6 +90,8 @@ func _on_sprite_frame_changed() -> void:
 
 
 func _draw() -> void:
+	if not player_sprite.visible:
+		return
 	draw_set_transform(player_sprite.position)
 	var tip := aim_direction * GlobalGame.ball_aim_arrow_length
 	var arrow_base := tip - aim_direction * 28.0
