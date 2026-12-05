@@ -1,6 +1,6 @@
 extends Node
 
-var save_data_path = "res://bubble_vs_trouble.json"
+var save_data_path = "user://bubble_vs_trouble.json"
 
 var inventory = {
 	"devil_skins": [],
@@ -98,6 +98,8 @@ func _finish_match_if_needed() -> void:
 func save_data():
 	var file = FileAccess.open(save_data_path, FileAccess.WRITE)
 	file.store_string(str(inventory))
+	print("ASDASDASD")
+	file.close()
 
 func load_data():
 	var file = FileAccess.open(save_data_path, FileAccess.READ)
