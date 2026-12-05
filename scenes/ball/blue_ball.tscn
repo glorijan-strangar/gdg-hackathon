@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/ball/ball.tscn" id="1_ball"]
 [ext_resource type="Script" path="res://scenes/ball/blue_ball.gd" id="2_blue_ball"]
+[ext_resource type="Texture2D" path="res://assets/ice_ball.png" id="3_ice_ball"]
 
 [node name="BlueBall" instance=ExtResource("1_ball")]
 script = ExtResource("2_blue_ball")
+blue_skin = ExtResource("3_ice_ball")
