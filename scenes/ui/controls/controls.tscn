@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c4uvyvpv8xdnf"]
+
+[ext_resource type="Texture2D" uid="uid://ciw61wk6h2t30" path="res://assets/icons/x.svg" id="1_0bwkl"]
+[ext_resource type="Script" uid="uid://bwm21ujmh65kk" path="res://scenes/ui/controls/controls.gd" id="1_biqtn"]
+[ext_resource type="Texture2D" uid="uid://bgcynxaahgfuw" path="res://assets/arena_background_small_bricks.png" id="2_8fexv"]
+[ext_resource type="FontFile" uid="uid://mylj6nrm53h6" path="res://assets/fonts/FredokaOne-Regular.ttf" id="3_mqytc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fexv"]
+bg_color = Color(0, 0, 0, 0.5882353)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="Controls" type="Control" unique_id=887795001]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_biqtn")
+
+[node name="WallBackground" type="TextureRect" parent="." unique_id=1460178169]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_8fexv")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=338707173]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_0bwkl")
+
+[node name="Panel" type="Panel" parent="." unique_id=977811029]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8fexv")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel" unique_id=1425150044]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("3_mqytc")
+theme_override_font_sizes/normal_font_size = 25
+text = "Player 1:
+ - movement: A D
+ - shooting: W
+ - dash: S
+
+Player 2:
+ - movement: LEFT ARROW, RIGHT ARROW
+ - attack 1: DOWN ARROW
+ - attack 2 (ice ball): UP ARROW"
