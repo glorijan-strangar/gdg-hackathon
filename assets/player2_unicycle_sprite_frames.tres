@@ -4,42 +4,42 @@
 
 [sub_resource type="AtlasTexture" id="Atlas_0"]
 atlas = ExtResource("1_sheet")
-region = Rect2(0, 0, 443, 443)
+region = Rect2(0, 0, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_1"]
 atlas = ExtResource("1_sheet")
-region = Rect2(444, 0, 443, 443)
+region = Rect2(1000, 0, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_2"]
 atlas = ExtResource("1_sheet")
-region = Rect2(887, 0, 443, 443)
+region = Rect2(2000, 0, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_3"]
 atlas = ExtResource("1_sheet")
-region = Rect2(1331, 0, 443, 443)
+region = Rect2(3000, 0, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_4"]
 atlas = ExtResource("1_sheet")
-region = Rect2(0, 444, 443, 443)
+region = Rect2(0, 1000, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_5"]
 atlas = ExtResource("1_sheet")
-region = Rect2(444, 444, 443, 443)
+region = Rect2(1000, 1000, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_6"]
 atlas = ExtResource("1_sheet")
-region = Rect2(887, 444, 443, 443)
+region = Rect2(2000, 1000, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_7"]
 atlas = ExtResource("1_sheet")
-region = Rect2(1331, 444, 443, 443)
+region = Rect2(3000, 1000, 1000, 1000)
 filter_clip = true
 
 [resource]

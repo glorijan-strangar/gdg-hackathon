@@ -4,22 +4,22 @@
 
 [sub_resource type="AtlasTexture" id="Atlas_prepare"]
 atlas = ExtResource("1_sheet")
-region = Rect2(0, 0, 1246, 1260)
+region = Rect2(0, 0, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_push_off"]
 atlas = ExtResource("1_sheet")
-region = Rect2(1248, 0, 1246, 1260)
+region = Rect2(1000, 0, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_dash"]
 atlas = ExtResource("1_sheet")
-region = Rect2(0, 1262, 1246, 1260)
+region = Rect2(0, 1000, 1000, 1000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_brake"]
 atlas = ExtResource("1_sheet")
-region = Rect2(1248, 1262, 1246, 1260)
+region = Rect2(1000, 1000, 1000, 1000)
 filter_clip = true
 
 [resource]
