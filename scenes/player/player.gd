@@ -21,7 +21,7 @@ var can_shoot = true
 
 func _ready() -> void:
 	$Shield.hide()
-	$AnimatedSprite2D.sprite_frames = Looks.current("devils").floor
+	#$AnimatedSprite2D.sprite_frames = Looks.current("devils").floor
 	add_to_group("player1")
 	Signals.projectile_despawned.connect(func(pos):
 		can_shoot = true
@@ -89,6 +89,7 @@ func _physics_process(delta: float) -> void:
 		set_invincibility(false)
 	
 	if Input.is_action_just_pressed("shoot1") and can_shoot:
+		$AudioStreamPlayer2.play()
 		can_move = false
 		attack_stun.start()
 		Signals.spawn_projectile.emit(global_position)

@@ -5,6 +5,7 @@ const DAMAGE_FLASH := preload("res://scenes/player/damage_flash.gdshader")
 const DAMAGE_FONT := preload("res://assets/fonts/Blackbold.ttf")
 const KNOCKOUT_FRAMES := preload("res://assets/player_2x/knockout_frames.tres")
 const MENU_TITLE := preload("res://scenes/ui/menu_title.tscn")
+const CARPET_FOOTSTEPS := preload("res://scenes/player/carpet_footsteps.gd")
 const KNOCKOUT_HOLD_TIME := 0.55
 const WINNER_TITLE_DROP_TIME := 0.45
 const WINNER_TITLE_HOLD_TIME := 1.70
@@ -36,6 +37,9 @@ func _ready() -> void:
 	Signals.ball_fired.connect(_on_ceiling_player_ball_fired)
 	Signals.blue_ball_fired.connect(_on_ceiling_player_ball_fired.bind(true))
 
+	var footsteps := CARPET_FOOTSTEPS.new()
+	footsteps.name = "CarpetFootsteps"
+	$Player.add_child(footsteps)
 
 func _exit_tree() -> void:
 	if knockout_active:

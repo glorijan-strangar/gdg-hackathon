@@ -15,11 +15,17 @@ var shot_cooldown_remaining := 0.0
 @onready var blue_shot_cooldown_remaining := GlobalGame.blue_ball_shot_cooldown
 var shot_interval_remaining := 0.0
 var preparing_blue_shot := false
+var air_blow_sound := AudioStreamPlayer.new()
 
 func _ready() -> void:
-	player_sprite.sprite_frames = Looks.current("devils").ceiling
+	#player_sprite.sprite_frames = Looks.current("devils").ceiling
 	player_sprite.frame_changed.connect(_on_sprite_frame_changed)
 	player_sprite.play(&"default")
+	air_blow_sound.name = "AirBlowSound"
+	air_blow_sound.bus = &"SFX"
+	air_blow_sound.volume_db = -8.0
+	air_blow_sound.stream = preload("res://assets/sounds/player2_air_blow.wav")
+	add_child(air_blow_sound)
 	var hud_layer := CanvasLayer.new()
 	hud_layer.name = "ArenaHealth"
 	add_child(hud_layer)
@@ -70,6 +76,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	preparing_blue_shot = wants_blue
 	player_sprite.flip_h = aim_direction.x < 0.0
 	player_sprite.play(&"shooting")
+	air_blow_sound.play()
 
 
 func _on_sprite_frame_changed() -> void:

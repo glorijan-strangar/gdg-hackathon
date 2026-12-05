@@ -21,7 +21,7 @@ show_behind_parent = true
 position = Vector2(0, -102)
 scale = Vector2(0.225, 0.225)
 sprite_frames = ExtResource("3_unicycle")
-frame_progress = 0.11183588
+frame_progress = 0.53521556
 
 [node name="CollisionShape2D" parent="." index="8" unique_id=803546919]
 shape = SubResource("CircleShape2D_e5nxj")

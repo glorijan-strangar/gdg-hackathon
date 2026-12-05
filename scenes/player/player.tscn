@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4ws72oo1xlmr" path="res://scenes/player/player.gd" id="1_dovo2"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_gmlin"]
+[ext_resource type="AudioStream" uid="uid://cs7je6cl4w5ia" path="res://assets/sounds/harpoon_launch.wav" id="5_p47bc"]
 [ext_resource type="Texture2D" uid="uid://ckfep07fsxl1i" path="res://assets/icons/shield.svg" id="7_0owmy"]
 [ext_resource type="SpriteFrames" uid="uid://bvkhcwlyc6mc8" path="res://assets/devil_floor_frames.tres" id="floor_frames"]
 
@@ -46,6 +47,7 @@ _data = {
 radius = 55.0
 
 [node name="Player" type="CharacterBody2D" unique_id=313823242]
+top_level = true
 script = ExtResource("1_dovo2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1294112302]
@@ -82,3 +84,7 @@ libraries/ = SubResource("AnimationLibrary_5gtgg")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=803546919]
 position = Vector2(0, 1)
 shape = SubResource("CircleShape2D_e66aj")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=18795315]
+stream = ExtResource("5_p47bc")
+volume_db = -8.0

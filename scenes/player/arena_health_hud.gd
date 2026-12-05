@@ -14,6 +14,7 @@ var hit_remaining := Vector2.ZERO
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	last_health = Vector2i(GlobalGame.player1_health, GlobalGame.player2_health)
 
 

@@ -6,10 +6,10 @@ const SHIELD_IMPACT_SOUND := preload("res://assets/sounds/impactGlass_heavy_004.
 var size_factor := 1.0
 
 func _ready() -> void:
-	var skin := Looks.current("bubbles")
-	$Sprite2D.texture = skin.preview
-	$Sprite2D.self_modulate = skin.tint
-	add_to_group("balls")
+	#var skin := Looks.current("bubbles")
+	#$Sprite2D.texture = skin.preview
+	#$Sprite2D.self_modulate = skin.tint
+	#add_to_group("balls")
 
 	var size_multiplier := GlobalGame.ball_large_size_multiplier
 	if size_factor <= GlobalGame.ball_min_size:
