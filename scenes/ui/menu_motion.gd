@@ -110,8 +110,10 @@ func _menu_exit(title: Control, exit_sides: Dictionary[Control, float]) -> Tween
 	var motion := create_tween().set_parallel()
 	for item in exit_sides:
 		motion.tween_property(item, "position:x", -exit_sides[item] * 28.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	motion.chain().tween_property(title, "position:y", _offscreen_top(title), 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	motion.tween_property(title, "scale", TITLE_ENTRY_SCALE, 0.38)
+	motion.chain()
+	if title:
+		motion.tween_property(title, "position:y", _offscreen_top(title), 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		motion.tween_property(title, "scale", TITLE_ENTRY_SCALE, 0.38)
 	for item in exit_sides:
 		motion.tween_property(item, "position:x", _offscreen_x(item, exit_sides[item]), 0.38).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	return motion
@@ -124,13 +126,18 @@ func _on_title_impact() -> void:
 func _shake_menu(strength: float) -> void:
 	var wall: TextureRect = $BubblePile/WallBackground
 	_pad_wall(wall, SHAKE_PADDING * strength)
+	_shake_canvas(self, "position", strength).tween_callback(_pad_wall.bind(wall, 0.0))
+
+
+func _shake_canvas(target: Node, property: String, strength: float) -> Tween:
+	var rest: Vector2 = target.get(property)
 	var shake := create_tween()
-	shake.tween_property(self, "position", Vector2(9, 7) * strength, 0.03)
-	shake.tween_property(self, "position", Vector2(-7, -4) * strength, 0.04)
-	shake.tween_property(self, "position", Vector2(4, 3) * strength, 0.04)
-	shake.tween_property(self, "position", Vector2(-2, -1) * strength, 0.04)
-	shake.tween_property(self, "position", Vector2.ZERO, 0.05)
-	shake.tween_callback(_pad_wall.bind(wall, 0.0))
+	shake.tween_property(target, property, rest + Vector2(9, 7) * strength, 0.03)
+	shake.tween_property(target, property, rest + Vector2(-7, -4) * strength, 0.04)
+	shake.tween_property(target, property, rest + Vector2(4, 3) * strength, 0.04)
+	shake.tween_property(target, property, rest + Vector2(-2, -1) * strength, 0.04)
+	shake.tween_property(target, property, rest, 0.05)
+	return shake
 
 
 func _pad_wall(wall: TextureRect, padding: float) -> void:

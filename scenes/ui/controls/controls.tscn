@@ -2,15 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://ciw61wk6h2t30" path="res://assets/icons/x.svg" id="1_0bwkl"]
 [ext_resource type="Script" uid="uid://bwm21ujmh65kk" path="res://scenes/ui/controls/controls.gd" id="1_biqtn"]
-[ext_resource type="Texture2D" uid="uid://bgcynxaahgfuw" path="res://assets/arena_background_small_bricks.png" id="2_8fexv"]
-[ext_resource type="FontFile" uid="uid://mylj6nrm53h6" path="res://assets/fonts/FredokaOne-Regular.ttf" id="3_mqytc"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fexv"]
-bg_color = Color(0, 0, 0, 0.5882353)
-corner_radius_top_left = 25
-corner_radius_top_right = 25
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 25
+[ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="2_background"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_title.tscn" id="3_title"]
+[ext_resource type="StyleBox" path="res://scenes/ui/menu_panel_style.tres" id="4_panel"]
+[ext_resource type="FontFile" uid="uid://mylj6nrm53h6" path="res://assets/fonts/FredokaOne-Regular.ttf" id="5_font"]
 
 [node name="Controls" type="Control" unique_id=887795001]
 layout_mode = 3
@@ -21,60 +16,103 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_biqtn")
 
-[node name="WallBackground" type="TextureRect" parent="." unique_id=1460178169]
-z_index = -1
+[node name="BubblePile" parent="." instance=ExtResource("2_background")]
+layout_mode = 1
+
+[node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -1.0
-offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_8fexv")
-expand_mode = 1
-stretch_mode = 6
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=338707173]
+[node name="Content" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="TitleSlot" type="Control" parent="Center/Content"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" parent="Center/Content/TitleSlot" instance=ExtResource("3_title")]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 64
+text = "HOW TO PLAY"
+vertical_alignment = 1
+
+[node name="PanelSlot" type="Control" parent="Center/Content"]
+custom_minimum_size = Vector2(620, 304)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TipsPanel" type="PanelContainer" parent="Center/Content/PanelSlot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_styles/panel = ExtResource("4_panel")
+
+[node name="Players" type="HBoxContainer" parent="Center/Content/PanelSlot/TipsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TroubleTips" type="RichTextLabel" parent="Center/Content/PanelSlot/TipsPanel/Players"]
+custom_minimum_size = Vector2(278, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_font")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_constants/line_separation = 5
+bbcode_enabled = true
+text = "[color=#f2ef00]TROUBLE[/color]
+[color=#f2ef00]A / D[/color]  Move
+[color=#f2ef00]W[/color]  Fire your harpoon
+[color=#f2ef00]S[/color]  Dash
+
+Dash past bubbles, then line up a shot at Bubble."
+scroll_active = false
+
+[node name="BubbleTips" type="RichTextLabel" parent="Center/Content/PanelSlot/TipsPanel/Players"]
+custom_minimum_size = Vector2(278, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_font")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_constants/line_separation = 5
+bbcode_enabled = true
+text = "[color=#f2ef00]BUBBLE[/color]
+[color=#f2ef00]← / →[/color]  Move
+[color=#f2ef00]↓[/color]  Launch a bubble
+[color=#f2ef00]↑[/color]  Launch an ice ball
+
+Time shots with the aim arrow.
+Ice slows Trouble."
+scroll_active = false
+
+[node name="CloseButton" type="TextureButton" parent="." unique_id=338707173]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.99
+anchor_right = 0.99
+offset_left = -56.0
+offset_top = 20.0
+offset_right = -4.0
+offset_bottom = 72.0
 grow_horizontal = 0
+tooltip_text = "Back to Main Menu"
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("1_0bwkl")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="Panel" type="Panel" parent="." unique_id=977811029]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.1
-anchor_top = 0.1
-anchor_right = 0.9
-anchor_bottom = 0.9
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8fexv")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Panel" unique_id=1425150044]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.05
-anchor_top = 0.05
-anchor_right = 0.95
-anchor_bottom = 0.95
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/normal_font = ExtResource("3_mqytc")
-theme_override_font_sizes/normal_font_size = 25
-text = "Player 1:
- - movement: A D
- - shooting: W
- - dash: S
-
-Player 2:
- - movement: LEFT ARROW, RIGHT ARROW
- - attack 1: DOWN ARROW
- - attack 2 (ice ball): UP ARROW"
+[connection signal="pressed" from="CloseButton" to="." method="_on_back_pressed"]

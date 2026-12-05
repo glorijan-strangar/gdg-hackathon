@@ -1,7 +1,7 @@
 extends "res://scenes/ui/menu_motion.gd"
 
-const SPEAKER_OFF := preload("res://assets/icons/speaker_off.png")
-const MUSIC_OFF := preload("res://assets/icons/music_off.png")
+const SPEAKER_OFF := preload("res://assets/icons/speaker_off.svg")
+const MUSIC_OFF := preload("res://assets/icons/music_off.svg")
 const PANEL_SLIDE_TIME := 0.59
 const TITLE_DELAY := 0.18
 

@@ -11,16 +11,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="9_bubble_pile"]
 [ext_resource type="Material" uid="uid://n7mu45vc3qdl" path="res://scenes/ui/ball_mask.tres" id="10_ball_mask"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_poses.tscn" id="menu_poses"]
-[ext_resource type="AudioStream" path="res://assets/sounds/logo_wall_impact.wav" id="logo_wall_impact"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7suek"]
-bg_color = Color(0, 0, 0, 0.19607843)
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_otr3d"]
+[ext_resource type="AudioStream" path="res://assets/sounds/wall_slap.mp3" id="wall_slap"]
+[ext_resource type="Texture2D" path="res://assets/icons/help.svg" id="help"]
 
 [node name="MainMenu" type="Control" unique_id=1350572383]
 layout_mode = 3
@@ -208,18 +200,23 @@ texture_normal = ExtResource("7_btxxm")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="ControlsButton" type="Button" parent="." unique_id=40321396]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-theme_override_font_sizes/font_size = 65
-theme_override_styles/normal = SubResource("StyleBoxFlat_7suek")
-theme_override_styles/hover = SubResource("StyleBoxFlat_otr3d")
-text = "?"
+[node name="ControlsButton" type="TextureButton" parent="." unique_id=40321396]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.01
+anchor_right = 0.01
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 56.0
+offset_bottom = 72.0
+tooltip_text = "How to Play"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("help")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="LogoWallImpact" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("logo_wall_impact")
+stream = ExtResource("wall_slap")
 volume_db = -7.0
 bus = &"SFX"
 

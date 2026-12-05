@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/fight_intro.gd" id="1_intro"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_title.tscn" id="2_title"]
+[ext_resource type="AudioStream" path="res://assets/sounds/wall_slap.mp3" id="3_slap"]
+
+[node name="FightIntro" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+
+[node name="Overlay" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_intro")
+
+[node name="TitleSlot" type="Control" parent="Overlay"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -55.0
+offset_right = 180.0
+offset_bottom = 55.0
+mouse_filter = 2
+
+[node name="Title" parent="Overlay/TitleSlot" instance=ExtResource("2_title")]
+visible = false
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+text = "FIGHT!"
+vertical_alignment = 1
+
+[node name="WallSlap" type="AudioStreamPlayer" parent="Overlay"]
+stream = ExtResource("3_slap")
+volume_db = -7.0
+bus = &"SFX"

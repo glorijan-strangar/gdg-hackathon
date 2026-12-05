@@ -3,7 +3,7 @@ extends "res://scenes/ui/menu_motion.gd"
 const START_SLIDE_TIME := 0.49
 const SHOP_SLIDE_TIME := 0.59
 const TITLE_DELAY := 0.55
-const MUSIC_AFTER_IMPACT := 0.19
+const MUSIC_AFTER_SLAP := 0.19
 
 @onready var start_button: Button = %StartButton
 @onready var shop_button: Button = %ShopButton
@@ -17,7 +17,7 @@ var next_scene := ""
 
 func _ready() -> void:
 	$ControlsButton.pressed.connect(func():
-		get_tree().change_scene_to_file("res://scenes/ui/controls/controls.tscn")
+		_request_exit("res://scenes/ui/controls/controls.tscn")
 	)
 	
 	title_group.hide()
@@ -41,6 +41,10 @@ func _ready() -> void:
 	_slide_in(start_button, -26.0, START_SLIDE_TIME)
 	_slide_in(shop_button, 26.0, SHOP_SLIDE_TIME)
 	await _slam_title_from_camera(title_group, TITLE_DELAY).finished
+	$LogoWallImpact.play()
+	var music_entry := create_tween()
+	music_entry.tween_interval(MUSIC_AFTER_SLAP)
+	music_entry.tween_callback(Soundtrack.play_menu)
 
 	entering = false
 	if next_scene.is_empty():
@@ -51,12 +55,8 @@ func _ready() -> void:
 
 
 func _on_title_impact() -> void:
-	$LogoWallImpact.play()
 	credits.show()
 	_shake_menu(STRONG_TITLE_IMPACT)
-	var music_entry := create_tween()
-	music_entry.tween_interval(MUSIC_AFTER_IMPACT)
-	music_entry.tween_callback(Soundtrack.play_menu)
 
 
 func _on_start_pressed() -> void:
@@ -78,7 +78,7 @@ func _request_exit(destination: String) -> void:
 
 
 func _leave_menu() -> void:
-	for button in [start_button, shop_button, settings_button]:
+	for button in [start_button, shop_button, settings_button, $ControlsButton]:
 		_set_button_input(button, false)
 	credits.hide()
 	var exit_sides: Dictionary[Control, float] = {start_button: 1.0, shop_button: -1.0}

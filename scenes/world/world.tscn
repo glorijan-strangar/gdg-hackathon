@@ -121,7 +121,7 @@ texture = ExtResource("5_j2gmx")
 
 [node name="Player" parent="." unique_id=313823242 instance=ExtResource("2_1fp7r")]
 z_index = 2
-position = Vector2(4, -232)
+position = Vector2(4, -110.01)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2106818043]
 position = Vector2(-10, -520)

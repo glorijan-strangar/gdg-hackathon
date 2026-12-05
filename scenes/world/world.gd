@@ -5,6 +5,7 @@ const DAMAGE_FLASH := preload("res://scenes/player/damage_flash.gdshader")
 const DAMAGE_FONT := preload("res://assets/fonts/Blackbold.ttf")
 const KNOCKOUT_FRAMES := preload("res://assets/player_2x/knockout_frames.tres")
 const MENU_TITLE := preload("res://scenes/ui/menu_title.tscn")
+const FIGHT_INTRO := preload("res://scenes/ui/fight_intro.tscn")
 const CARPET_FOOTSTEPS := preload("res://scenes/player/carpet_footsteps.gd")
 const KNOCKOUT_HOLD_TIME := 0.55
 const WINNER_TITLE_DROP_TIME := 0.45
@@ -12,9 +13,11 @@ const WINNER_TITLE_HOLD_TIME := 1.70
 
 var damage_flashes: Dictionary[int, Tween] = {}
 var knockout_active := false
+var fight_intro_active := true
 
 func _enter_tree() -> void:
 	GlobalGame.start_match()
+	GlobalGame.set_match_paused(true)
 
 
 # Called when the node enters the scene tree for the first time.
@@ -41,8 +44,22 @@ func _ready() -> void:
 	footsteps.name = "CarpetFootsteps"
 	$Player.add_child(footsteps)
 
+	var intro := FIGHT_INTRO.instantiate()
+	add_child(intro)
+	var overlay = intro.get_node("Overlay")
+	overlay.fight_started.connect(_unlock_fight)
+	overlay.play($Camera2D)
+
+
+func _unlock_fight() -> void:
+	fight_intro_active = false
+	GlobalGame.set_match_paused(false)
+
+
 func _exit_tree() -> void:
-	if knockout_active:
+	if fight_intro_active:
+		GlobalGame.set_match_paused(false)
+	elif knockout_active:
 		get_tree().paused = false
 
 

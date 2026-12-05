@@ -8,8 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="6_bubble_pile"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_poses.tscn" id="menu_poses"]
 
-[ext_resource type="Texture2D" path="res://assets/icons/speaker_on.png" id="speaker_on"]
-[ext_resource type="Texture2D" path="res://assets/icons/music_on.png" id="music_on"]
+[ext_resource type="Texture2D" path="res://assets/icons/speaker_on.svg" id="speaker_on"]
+[ext_resource type="Texture2D" path="res://assets/icons/music_on.svg" id="music_on"]
 
 [ext_resource type="StyleBox" path="res://scenes/ui/menu_panel_style.tres" id="menu_panel"]
 
