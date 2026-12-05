@@ -10,7 +10,7 @@ const CEILING_FRAMES := preload("res://assets/player2_unicycle_red_balloon_frame
 const CATALOG := {
 	"devils": {
 		"classic": {"name": "Classic Devil", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
-		"ember": {"name": "Ember Imp", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
+		#"ember": {"name": "Ember Imp", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
 		"clown": {"name": "Clown", "preview": preload("res://assets/skins/clown/Front.png"), "floor": preload("res://assets/skins/clown/floor_frames.tres"), "ceiling": CEILING_FRAMES},
 		#"midnight": {"name": "Midnight Hex", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
 		#"royal": {"name": "Royal Fiend", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},

@@ -1,4 +1,4 @@
-extends Label
+extends Button
 
 var hovered := false
 
