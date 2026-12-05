@@ -44,6 +44,7 @@ func _on_body_entered(body: Node2D) -> void:
 		queue_free()
 	elif body.is_in_group("ball"):
 		spent = true
+		$AudioStreamPlayer2D.play()
 		Signals.projectile_despawned.emit(global_position)
 		Signals.spawn_power_up.emit(global_position)
 		body.split()

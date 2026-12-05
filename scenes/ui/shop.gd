@@ -1,14 +1,22 @@
-extends Control
+extends "res://scenes/ui/menu_motion.gd"
 
 const CARD := preload("res://scenes/ui/look_card.tscn")
+const PANEL_SLIDE_TIME := 0.59
+const TITLE_DELAY := 0.18
+
 @export var selecting_skin := false
 @onready var cards: HBoxContainer = %Cards
+@onready var title: Label = %Title
+@onready var card_scroll: ScrollContainer = %Scroll
+
+var entering := true
+var next_scene := ""
 
 func _ready() -> void:
 	PaymentClient.purchase_finished.connect(_on_purchase_finished)
 	%Close.pressed.connect(_back)
 	if selecting_skin:
-		%Title.text = Looks.category.to_upper()
+		title.text = Looks.category.to_upper()
 		for id in Looks.CATALOG[Looks.category]:
 			var skin: Dictionary = Looks.CATALOG[Looks.category][id]
 			var card := _add_card(skin.name.to_upper(), skin.preview)
@@ -24,6 +32,23 @@ func _ready() -> void:
 			var action: Button = card.get_node("Column/Action")
 			action.text = "CHANGE"
 			action.pressed.connect(_open_category.bind(group))
+
+	_set_card_input(false)
+	var entry_sides: Dictionary[Control, float] = {card_scroll: 1.0}
+	await _menu_entrance(title, entry_sides, PANEL_SLIDE_TIME, TITLE_DELAY)
+	if not is_inside_tree():
+		return
+	entering = false
+	if next_scene.is_empty():
+		_set_card_input(true)
+	else:
+		_leave_shop()
+
+
+func _set_card_input(enabled: bool) -> void:
+	for card in cards.get_children():
+		_set_button_input(card.get_node("Column/Action"), enabled)
+
 
 func _add_card(title: String, texture: Texture2D) -> PanelContainer:
 	var card := CARD.instantiate() as PanelContainer
@@ -52,6 +77,8 @@ func _refresh_actions() -> void:
 			action.disabled = false
 
 func _on_action(id: String) -> void:
+	if entering or not next_scene.is_empty():
+		return
 	var group := Looks.category
 
 	if id in Looks.owned[group]:
@@ -68,13 +95,32 @@ func _on_action(id: String) -> void:
 		print("Za sada je povezano samo plaćanje za Ember Imp.")
 
 func _open_category(group: String) -> void:
+	if not next_scene.is_empty():
+		return
 	Looks.category = group
-	get_tree().change_scene_to_file("res://scenes/ui/skin_selection.tscn")
+	_request_exit("res://scenes/ui/skin_selection.tscn")
 
 func _back() -> void:
 	var path := "res://scenes/ui/shop.tscn" if selecting_skin else "res://scenes/ui/main_menu.tscn"
-	get_tree().change_scene_to_file(path)
-	
+	_request_exit(path)
+
+
+func _request_exit(destination: String) -> void:
+	if not next_scene.is_empty():
+		return
+	next_scene = destination
+	if not entering:
+		_leave_shop()
+
+
+func _leave_shop() -> void:
+	_set_card_input(false)
+	%Close.disabled = true
+	var exit_sides: Dictionary[Control, float] = {card_scroll: -1.0}
+	await _menu_exit(title, exit_sides).finished
+	get_tree().change_scene_to_file(next_scene)
+
+
 func _on_purchase_finished(
 	group: String,
 	look_id: String,

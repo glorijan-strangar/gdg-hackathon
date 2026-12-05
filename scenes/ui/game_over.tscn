@@ -101,35 +101,82 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=988183325]
 layout_mode = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 22
 
-[node name="Title" parent="CenterContainer/VBoxContainer" unique_id=1515429940 instance=ExtResource("menu_title")]
+[node name="TitleSlot" type="Control" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 87)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" parent="CenterContainer/VBoxContainer/TitleSlot" unique_id=1515429940 instance=ExtResource("menu_title")]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
 text = "GAME OVER"
 
 [node name="MatchDetails" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=257964439]
 layout_mode = 2
-theme_override_constants/separation = 36
+theme_override_constants/separation = 24
 alignment = 1
 
-[node name="Winner" type="Label" parent="CenterContainer/VBoxContainer/MatchDetails" unique_id=23566025]
-unique_name_in_owner = true
+[node name="WinnerSlot" type="Control" parent="CenterContainer/VBoxContainer/MatchDetails"]
+custom_minimum_size = Vector2(202, 32)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="Winner" type="Label" parent="CenterContainer/VBoxContainer/MatchDetails/WinnerSlot" unique_id=23566025]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
 theme_override_fonts/font = ExtResource("5_details_font")
 theme_override_font_sizes/font_size = 26
 text = "TROUBLE WINS"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="MatchDuration" type="Label" parent="CenterContainer/VBoxContainer/MatchDetails" unique_id=1575210900]
-unique_name_in_owner = true
+[node name="MatchDurationSlot" type="Control" parent="CenterContainer/VBoxContainer/MatchDetails"]
+custom_minimum_size = Vector2(224, 32)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="MatchDuration" type="Label" parent="CenterContainer/VBoxContainer/MatchDetails/MatchDurationSlot" unique_id=1575210900]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
 theme_override_fonts/font = ExtResource("5_details_font")
 theme_override_font_sizes/font_size = 26
 text = "DURATION 00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="BackToMenu" parent="CenterContainer/VBoxContainer" unique_id=1179527608 instance=ExtResource("2_button")]
+[node name="RematchSlot" type="Control" parent="CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(400, 78)
 layout_mode = 2
 size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Rematch" parent="CenterContainer/VBoxContainer/RematchSlot" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "REMATCH"
+
+[node name="BackToMenuSlot" type="Control" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(400, 78)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="BackToMenu" parent="CenterContainer/VBoxContainer/BackToMenuSlot" unique_id=1179527608 instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
 text = "BACK TO MENU"
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/RematchSlot/Rematch" to="." method="_on_rematch_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/BackToMenuSlot/BackToMenu" to="." method="_on_back_to_menu_pressed"]

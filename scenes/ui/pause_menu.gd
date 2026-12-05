@@ -22,6 +22,11 @@ func _resume() -> void:
 	GlobalGame.set_match_paused(false)
 
 
+func _rematch() -> void:
+	_resume()
+	get_tree().reload_current_scene()
+
+
 func _back_to_menu() -> void:
 	_resume()
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")

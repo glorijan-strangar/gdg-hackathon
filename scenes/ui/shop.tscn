@@ -34,9 +34,16 @@ offset_bottom = -26.0
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="Title" type="Label" parent="Layout" unique_id=511170392]
-unique_name_in_owner = true
+[node name="TitleSlot" type="Control" parent="Layout"]
+custom_minimum_size = Vector2(0, 73)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Layout/TitleSlot" unique_id=511170392]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
 theme_override_colors/font_color = Color(0.9490196, 0.9372549, 0, 1)
 theme_override_colors/font_shadow_color = Color(0.29, 0.11, 0.22, 1)
 theme_override_constants/shadow_offset_x = 3
@@ -49,21 +56,28 @@ text = "LOOKS"
 horizontal_alignment = 1
 script = ExtResource("4_title")
 
-[node name="Scroll" type="ScrollContainer" parent="Layout" unique_id=1565469665]
+[node name="CardsSlot" type="Control" parent="Layout"]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Layout/CardsSlot" unique_id=1565469665]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
 follow_focus = true
 
-[node name="Center" type="CenterContainer" parent="Layout/Scroll" unique_id=528750244]
+[node name="Center" type="CenterContainer" parent="Layout/CardsSlot/Scroll" unique_id=528750244]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="CardsPanel" type="PanelContainer" parent="Layout/Scroll/Center" unique_id=532060658]
+[node name="CardsPanel" type="PanelContainer" parent="Layout/CardsSlot/Scroll/Center" unique_id=532060658]
 layout_mode = 2
 theme_override_styles/panel = ExtResource("menu_panel")
 
-[node name="Cards" type="HBoxContainer" parent="Layout/Scroll/Center/CardsPanel" unique_id=929359978]
+[node name="Cards" type="HBoxContainer" parent="Layout/CardsSlot/Scroll/Center/CardsPanel" unique_id=929359978]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 20

@@ -63,6 +63,13 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "CONTINUE"
 
+[node name="Rematch" parent="Center/Content/Panel/Actions" instance=ExtResource("button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "REMATCH"
+
 [node name="BackToMenu" parent="Center/Content/Panel/Actions" instance=ExtResource("button")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(320, 64)
@@ -71,4 +78,5 @@ theme_override_font_sizes/font_size = 30
 text = "BACK TO MENU"
 
 [connection signal="pressed" from="Center/Content/Panel/Actions/Continue" to="." method="_resume"]
+[connection signal="pressed" from="Center/Content/Panel/Actions/Rematch" to="." method="_rematch"]
 [connection signal="pressed" from="Center/Content/Panel/Actions/BackToMenu" to="." method="_back_to_menu"]
