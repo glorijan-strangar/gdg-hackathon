@@ -3,6 +3,9 @@ extends RigidBody2D
 var size_factor := 1.0
 
 func _ready() -> void:
+	var skin := Looks.current("bubbles")
+	$Sprite2D.texture = skin.preview
+	$Sprite2D.self_modulate = skin.tint
 	add_to_group("balls")
 
 	var size_multiplier := GlobalGame.ball_large_size_multiplier

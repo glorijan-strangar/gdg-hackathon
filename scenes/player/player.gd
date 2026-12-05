@@ -15,6 +15,7 @@ var is_invincible = false
 var can_shoot = true
 
 func _ready() -> void:
+	$AnimatedSprite2D.sprite_frames = Looks.current("devils").floor
 	add_to_group("player1")
 	Signals.projectile_despawned.connect(func(pos):
 		can_shoot = true
