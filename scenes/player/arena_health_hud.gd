@@ -5,6 +5,8 @@ const BAR_SIZE := Vector2(384, 48)
 const EDGE_PADDING := Vector2(28, 24)
 const SEGMENT_COUNT := 10
 const COOLDOWN_RADIUS := 25.0
+const BUBBLE_PORTRAIT := preload("res://assets/player2_unicycle_red_balloon.png")
+const BUBBLE_HEAD_REGION := Rect2(356, 76, 266, 220)
 
 var dash_timer: Timer
 var cooldown_scale_reference: Node2D
@@ -75,8 +77,8 @@ func _draw_health_bar(index: int, origin: Vector2) -> void:
 
 	var badge := Rect2(origin + Vector2(8, 7), Vector2(35, 34))
 	draw_style_box(_panel_style(Color("#2b3342"), player_color), badge)
+	_draw_head_portrait(index, badge.grow(-3))
 	var font := ThemeDB.fallback_font
-	draw_string(font, origin + Vector2(14, 30), "P%d" % (index + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, player_color)
 	var hp := "%d / %d" % [last_health[index], max_health]
 	draw_string(font, origin + Vector2(51, 18), hp, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#f6f1e5"))
 
@@ -94,6 +96,21 @@ func _draw_health_bar(index: int, origin: Vector2) -> void:
 		if segment.size.x > 0.0:
 			draw_rect(segment, fill_color.lerp(Color("#fff2db"), hit * 0.65))
 			draw_rect(Rect2(segment.position, Vector2(segment.size.x, 3)), fill_color.lightened(0.35))
+
+
+func _draw_head_portrait(index: int, slot: Rect2) -> void:
+	var texture: Texture2D = BUBBLE_PORTRAIT
+	var region := BUBBLE_HEAD_REGION
+	if index == 0:
+		var skin := Looks.current("devils")
+		var classic: Dictionary = Looks.CATALOG["devils"]["classic"]
+		texture = skin.get("preview", classic.preview)
+		region = skin.get("head_region", classic.head_region)
+
+	var factor := minf(slot.size.x / region.size.x, slot.size.y / region.size.y)
+	var size := region.size * factor
+	var target := Rect2(slot.get_center() - size * 0.5, size)
+	draw_texture_rect_region(texture, target, region)
 
 
 func _panel_style(fill: Color, border: Color) -> StyleBoxFlat:

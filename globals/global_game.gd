@@ -170,3 +170,7 @@ func load_data():
 	var saved: Variant = JSON.parse_string(txt.replace("<null>", "null"))
 	if saved is Dictionary:
 		inventory.merge(saved, true)
+
+	var equipped_skin = inventory.get("current_devil_skin")
+	if equipped_skin is String and Looks.CATALOG["devils"].has(equipped_skin):
+		Looks.select("devils", equipped_skin)

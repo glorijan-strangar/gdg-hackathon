@@ -70,7 +70,7 @@ func _refresh_actions() -> void:
 			#print("OWNED: ", id)
 			#action.text = "EQUIP"
 			#action.disabled = false
-		elif id in GlobalGame.inventory.get("devil_skins", []):
+		elif id == "classic" or id in GlobalGame.inventory.get("devil_skins", []):
 			action.text = "EQUIP"
 			action.disabled = false
 		else:
@@ -84,10 +84,10 @@ func _on_action(id: String) -> void:
 
 	#if id in Looks.owned[group] or id in GlobalGame.inventory.get("devil_skins", []):
 	#if id in Looks.owned[group] or id in GlobalGame.inventory.get("devil_skins", []):
-	if id in GlobalGame.inventory.get("devil_skins", []):
-		Looks.select(group, id)
+	if id == "classic" or id in GlobalGame.inventory.get("devil_skins", []):
 		GlobalGame.inventory["current_devil_skin"] = id
 		Looks.select(group, id)
+		GlobalGame.save_data()
 		_refresh_actions()
 	#elif group == "devils" and id == "ember":
 		#PaymentClient.buy_skin("skin1", group, id)

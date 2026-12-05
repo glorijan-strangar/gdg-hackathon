@@ -9,19 +9,25 @@ const CEILING_FRAMES := preload("res://assets/player2_unicycle_red_balloon_frame
 # Replace the placeholder preview and both SpriteFrames on each devil independently.
 const CATALOG := {
 	"devils": {
-		"classic": {"name": "Classic Devil", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
+		"classic": {
+			"name": "Classic Devil",
+			"preview": FRONT,
+			"floor": FLOOR_FRAMES,
+			"ceiling": CEILING_FRAMES,
+			"head_region": Rect2(375, 136, 247, 223),
+		},
 		#"ember": {"name": "Ember Imp", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
-		#"clown": {
-			#"name": "Clown",
-			#"preview": preload("res://assets/skins/clown/Front.png"),
-			#"floor": preload("res://assets/skins/clown/floor_frames.tres"),
-			#"ceiling": CEILING_FRAMES,
-			#"menu_pose": preload("res://assets/skins/clown/menu_pose.png"),
-			#"win_pose": preload("res://assets/skins/clown/win_pose.png"),
-			#"loss_pose": preload("res://assets/skins/clown/loss_pose.png"),
-		#},
-		#"ember": {"name": "Ember Imp", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
-		"clown": {"name": "Clown", "preview": preload("res://assets/skins/clown/Front.png"), "floor": preload("res://assets/skins/clown/floor_frames.tres"), "ceiling": CEILING_FRAMES},
+		"clown": {
+			"name": "Clown",
+			"preview": preload("res://assets/skins/clown/Front.png"),
+			"head_region": Rect2(354, 136, 292, 191),
+			"floor": preload("res://assets/skins/clown/floor_frames.tres"),
+			"ceiling": CEILING_FRAMES,
+			"menu_pose": preload("res://assets/skins/clown/menu_pose.png"),
+			"win_pose": preload("res://assets/skins/clown/win_pose.png"),
+			"loss_pose": preload("res://assets/skins/clown/loss_pose.png"),
+		},
+
 		#"midnight": {"name": "Midnight Hex", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
 		#"royal": {"name": "Royal Fiend", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
 	}
