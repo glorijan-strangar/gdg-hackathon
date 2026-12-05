@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://wc0yux083pt3" path="res://assets/player_2x/menu_pose.png" id="11_menu_pose"]
 [ext_resource type="Texture2D" uid="uid://ctp48235vgqyj" path="res://assets/player_2x/player2_menu_pose.png" id="12_player2_pose"]
+[ext_resource type="Script" path="res://scenes/ui/menu_poses.gd" id="3_poses"]
+[ext_resource type="Script" path="res://scenes/ui/skin_portrait.gd" id="4_portrait"]
 
 [node name="MenuPoses" type="Control" unique_id=322879918]
 layout_mode = 3
@@ -11,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("3_poses")
 
 [node name="MenuCharacter" type="TextureRect" parent="." unique_id=1742569083]
 layout_mode = 1
@@ -28,6 +31,9 @@ mouse_filter = 2
 texture = ExtResource("11_menu_pose")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("4_portrait")
+classic_bounds = Rect2(198, 30, 802, 1260)
+clown_bounds = Rect2(200, 20, 599, 960)
 
 [node name="Player2MenuCharacter" type="TextureRect" parent="." unique_id=870699478]
 layout_mode = 1

@@ -79,9 +79,8 @@ func _on_action(id: String) -> void:
 	var group := Looks.category
 
 	if id in Looks.owned[group] or id in GlobalGame.inventory.get("devil_skins", []):
-		Looks.select(group, id)
 		GlobalGame.inventory["current_devil_skin"] = id
-		Signals.update_devil_skin_player1.emit()
+		Looks.select(group, id)
 		_refresh_actions()
 	elif group == "devils" and id == "ember":
 		PaymentClient.buy_skin("skin1", group, id)

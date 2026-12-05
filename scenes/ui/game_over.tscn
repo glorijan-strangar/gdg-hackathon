@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_title.tscn" id="menu_title"]
 [ext_resource type="Texture2D" uid="uid://bl0ucrlt8fo4l" path="res://assets/player_2x/trouble_loss.png" id="trouble_loss"]
 [ext_resource type="Texture2D" uid="uid://clim4ant071w4" path="res://assets/player_2x/trouble_win.png" id="trouble_win"]
+[ext_resource type="Script" path="res://scenes/ui/skin_portrait.gd" id="skin_portrait"]
 
 [node name="GameOver" type="Control" unique_id=8921304]
 layout_mode = 3
@@ -38,6 +39,9 @@ mouse_filter = 2
 texture = ExtResource("trouble_win")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("skin_portrait")
+classic_bounds = Rect2(195, 43, 833, 1227)
+clown_bounds = Rect2(176, 10, 648, 940)
 
 [node name="TroubleLossPose" type="TextureRect" parent="." unique_id=1706087111]
 visible = false
@@ -55,6 +59,9 @@ mouse_filter = 2
 texture = ExtResource("trouble_loss")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("skin_portrait")
+classic_bounds = Rect2(111, 97, 922, 1128)
+clown_bounds = Rect2(113, 70, 774, 880)
 
 [node name="BubbleWinPose" type="TextureRect" parent="." unique_id=836419978]
 visible = false

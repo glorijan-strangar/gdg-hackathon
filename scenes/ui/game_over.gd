@@ -31,9 +31,18 @@ func _ready() -> void:
 		return
 
 	_show_result(GlobalGame.winning_player)
+	var devil := Looks.current("devils")
 	if GlobalGame.winning_player == 0:
-		$TroubleWinPose.texture = preload("res://assets/player_2x/menu_pose.png")
+		var menu_pose: Texture2D = devil.get("menu_pose")
+		if menu_pose:
+			$TroubleWinPose.clown_bounds = Rect2(200, 20, 599, 960)
+			$TroubleWinPose.show_skin(menu_pose)
+		else:
+			$TroubleWinPose.texture = preload("res://assets/player_2x/menu_pose.png")
 		$BubbleLossPose.texture = preload("res://assets/player_2x/player2_menu_pose.png")
+	else:
+		$TroubleWinPose.show_skin(devil.get("win_pose"))
+		$TroubleLossPose.show_skin(devil.get("loss_pose"))
 
 	var seconds := GlobalGame.match_duration_seconds
 	var minutes := floori(seconds / 60.0)
