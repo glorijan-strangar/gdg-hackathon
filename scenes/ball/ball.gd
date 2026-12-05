@@ -146,7 +146,6 @@ func _on_body_entered(body: Node) -> void:
 		if "is_invincible" in body:
 			if not body.is_invincible and not body.has_shield:
 				GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - damage)
-				_show_hit_damage.call_deferred(body, damage)
 				_play_balloon_pop.call_deferred()
 				queue_free()
 			if body.has_shield:
@@ -169,26 +168,3 @@ func _on_body_entered(body: Node) -> void:
 	var vertical_rise := maxf(0.0, bounce_height - 2.0 * ball_shape.radius)
 	var bounce_speed := sqrt(2.0 * get_gravity().y * vertical_rise)
 	set_deferred("linear_velocity", Vector2(horizontal_speed, -bounce_speed))
-
-
-func _show_hit_damage(player: Node, damage: int) -> void:
-	if not is_instance_valid(player):
-		return
-
-	var damage_label := Label.new()
-	damage_label.text = "-%d" % damage
-	damage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	damage_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	damage_label.position = Vector2(-40, -105)
-	damage_label.size.x = 80
-	damage_label.z_index = 2
-	damage_label.add_theme_color_override("font_color", Color("#ff4d55"))
-	damage_label.add_theme_color_override("font_outline_color", Color("#291117"))
-	damage_label.add_theme_constant_override("outline_size", 5)
-	damage_label.add_theme_font_size_override("font_size", 34)
-	player.add_child(damage_label)
-
-	var tween := damage_label.create_tween().set_parallel()
-	tween.tween_property(damage_label, "position:y", -145.0, 0.85)
-	tween.tween_property(damage_label, "modulate:a", 0.0, 0.35).set_delay(0.5)
-	tween.chain().tween_callback(damage_label.queue_free)

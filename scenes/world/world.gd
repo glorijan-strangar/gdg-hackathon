@@ -1,6 +1,16 @@
 extends Node2D
 
 const BALL_SCENE := preload("res://scenes/ball/ball.tscn")
+const DAMAGE_FLASH := preload("res://scenes/player/damage_flash.gdshader")
+const DAMAGE_FONT := preload("res://assets/fonts/Blackbold.ttf")
+const KNOCKOUT_FRAMES := preload("res://assets/player_2x/knockout_frames.tres")
+const MENU_TITLE := preload("res://scenes/ui/menu_title.tscn")
+const KNOCKOUT_HOLD_TIME := 0.55
+const WINNER_TITLE_DROP_TIME := 0.45
+const WINNER_TITLE_HOLD_TIME := 1.70
+
+var damage_flashes: Dictionary[int, Tween] = {}
+var knockout_active := false
 
 func _enter_tree() -> void:
 	GlobalGame.start_match()
@@ -8,6 +18,8 @@ func _enter_tree() -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	GlobalGame.player_damaged.connect(_show_damage_feedback, CONNECT_DEFERRED)
+	GlobalGame.match_finished.connect(_play_match_end, CONNECT_DEFERRED)
 	Signals.spawn_power_up.connect(func(pos):
 		var rand = randi_range(1, 100)
 		
@@ -23,6 +35,105 @@ func _ready() -> void:
 	
 	Signals.ball_fired.connect(_on_ceiling_player_ball_fired)
 	Signals.blue_ball_fired.connect(_on_ceiling_player_ball_fired.bind(true))
+
+
+func _exit_tree() -> void:
+	if knockout_active:
+		get_tree().paused = false
+
+
+func _play_match_end(winner: int) -> void:
+	var tree := get_tree()
+	knockout_active = true
+	tree.paused = true
+	var bubble_lost := winner == 1
+	var player: Node2D = $CeilingPlayer if bubble_lost else $Player
+	var sprite: AnimatedSprite2D = player.get_node("AnimatedSprite2D")
+	var knockout := AnimatedSprite2D.new()
+	knockout.name = "Knockout"
+	knockout.sprite_frames = KNOCKOUT_FRAMES
+	knockout.position = sprite.position
+	knockout.scale = sprite.scale
+	knockout.flip_h = sprite.flip_h if bubble_lost else false
+	knockout.material = sprite.material
+	knockout.process_mode = Node.PROCESS_MODE_ALWAYS
+	player.add_child(knockout)
+	sprite.hide()
+	player.queue_redraw()
+	knockout.play(&"bubble" if bubble_lost else &"trouble")
+
+	await knockout.animation_finished
+	await tree.create_timer(KNOCKOUT_HOLD_TIME).timeout
+	await _reveal_winner(winner).finished
+	await tree.create_timer(WINNER_TITLE_HOLD_TIME).timeout
+	knockout_active = false
+	tree.paused = false
+	tree.change_scene_to_file("res://scenes/ui/game_over.tscn")
+
+
+func _reveal_winner(winner: int) -> Tween:
+	var overlay := CanvasLayer.new()
+	overlay.name = "WinnerReveal"
+	overlay.layer = 10
+	add_child(overlay)
+
+	var title := MENU_TITLE.instantiate() as Label
+	title.name = "Title"
+	title.text = "TROUBLE WINS" if winner == 1 else "BUBBLE WINS"
+	title.add_theme_font_size_override("font_size", 68)
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title.modulate.a = 0.0
+	overlay.add_child(title)
+	title.anchor_right = 1.0
+	title.anchor_top = 0.37
+	title.anchor_bottom = 0.37
+	title.offset_left = 0.0
+	title.offset_top = -106.0
+	title.offset_right = 0.0
+	title.offset_bottom = -6.0
+
+	var drop := title.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel()
+	drop.tween_property(title, "position:y", title.position.y + 56.0, WINNER_TITLE_DROP_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	drop.tween_property(title, "modulate:a", 1.0, WINNER_TITLE_DROP_TIME)
+	return drop
+
+
+func _show_damage_feedback(player_number: int, health_lost: int) -> void:
+	var player: Node2D = $Player if player_number == 1 else $CeilingPlayer
+	var sprite: AnimatedSprite2D = player.get_node("AnimatedSprite2D")
+	if damage_flashes.has(player_number):
+		damage_flashes[player_number].kill()
+	var flash := ShaderMaterial.new()
+	flash.shader = DAMAGE_FLASH
+	flash.set_shader_parameter("strength", 1.0)
+	sprite.material = flash
+	var flash_tween := sprite.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	damage_flashes[player_number] = flash_tween
+	flash_tween.tween_property(flash, "shader_parameter/strength", 0.0, 0.25)
+
+	var popup := Label.new()
+	popup.text = "-%d" % health_lost
+	popup.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	popup.z_index = 4
+	popup.add_theme_font_override("font", DAMAGE_FONT)
+	popup.add_theme_font_size_override("font_size", 48)
+	popup.add_theme_color_override("font_color", Color("#ff6668"))
+	popup.add_theme_color_override("font_outline_color", Color("#351422"))
+	popup.add_theme_color_override("font_shadow_color", Color("#351422"))
+	popup.add_theme_constant_override("outline_size", 10)
+	popup.add_theme_constant_override("shadow_offset_y", 5)
+	add_child(popup)
+	popup.size.x = 120
+	var side := -1.0 if randf() < 0.5 else 1.0
+	popup.global_position = player.global_position + Vector2(side * 92.0 - popup.size.x * 0.5, -92)
+
+	var rise := popup.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel()
+	rise.tween_property(popup, "position:y", popup.position.y - 76.0, 0.75).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	rise.tween_property(popup, "position:x", popup.position.x + side * 50.0, 0.75).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	rise.tween_property(popup, "modulate:a", 0.0, 0.25).set_delay(0.50)
+	rise.chain().tween_callback(popup.queue_free)
 
 
 func _on_ceiling_player_ball_fired(spawn_position: Vector2, direction: Vector2, is_blue := false) -> void:

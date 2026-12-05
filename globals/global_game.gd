@@ -1,5 +1,8 @@
 extends Node
 
+signal player_damaged(player_number: int, health_lost: int)
+signal match_finished(winner: int)
+
 var save_data_path = "user://bubble_vs_trouble.json"
 
 var inventory = {
@@ -18,11 +21,17 @@ const STARTING_HEALTH := 10
 var max_health = STARTING_HEALTH
 var player1_health := STARTING_HEALTH:
 	set(value):
+		var lost := mini(player1_health, max_health) - maxi(value, 0)
 		player1_health = value
+		if lost > 0:
+			player_damaged.emit(1, lost)
 		_finish_match_if_needed()
 var player2_health := STARTING_HEALTH:
 	set(value):
+		var lost := mini(player2_health, max_health) - maxi(value, 0)
 		player2_health = value
+		if lost > 0:
+			player_damaged.emit(2, lost)
 		_finish_match_if_needed()
 var ball_damage := 1
 var ball_large_damage := 2
@@ -31,6 +40,7 @@ var projectil_damage := 2
 var winning_player := 0
 var match_duration_seconds := 0
 var _match_started_at_msec := -1
+var _paused_at_msec := -1
 
 # Players and harpoon
 var floor_player_move_speed := 300.0
@@ -79,11 +89,22 @@ func _ready() -> void:
 
 func start_match() -> void:
 	_match_started_at_msec = -1
+	_paused_at_msec = -1
 	player1_health = max_health
 	player2_health = max_health
 	winning_player = 0
 	match_duration_seconds = 0
 	_match_started_at_msec = Time.get_ticks_msec()
+
+
+func set_match_paused(value: bool) -> void:
+	if value and _paused_at_msec < 0:
+		_paused_at_msec = Time.get_ticks_msec()
+	elif not value and _paused_at_msec >= 0:
+		if _match_started_at_msec >= 0:
+			_match_started_at_msec += Time.get_ticks_msec() - _paused_at_msec
+		_paused_at_msec = -1
+	get_tree().paused = value
 
 
 func _finish_match_if_needed() -> void:
@@ -93,7 +114,7 @@ func _finish_match_if_needed() -> void:
 	winning_player = 2 if player1_health <= 0 else 1
 	match_duration_seconds = floori((Time.get_ticks_msec() - _match_started_at_msec) / 1000.0)
 	_match_started_at_msec = -1
-	get_tree().change_scene_to_file.call_deferred("res://scenes/ui/game_over.tscn")
+	match_finished.emit(winning_player)
 
 func save_data():
 	var file = FileAccess.open(save_data_path, FileAccess.WRITE)

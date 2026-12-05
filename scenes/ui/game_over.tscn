@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cr5pnxs7gsq0q" path="res://scenes/ui/game_over.gd" id="1_game_over"]
 [ext_resource type="PackedScene" uid="uid://lrcvgf8bvc3y" path="res://scenes/ui/menu_button.tscn" id="2_button"]
-[ext_resource type="FontFile" uid="uid://bthrtqkf4wqa0" path="res://assets/fonts/Blackbold.ttf" id="3_title_font"]
-[ext_resource type="Script" uid="uid://cgx8dq2kj53q1" path="res://scenes/ui/title.gd" id="4_title"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_title.tscn" id="menu_title"]
 [ext_resource type="FontFile" uid="uid://mylj6nrm53h6" path="res://assets/fonts/FredokaOne-Regular.ttf" id="5_details_font"]
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="6_bubble_pile"]
 [ext_resource type="Texture2D" uid="uid://ckbj86e4vhdav" path="res://assets/player_2x/bubble_loss.png" id="bubble_loss"]
@@ -104,19 +103,9 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1515429940]
+[node name="Title" parent="CenterContainer/VBoxContainer" unique_id=1515429940 instance=ExtResource("menu_title")]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9490196, 0.9372549, 0, 1)
-theme_override_colors/font_shadow_color = Color(0.29, 0.11, 0.22, 1)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 6
-theme_override_constants/outline_size = 16
-theme_override_constants/shadow_outline_size = 16
-theme_override_fonts/font = ExtResource("3_title_font")
-theme_override_font_sizes/font_size = 76
 text = "GAME OVER"
-horizontal_alignment = 1
-script = ExtResource("4_title")
 
 [node name="MatchDetails" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=257964439]
 layout_mode = 2

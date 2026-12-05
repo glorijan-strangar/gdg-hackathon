@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_title.tscn" id="title"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_button.tscn" id="button"]
+[ext_resource type="StyleBox" path="res://scenes/ui/menu_panel_style.tres" id="panel"]
+
+[sub_resource type="Shader" id="blur"]
+code = "shader_type canvas_item;
+
+uniform sampler2D arena : hint_screen_texture, repeat_disable, filter_linear_mipmap;
+
+void fragment() {
+	vec3 blurred = textureLod(arena, SCREEN_UV, 2.2).rgb;
+	COLOR = vec4(blurred * 0.84, 1.0);
+}"
+
+[sub_resource type="ShaderMaterial" id="blur_material"]
+shader = SubResource("blur")
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 12
+visible = false
+script = ExtResource("pause")
+
+[node name="Blur" type="ColorRect" parent="."]
+material = SubResource("blur_material")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" parent="Center/Content" instance=ExtResource("title")]
+layout_mode = 2
+text = "PAUSED"
+
+[node name="Panel" type="PanelContainer" parent="Center/Content"]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("panel")
+
+[node name="Actions" type="VBoxContainer" parent="Center/Content/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Continue" parent="Center/Content/Panel/Actions" instance=ExtResource("button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "CONTINUE"
+
+[node name="BackToMenu" parent="Center/Content/Panel/Actions" instance=ExtResource("button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "BACK TO MENU"
+
+[connection signal="pressed" from="Center/Content/Panel/Actions/Continue" to="." method="_resume"]
+[connection signal="pressed" from="Center/Content/Panel/Actions/BackToMenu" to="." method="_back_to_menu"]
