@@ -2,11 +2,8 @@
 
 [ext_resource type="Script" uid="uid://4ws72oo1xlmr" path="res://scenes/player/player.gd" id="1_dovo2"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_gmlin"]
-[ext_resource type="SpriteFrames" uid="uid://bvkhcwlyc6mc8" path="res://assets/devil_floor_frames.tres" id="floor_frames"]
 [ext_resource type="Texture2D" uid="uid://ckfep07fsxl1i" path="res://assets/icons/shield.svg" id="7_0owmy"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_e66aj"]
-radius = 70.0
+[ext_resource type="SpriteFrames" uid="uid://bvkhcwlyc6mc8" path="res://assets/devil_floor_frames.tres" id="floor_frames"]
 
 [sub_resource type="Animation" id="Animation_0owmy"]
 length = 0.001
@@ -45,16 +42,15 @@ _data = {
 &"shield_blink": SubResource("Animation_qek5x")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_e66aj"]
+radius = 55.0
+
 [node name="Player" type="CharacterBody2D" unique_id=313823242]
 script = ExtResource("1_dovo2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1294112302]
 visible = false
 texture = ExtResource("2_gmlin")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=803546919]
-position = Vector2(0, 1)
-shape = SubResource("CircleShape2D_e66aj")
 
 [node name="ShootTimer" type="Timer" parent="." unique_id=100153380]
 wait_time = 0.5
@@ -67,7 +63,6 @@ one_shot = true
 position = Vector2(0, -14)
 scale = Vector2(0.25, 0.25)
 sprite_frames = ExtResource("floor_frames")
-animation = &"default"
 
 [node name="AttackStun" type="Timer" parent="." unique_id=1319228482]
 wait_time = 0.2
@@ -83,3 +78,7 @@ one_shot = true
 
 [node name="ShieldAnimation" type="AnimationPlayer" parent="." unique_id=499343119]
 libraries/ = SubResource("AnimationLibrary_5gtgg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=803546919]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_e66aj")

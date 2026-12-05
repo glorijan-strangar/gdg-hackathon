@@ -125,3 +125,5 @@ func spawn_shield():
 func remove_shield():
 	has_shield = false
 	$Shield.hide()
+	shield_before_blinking.stop()
+	$ShieldAnimation.stop()

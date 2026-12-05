@@ -41,7 +41,7 @@ texture = ExtResource("2_6m72w")
 shape = SubResource("RectangleShape2D_e66aj")
 
 [node name="floor2" type="StaticBody2D" parent="." unique_id=1992200190 groups=["ceiling"]]
-position = Vector2(0, -900)
+position = Vector2(4, -964)
 rotation = 3.1415927
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="floor2" unique_id=1036161283]
@@ -129,4 +129,4 @@ position = Vector2(-10, -520)
 zoom = Vector2(0.5, 0.385)
 
 [node name="CeilingPlayer" parent="." unique_id=1598858974 instance=ExtResource("4_6m72w")]
-position = Vector2(-9, -869)
+position = Vector2(0, -1028)
