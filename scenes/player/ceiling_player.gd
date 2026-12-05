@@ -16,10 +16,7 @@ func _ready() -> void:
 	var hud_layer := CanvasLayer.new()
 	hud_layer.name = "ArenaHealth"
 	add_child(hud_layer)
-	var hud := ARENA_HEALTH_HUD.new()
-	hud.arena_ceiling = get_node_or_null("../floor2") as Node2D
-	hud.arena_floor = get_node_or_null("../floor") as Node2D
-	hud_layer.add_child(hud)
+	hud_layer.add_child(ARENA_HEALTH_HUD.new())
 
 
 func _physics_process(delta: float) -> void:

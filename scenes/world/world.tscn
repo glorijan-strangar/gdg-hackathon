@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cfjrxf4dnevl8" path="res://assets/arena_sky.png" id="4_gb53w"]
 [ext_resource type="Texture2D" uid="uid://df73hbirfc5ek" path="res://assets/arena_character_style_towers.png" id="5_j2gmx"]
 [ext_resource type="Texture2D" uid="uid://ch0dytyitrsf3" path="res://assets/arena_window_clouds.png" id="6_5qq27"]
+[ext_resource type="Texture2D" uid="uid://b32ytwdgkuqy6" path="res://assets/arena_wall_trim.png" id="6_dlabj"]
 [ext_resource type="Texture2D" uid="uid://boswggvb3yu7b" path="res://assets/arena_window_tree.png" id="7_dlabj"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lpuao"]
@@ -69,37 +70,41 @@ modulate = Color(0, 0, 0, 1)
 scale = Vector2(20, 1)
 texture = ExtResource("2_6m72w")
 
-[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=154322695]
+[node name="Trava" type="Sprite2D" parent="." unique_id=154322695]
 position = Vector2(103.00001, -212)
 scale = Vector2(1.6806169, 1.2979215)
 texture = ExtResource("3_1yooq")
 
-[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1180388215]
+[node name="Nebo" type="Sprite2D" parent="." unique_id=1180388215]
 position = Vector2(-7, -891.25006)
 scale = Vector2(1.522577, 1.5167435)
 texture = ExtResource("4_gb53w")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1758458934]
+[node name="Pozadina_cigle" type="Sprite2D" parent="." unique_id=1758458934]
 position = Vector2(1.5000675, -447)
 scale = Vector2(1.0831498, 1.1108544)
 texture = ExtResource("3_bq33v")
 
-[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=1999576759]
+[node name="Okvir_gore" type="Sprite2D" parent="." unique_id=1544731286]
+position = Vector2(0, -882)
+texture = ExtResource("6_dlabj")
+
+[node name="Prozor_oblak" type="Sprite2D" parent="." unique_id=1999576759]
 position = Vector2(488, -419)
 scale = Vector2(0.30183414, 0.30701748)
 texture = ExtResource("6_5qq27")
 
-[node name="Sprite2D7" type="Sprite2D" parent="." unique_id=1771973389]
+[node name="Prozor_drvo" type="Sprite2D" parent="." unique_id=1771973389]
 position = Vector2(-515, -422.99994)
 scale = Vector2(0.28807816, 0.3032297)
 texture = ExtResource("7_dlabj")
 
-[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=942545886]
+[node name="Konopac" type="Sprite2D" parent="." unique_id=942545886]
 position = Vector2(-3, -749)
 scale = Vector2(0.9258748, 0.7790055)
 texture = ExtResource("4_bq33v")
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2132049930]
+[node name="Toranj" type="Sprite2D" parent="." unique_id=2132049930]
 position = Vector2(-6, -505)
 scale = Vector2(1.4779736, 1.2852194)
 texture = ExtResource("5_j2gmx")

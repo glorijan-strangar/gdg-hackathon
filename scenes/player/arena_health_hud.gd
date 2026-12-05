@@ -2,10 +2,9 @@ extends Node2D
 
 const HIT_DURATION := 0.45
 const BAR_SIZE := Vector2(384, 48)
+const EDGE_PADDING := Vector2(28, 24)
 const SEGMENT_COUNT := 10
 
-var arena_ceiling: Node2D
-var arena_floor: Node2D
 var last_health := Vector2i.ZERO
 var health_before_hit := Vector2i.ZERO
 var hit_remaining := Vector2.ZERO
@@ -27,20 +26,11 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	if is_instance_valid(arena_ceiling):
-		_draw_health_bar(1, arena_ceiling)
-	if is_instance_valid(arena_floor):
-		_draw_health_bar(0, arena_floor)
+	_draw_health_bar(1, EDGE_PADDING)
+	_draw_health_bar(0, get_viewport_rect().size - BAR_SIZE - EDGE_PADDING)
 
 
-func _draw_health_bar(index: int, boundary: Node2D) -> void:
-	var viewport_size := get_viewport_rect().size
-	var boundary_position := boundary.get_global_transform_with_canvas().origin
-	var y := boundary_position.y - BAR_SIZE.y - 12.0 if index == 1 else boundary_position.y + 12.0
-	var origin := Vector2(
-		clampf(boundary_position.x - BAR_SIZE.x / 2.0, 22.0, maxf(22.0, viewport_size.x - BAR_SIZE.x - 22.0)),
-		clampf(y, 14.0, maxf(14.0, viewport_size.y - BAR_SIZE.y - 14.0))
-	)
+func _draw_health_bar(index: int, origin: Vector2) -> void:
 	var hit := hit_remaining[index] / HIT_DURATION
 	var elapsed := HIT_DURATION - hit_remaining[index]
 	origin += Vector2(cos(elapsed * 58.0) * 17.0, sin(elapsed * 74.0) * 5.0) * hit
