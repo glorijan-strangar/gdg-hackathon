@@ -1,7 +1,6 @@
 extends Sprite2D
 
 const HEAL_SOUND := preload("res://assets/sounds/heal_pickup.mp3")
-const ICON_SIZE := 48.0
 const PICKUP_DISTANCE := 72.0
 
 var rider: CharacterBody2D
@@ -10,7 +9,8 @@ var time_remaining := 0.0
 
 func _ready() -> void:
 	texture = Scenes.power_up_images["heal"]
-	scale = Vector2.ONE * (ICON_SIZE / maxf(texture.get_width(), texture.get_height()))
+	global_scale = Vector2.ONE
+	offset.y = -texture.get_height() * 0.5
 	z_index = 4
 	hide()
 	time_remaining = GlobalGame.ceiling_heal_spawn_interval

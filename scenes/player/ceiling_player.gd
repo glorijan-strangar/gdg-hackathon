@@ -38,7 +38,7 @@ func _ready() -> void:
 		var heal_pickup := CEILING_HEAL_PICKUP.new()
 		heal_pickup.name = "CeilingHealPickup"
 		heal_pickup.rider = self
-		heal_pickup.position.y = TRIM_RIDING_LINE_Y - 24.0
+		heal_pickup.position.y = TRIM_RIDING_LINE_Y
 		arena_top_trim.add_child.call_deferred(heal_pickup)
 
 
