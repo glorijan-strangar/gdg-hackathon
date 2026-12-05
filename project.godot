@@ -17,6 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+Looks="*res://globals/looks.gd"
+
 Scenes="*uid://cw7edkr75afcv"
 Signals="*uid://8h23u2cc7lkk"
 GlobalGame="*uid://uhb27mqto03u"

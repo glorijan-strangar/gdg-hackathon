@@ -11,6 +11,7 @@ var aim_direction := Vector2.DOWN
 var shot_cooldown_remaining := 0.0
 
 func _ready() -> void:
+	player_sprite.sprite_frames = Looks.current("devils").ceiling
 	player_sprite.frame_changed.connect(_on_sprite_frame_changed)
 	player_sprite.play(&"default")
 	var hud_layer := CanvasLayer.new()
