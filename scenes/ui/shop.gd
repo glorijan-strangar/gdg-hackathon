@@ -5,6 +5,7 @@ const CARD := preload("res://scenes/ui/look_card.tscn")
 @onready var cards: HBoxContainer = %Cards
 
 func _ready() -> void:
+	PaymentClient.purchase_finished.connect(_on_purchase_finished)
 	%Close.pressed.connect(_back)
 	if selecting_skin:
 		%Title.text = Looks.category.to_upper()
@@ -13,7 +14,7 @@ func _ready() -> void:
 			var card := _add_card(skin.name.to_upper(), skin.preview)
 			card.name = id
 			card.get_node("Column/Price").text = "%d RSD" % Looks.SKIN_PRICE_RSD
-			card.get_node("Column/Action").pressed.connect(_select.bind(id))
+			card.get_node("Column/Action").pressed.connect(_on_action.bind(id))
 		_refresh_actions()
 	else:
 		for group in Looks.CATALOG:
@@ -29,6 +30,7 @@ func _add_card(title: String, texture: Texture2D) -> PanelContainer:
 	card.get_node("Column/Name").text = title
 	card.get_node("Column/Preview").texture = texture
 	cards.add_child(card)
+	card.name = title
 	return card
 
 func _refresh_actions() -> void:
@@ -46,9 +48,16 @@ func _refresh_actions() -> void:
 			action.text = "PURCHASE"
 			action.disabled = false
 
-func _select(id: String) -> void:
-	Looks.select(Looks.category, id)
-	_refresh_actions()
+func _on_action(id: String) -> void:
+	var group := Looks.category
+
+	if id in Looks.owned[group]:
+		Looks.select(group, id)
+		_refresh_actions()
+	elif group == "devils" and id == "ember":
+		PaymentClient.buy_skin("skin1", group, id)
+	else:
+		print("Za sada je povezano samo plaćanje za Ember Imp.")
 
 func _open_category(group: String) -> void:
 	Looks.category = group
@@ -57,3 +66,14 @@ func _open_category(group: String) -> void:
 func _back() -> void:
 	var path := "res://scenes/ui/shop.tscn" if selecting_skin else "res://scenes/ui/main_menu.tscn"
 	get_tree().change_scene_to_file(path)
+	
+func _on_purchase_finished(
+	group: String,
+	look_id: String,
+	success: bool,
+	message: String
+) -> void:
+	print(message)
+
+	if success and selecting_skin and Looks.category == group:
+		_refresh_actions()

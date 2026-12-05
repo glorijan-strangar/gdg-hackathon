@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dwwac6oevf3t1"]
+
+[ext_resource type="Script" uid="uid://dohbrloifhani" path="res://globals/payment_client.gd" id="1_iy8fd"]
+
+[node name="PaymentClient" type="Node" unique_id=1008425391]
+script = ExtResource("1_iy8fd")

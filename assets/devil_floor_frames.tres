@@ -1,9 +1,9 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bvkhcwlyc6mc8"]
 
-[ext_resource type="Texture2D" path="res://assets/player_2x/player_dash_sprite_sheet.png" id="3_75vfm"]
-[ext_resource type="Texture2D" path="res://assets/player_2x/player_harpoon_sprite_sheet.png" id="3_gmlin"]
-[ext_resource type="Texture2D" path="res://assets/player_2x/Front.png" id="3_lvxji"]
-[ext_resource type="Texture2D" path="res://assets/player_2x/Back.png" id="4_p47bc"]
+[ext_resource type="Texture2D" uid="uid://dujiitv7aonsi" path="res://assets/player_2x/player_dash_sprite_sheet.png" id="3_75vfm"]
+[ext_resource type="Texture2D" uid="uid://qqb8xr5ifbjn" path="res://assets/player_2x/player_harpoon_sprite_sheet.png" id="3_gmlin"]
+[ext_resource type="Texture2D" uid="uid://bd2ee562qek48" path="res://assets/player_2x/Front.png" id="3_lvxji"]
+[ext_resource type="Texture2D" uid="uid://dkuu1plvlsaeq" path="res://assets/player_2x/Back.png" id="4_p47bc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qek5x"]
 atlas = ExtResource("3_75vfm")
