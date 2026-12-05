@@ -57,6 +57,8 @@ func _play_match_end(winner: int) -> void:
 	var knockout := AnimatedSprite2D.new()
 	knockout.name = "Knockout"
 	knockout.sprite_frames = KNOCKOUT_FRAMES
+	if not bubble_lost and sprite.sprite_frames.has_animation(&"trouble"):
+		knockout.sprite_frames = sprite.sprite_frames
 	knockout.position = sprite.position
 	knockout.scale = sprite.scale
 	knockout.flip_h = sprite.flip_h if bubble_lost else false

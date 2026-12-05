@@ -21,7 +21,7 @@ var can_shoot = true
 
 func _ready() -> void:
 	$Shield.hide()
-	#$AnimatedSprite2D.sprite_frames = Looks.current("devils").floor
+	$AnimatedSprite2D.sprite_frames = Looks.current("devils").floor
 	add_to_group("player1")
 	Signals.projectile_despawned.connect(func(pos):
 		can_shoot = true
@@ -79,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		#if not $AnimatedSprite2D.is_playing():
 		if not can_move:
 			$AnimatedSprite2D.play("shooting")
-		else:
+		elif dash_multiplier <= 1:
 			$AnimatedSprite2D.play("default")
 	
 	if dash_multiplier > 1:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cl8gs06t1kyxe"
-path="res://.godot/imported/Angel.png-7ab83fc2078d555641cfcbf12acd31f5.ctex"
+uid="uid://buowjvqbhs1k8"
+path="res://.godot/imported/Back.png-40fecf4470b53db2ade9e4606578ad66.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Angel.png"
-dest_files=["res://.godot/imported/Angel.png-7ab83fc2078d555641cfcbf12acd31f5.ctex"]
+source_file="res://assets/skins/clown/Back.png"
+dest_files=["res://.godot/imported/Back.png-40fecf4470b53db2ade9e4606578ad66.ctex"]
 
 [params]
 

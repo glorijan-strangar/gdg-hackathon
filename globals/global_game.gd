@@ -151,7 +151,7 @@ func save_data():
 		return
 
 
-	file.store_string(str(inventory))
+	file.store_string(JSON.stringify(inventory))
 	print("Saving data...")
 	file.close()
 
@@ -163,8 +163,7 @@ func load_data():
 
 
 	var txt = file.get_as_text()
-	var dict = JSON.parse_string(txt)
-	#if dict is Dictionary:
-	#	inventory.merge(dict, true)
-
-	inventory = dict
+	# Older saves used Godot's <null> spelling for an unequipped skin.
+	var saved: Variant = JSON.parse_string(txt.replace("<null>", "null"))
+	if saved is Dictionary:
+		inventory.merge(saved, true)

@@ -1,0 +1,93 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/skins/clown/Back.png" id="Back"]
+[ext_resource type="Texture2D" path="res://assets/skins/clown/player_harpoon_sprite_sheet.png" id="player_harpoon_sprite_sheet"]
+[ext_resource type="Texture2D" path="res://assets/skins/clown/player_dash_sprite_sheet.png" id="player_dash_sprite_sheet"]
+[ext_resource type="Texture2D" path="res://assets/skins/clown/trouble_knockout_sheet.png" id="trouble_knockout_sheet"]
+
+[sub_resource type="AtlasTexture" id="walk_0"]
+atlas = ExtResource("player_harpoon_sprite_sheet")
+region = Rect2(0, 0, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_1"]
+atlas = ExtResource("player_harpoon_sprite_sheet")
+region = Rect2(1000, 0, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_2"]
+atlas = ExtResource("player_harpoon_sprite_sheet")
+region = Rect2(2000, 0, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_3"]
+atlas = ExtResource("player_harpoon_sprite_sheet")
+region = Rect2(3000, 0, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fire_0"]
+atlas = ExtResource("player_harpoon_sprite_sheet")
+region = Rect2(0, 1000, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fire_1"]
+atlas = ExtResource("player_harpoon_sprite_sheet")
+region = Rect2(1000, 1000, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fire_2"]
+atlas = ExtResource("player_harpoon_sprite_sheet")
+region = Rect2(2000, 1000, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fire_3"]
+atlas = ExtResource("player_harpoon_sprite_sheet")
+region = Rect2(3000, 1000, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="dash_0"]
+atlas = ExtResource("player_dash_sprite_sheet")
+region = Rect2(0, 0, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="dash_1"]
+atlas = ExtResource("player_dash_sprite_sheet")
+region = Rect2(1000, 0, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="dash_2"]
+atlas = ExtResource("player_dash_sprite_sheet")
+region = Rect2(0, 1000, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="dash_3"]
+atlas = ExtResource("player_dash_sprite_sheet")
+region = Rect2(1000, 1000, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="ko_0"]
+atlas = ExtResource("trouble_knockout_sheet")
+region = Rect2(0, 0, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="ko_1"]
+atlas = ExtResource("trouble_knockout_sheet")
+region = Rect2(1000, 0, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="ko_2"]
+atlas = ExtResource("trouble_knockout_sheet")
+region = Rect2(0, 1000, 1000, 1000)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="ko_3"]
+atlas = ExtResource("trouble_knockout_sheet")
+region = Rect2(1000, 1000, 1000, 1000)
+filter_clip = true
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("Back")}], "loop": true, "name": &"default", "speed": 5.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("walk_0")}, {"duration": 1.0, "texture": SubResource("walk_1")}, {"duration": 1.0, "texture": SubResource("walk_2")}, {"duration": 1.0, "texture": SubResource("walk_3")}], "loop": true, "name": &"walking_right", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("fire_0")}, {"duration": 1.0, "texture": SubResource("fire_1")}, {"duration": 1.0, "texture": SubResource("fire_2")}, {"duration": 1.0, "texture": SubResource("fire_3")}], "loop": false, "name": &"shooting", "speed": 20.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("dash_0")}, {"duration": 1.0, "texture": SubResource("dash_1")}, {"duration": 1.0, "texture": SubResource("dash_2")}, {"duration": 1.0, "texture": SubResource("dash_3")}], "loop": true, "name": &"dash", "speed": 7.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("ko_0")}, {"duration": 1.0, "texture": SubResource("ko_1")}, {"duration": 1.0, "texture": SubResource("ko_2")}, {"duration": 1.0, "texture": SubResource("ko_3")}], "loop": false, "name": &"trouble", "speed": 8.0}]

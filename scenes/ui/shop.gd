@@ -21,7 +21,7 @@ func _ready() -> void:
 			var skin: Dictionary = Looks.CATALOG[Looks.category][id]
 			var card := _add_card(skin.name.to_upper(), skin.preview)
 			card.name = id
-			card.get_node("Column/Price").text = "%d RSD" % Looks.SKIN_PRICE_RSD
+			card.get_node("Column/Price").text = "INCLUDED" if id == "clown" else "%d RSD" % Looks.SKIN_PRICE_RSD
 			card.get_node("Column/Action").pressed.connect(_on_action.bind(id))
 		_refresh_actions()
 	else:
@@ -63,13 +63,10 @@ func _refresh_actions() -> void:
 	for card in cards.get_children():
 		var id := String(card.name)
 		var action: Button = card.get_node("Column/Action")		
-		if id in GlobalGame.inventory.get("devil_skins"):
-			action.text = "EQUIP"
-			action.disabled = false
-		elif id == Looks.equipped[group]:
+		if id == Looks.equipped[group]:
 			action.text = "EQUIPPED"
 			action.disabled = true
-		elif id in Looks.owned[group]:
+		elif id in Looks.owned[group] or id in GlobalGame.inventory.get("devil_skins", []):
 			action.text = "EQUIP"
 			action.disabled = false
 		else:
@@ -81,14 +78,11 @@ func _on_action(id: String) -> void:
 		return
 	var group := Looks.category
 
-	if id in Looks.owned[group]:
+	if id in Looks.owned[group] or id in GlobalGame.inventory.get("devil_skins", []):
 		Looks.select(group, id)
-		_refresh_actions()
-	elif id in GlobalGame.inventory.get("devil_skins"):
-		# if has skin
-		#Looks.select(group, id)
 		GlobalGame.inventory["current_devil_skin"] = id
 		Signals.update_devil_skin_player1.emit()
+		_refresh_actions()
 	elif group == "devils" and id == "ember":
 		PaymentClient.buy_skin("skin1", group, id)
 	else:

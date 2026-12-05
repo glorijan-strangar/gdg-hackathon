@@ -11,6 +11,7 @@ const CATALOG := {
 	"devils": {
 		"classic": {"name": "Classic Devil", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
 		"ember": {"name": "Ember Imp", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
+		"clown": {"name": "Clown", "preview": preload("res://assets/skins/clown/Front.png"), "floor": preload("res://assets/skins/clown/floor_frames.tres"), "ceiling": CEILING_FRAMES},
 		#"midnight": {"name": "Midnight Hex", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
 		#"royal": {"name": "Royal Fiend", "preview": FRONT, "floor": FLOOR_FRAMES, "ceiling": CEILING_FRAMES},
 	}
@@ -22,11 +23,11 @@ const CATALOG := {
 }
 
 var category := "devils"
-var owned := {"devils": ["classic"], "bubbles": ["classic"]}
+var owned := {"devils": ["classic", "clown"], "bubbles": ["classic"]}
 var equipped := {"devils": "classic", "bubbles": "classic"}
 
-#func current(group: String) -> Dictionary:
-	#return CATALOG[group][equipped[group]]
+func current(group: String) -> Dictionary:
+	return CATALOG[group][equipped[group]]
 
 func select(group: String, id: String) -> void:
 	if id not in owned[group]:
