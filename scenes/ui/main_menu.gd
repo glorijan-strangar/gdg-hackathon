@@ -8,6 +8,10 @@ const TITLE_DELAY := 0.55
 @onready var shop_button: Button = %ShopButton
 @onready var title_group: Control = %TitleGroup
 @onready var credits: Label = $Credits
+@onready var settings_button: TextureButton = $TextureButton
+
+var entering := true
+var next_scene := ""
 
 
 func _ready() -> void:
@@ -19,33 +23,58 @@ func _ready() -> void:
 
 	# Wait for the containers to place the intro slots before measuring the screen edges.
 	await get_tree().process_frame
+	if not is_inside_tree():
+		return
 	start_button.position.x = _offscreen_x(start_button, 1.0)
 	shop_button.position.x = _offscreen_x(shop_button, -1.0)
 	start_button.show()
 	shop_button.show()
 
 	await get_tree().process_frame
+	if not is_inside_tree():
+		return
 	_slide_in(start_button, -26.0, START_SLIDE_TIME)
 	_slide_in(shop_button, 26.0, SHOP_SLIDE_TIME)
 	await _drop_title(title_group, TITLE_DELAY).finished
 
-	for button in [start_button, shop_button]:
-		_set_button_input(button, true)
+	entering = false
+	if next_scene.is_empty():
+		for button in [start_button, shop_button]:
+			_set_button_input(button, true)
+	else:
+		_leave_menu()
 
 
 func _on_title_impact() -> void:
 	credits.show()
-	super._on_title_impact()
+	_shake_menu(STRONG_TITLE_IMPACT)
 
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/world/world.tscn")
+	_request_exit("res://scenes/world/world.tscn")
 
 func _on_shop_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/ui/shop.tscn")
+	_request_exit("res://scenes/ui/shop.tscn")
 
 func _on_settings_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/ui/settings.tscn")
+	_request_exit("res://scenes/ui/settings.tscn")
+
+
+func _request_exit(destination: String) -> void:
+	if not next_scene.is_empty():
+		return
+	next_scene = destination
+	if not entering:
+		_leave_menu()
+
+
+func _leave_menu() -> void:
+	for button in [start_button, shop_button, settings_button]:
+		_set_button_input(button, false)
+	credits.hide()
+	var exit_sides: Dictionary[Control, float] = {start_button: 1.0, shop_button: -1.0}
+	await _menu_exit(title_group, exit_sides).finished
+	get_tree().change_scene_to_file(next_scene)
 
 func _on_credits_pressed() -> void:
 	pass
