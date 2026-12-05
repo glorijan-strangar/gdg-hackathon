@@ -1,7 +1,7 @@
 extends Node
 
 var power_ups = ["heal"]
-var power_up_chance = 100   # should be 20
+var power_up_chance = 10   # should be 20
 
 var health_power_up_gain = 5
 
@@ -55,7 +55,7 @@ var ball_base_radius := 50
 var ball_base_sprite_scale := Vector2(0.6, 0.6)
 
 
-var projectile_speed = 8
+var projectile_speed = 12
 var shoot_timer_time = 2
 var dash_time = 0.05
 var dash_cooldown = 3
