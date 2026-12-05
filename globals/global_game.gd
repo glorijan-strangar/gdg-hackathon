@@ -73,6 +73,9 @@ var shoot_timer_time = 2
 var dash_time = 0.05
 var dash_cooldown = 3
 
+func _ready() -> void:
+	load_data()
+
 
 func start_match() -> void:
 	_match_started_at_msec = -1
