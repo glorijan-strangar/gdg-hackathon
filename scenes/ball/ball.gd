@@ -144,10 +144,13 @@ func _on_body_entered(body: Node) -> void:
 		if size_factor > GlobalGame.ball_split_scale:
 			damage = GlobalGame.ball_large_damage
 		if "is_invincible" in body:
-			if not body.is_invincible:
+			if not body.is_invincible and not body.has_shield:
 				GlobalGame.player1_health = maxi(0, GlobalGame.player1_health - damage)
 				_show_hit_damage.call_deferred(body, damage)
 				_play_balloon_pop.call_deferred()
+				queue_free()
+			if body.has_shield:
+				body.remove_shield()
 				queue_free()
 		return
 

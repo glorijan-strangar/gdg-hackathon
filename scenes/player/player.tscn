@@ -2,10 +2,136 @@
 
 [ext_resource type="Script" uid="uid://4ws72oo1xlmr" path="res://scenes/player/player.gd" id="1_dovo2"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_gmlin"]
-[ext_resource type="SpriteFrames" path="res://assets/devil_floor_frames.tres" id="floor_frames"]
+[ext_resource type="Texture2D" uid="uid://dujiitv7aonsi" path="res://assets/player_2x/player_dash_sprite_sheet.png" id="3_75vfm"]
+[ext_resource type="Texture2D" uid="uid://qqb8xr5ifbjn" path="res://assets/player_2x/player_harpoon_sprite_sheet.png" id="3_gmlin"]
+[ext_resource type="Texture2D" uid="uid://bd2ee562qek48" path="res://assets/player_2x/Front.png" id="3_lvxji"]
+[ext_resource type="Texture2D" uid="uid://dkuu1plvlsaeq" path="res://assets/player_2x/Back.png" id="4_p47bc"]
+[ext_resource type="Texture2D" uid="uid://ckfep07fsxl1i" path="res://assets/icons/shield.svg" id="7_0owmy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e66aj"]
-radius = 64.03124
+radius = 70.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qek5x"]
+atlas = ExtResource("3_75vfm")
+region = Rect2(0, 0, 1246, 1260)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gtgg"]
+atlas = ExtResource("3_75vfm")
+region = Rect2(1246, 0, 1246, 1260)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h17s1"]
+atlas = ExtResource("3_75vfm")
+region = Rect2(0, 1260, 1246, 1260)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_je7p5"]
+atlas = ExtResource("3_75vfm")
+region = Rect2(1246, 1260, 1246, 1260)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
+atlas = ExtResource("3_gmlin")
+region = Rect2(886, 0, 886, 886)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p47bc"]
+atlas = ExtResource("3_gmlin")
+region = Rect2(1772, 0, 886, 886)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75vfm"]
+atlas = ExtResource("3_gmlin")
+region = Rect2(0, 0, 886, 886)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0owmy"]
+atlas = ExtResource("3_gmlin")
+region = Rect2(2658, 0, 886, 886)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7lqv5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qek5x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gtgg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h17s1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_je7p5")
+}],
+"loop": 1,
+"name": &"dash",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_lvxji")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("4_p47bc")
+}],
+"loop": 1,
+"name": &"shooting",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvxji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p47bc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75vfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0owmy")
+}],
+"loop": 1,
+"name": &"walking_right",
+"speed": 10.0
+}]
+
+[sub_resource type="Animation" id="Animation_0owmy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shield:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_qek5x"]
+resource_name = "shield_blink"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shield:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5gtgg"]
+_data = {
+&"RESET": SubResource("Animation_0owmy"),
+&"shield_blink": SubResource("Animation_qek5x")
+}
 
 [node name="Player" type="CharacterBody2D" unique_id=313823242]
 script = ExtResource("1_dovo2")
@@ -28,7 +154,20 @@ one_shot = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=762717844]
 position = Vector2(0, -19)
 scale = Vector2(0.25, 0.25)
-sprite_frames = ExtResource("floor_frames")
+sprite_frames = SubResource("SpriteFrames_7lqv5")
 animation = &"dash"
-frame = 2
-frame_progress = 0.097654626
+
+[node name="AttackStun" type="Timer" parent="." unique_id=1319228482]
+wait_time = 0.2
+one_shot = true
+
+[node name="Shield" type="Sprite2D" parent="." unique_id=2137734339]
+visible = false
+texture = ExtResource("7_0owmy")
+
+[node name="ShieldBeforeBlinking" type="Timer" parent="." unique_id=376538284]
+wait_time = 3.0
+one_shot = true
+
+[node name="ShieldAnimation" type="AnimationPlayer" parent="." unique_id=499343119]
+libraries/ = SubResource("AnimationLibrary_5gtgg")

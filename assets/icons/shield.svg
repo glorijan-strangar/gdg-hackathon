@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="26.524527mm"
+   height="26.524527mm"
+   viewBox="0 0 26.524527 26.524527"
+   version="1.1"
+   id="svg1"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm">
+    <inkscape:page
+       x="1.0975376e-20"
+       y="4.6003591e-23"
+       width="26.524527"
+       height="26.524529"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient1"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#00ffff;stop-opacity:0;"
+         offset="0.34804523"
+         id="stop2" />
+      <stop
+         style="stop-color:#00ffff;stop-opacity:0.50449099;"
+         offset="1"
+         id="stop1" />
+    </linearGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1"
+       id="radialGradient2"
+       cx="38.666035"
+       cy="49.126411"
+       fx="38.666035"
+       fy="49.126411"
+       r="13.262263"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-25.403769,-35.864145)">
+    <circle
+       style="fill:url(#radialGradient2);fill-opacity:0.504491;stroke-width:2;stroke-linejoin:round;paint-order:markers fill stroke"
+       id="path1"
+       cx="38.666035"
+       cy="49.126411"
+       r="13.262263" />
+  </g>
+</svg>
