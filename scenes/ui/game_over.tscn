@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://cgx8dq2kj53q1" path="res://scenes/ui/title.gd" id="4_title"]
 [ext_resource type="FontFile" uid="uid://mylj6nrm53h6" path="res://assets/fonts/FredokaOne-Regular.ttf" id="5_details_font"]
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="6_bubble_pile"]
+[ext_resource type="Texture2D" path="res://assets/player_2x/menu_pose.png" id="trouble_default"]
+[ext_resource type="Texture2D" path="res://assets/player_2x/player2_menu_pose.png" id="bubble_default"]
 
 [node name="GameOver" type="Control" unique_id=8921304]
 layout_mode = 3
@@ -16,8 +18,30 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_game_over")
 
-[node name="BubblePile" parent="." instance=ExtResource("6_bubble_pile")]
+[node name="BubblePile" parent="." unique_id=725649980 instance=ExtResource("6_bubble_pile")]
 layout_mode = 1
+
+[node name="TroublePose" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.01
+anchor_top = 0.12
+anchor_right = 0.31
+anchor_bottom = 0.94
+mouse_filter = 2
+texture = ExtResource("trouble_default")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BubblePose" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.69
+anchor_top = 0.12
+anchor_right = 0.99
+anchor_bottom = 0.94
+mouse_filter = 2
+texture = ExtResource("bubble_default")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1108890297]
 layout_mode = 1
@@ -35,9 +59,9 @@ theme_override_constants/separation = 30
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9490196, 0.9372549, 0, 1)
 theme_override_colors/font_shadow_color = Color(0.29, 0.11, 0.22, 1)
-theme_override_constants/outline_size = 16
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 16
 theme_override_constants/shadow_outline_size = 16
 theme_override_fonts/font = ExtResource("3_title_font")
 theme_override_font_sizes/font_size = 76
@@ -55,7 +79,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_details_font")
 theme_override_font_sizes/font_size = 26
-text = "PLAYER X WINS"
+text = "BUBBLE WINS"
 
 [node name="MatchDuration" type="Label" parent="CenterContainer/VBoxContainer/MatchDetails" unique_id=1575210900]
 unique_name_in_owner = true

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cgx8dq2kj53q1" path="res://scenes/ui/title.gd" id="4_title"]
 [ext_resource type="Texture2D" path="res://assets/icons/x.svg" id="5_close"]
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="6_bubble_pile"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_poses.tscn" id="menu_poses"]
 
 [node name="Settings" type="Control" unique_id=537774705]
 layout_mode = 3
@@ -17,6 +18,9 @@ grow_vertical = 2
 script = ExtResource("1_settings")
 
 [node name="BubblePile" parent="." instance=ExtResource("6_bubble_pile")]
+layout_mode = 1
+
+[node name="MenuPoses" parent="." instance=ExtResource("menu_poses")]
 layout_mode = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1700812756]
