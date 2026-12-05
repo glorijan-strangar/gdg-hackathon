@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cctodpwynwbj5"
-path="res://.godot/imported/bubble_win.png-c769a4f8efbd6881fd10c96bff8a6b6b.ctex"
+uid="uid://csf0cdkci4jv7"
+path="res://.godot/imported/bubble_win_ez.png-a0bd8297f630111785ad39f8a9fb0a99.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player_2x/bubble_win.png"
-dest_files=["res://.godot/imported/bubble_win.png-c769a4f8efbd6881fd10c96bff8a6b6b.ctex"]
+source_file="res://assets/bubble_win_ez.png"
+dest_files=["res://.godot/imported/bubble_win_ez.png-a0bd8297f630111785ad39f8a9fb0a99.ctex"]
 
 [params]
 
