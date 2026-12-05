@@ -1,8 +1,11 @@
 extends CharacterBody2D
 
 const ARENA_HEALTH_HUD := preload("res://scenes/player/arena_health_hud.gd")
+const TRIM_RIDING_LINE_Y := -12.0
+const UNICYCLE_WHEEL_BOTTOM_Y := 194.5
 
 @onready var arena_right_wall := get_node_or_null("../rightWall") as Node2D
+@onready var arena_top_trim := get_node_or_null("../Okvir_gore") as Sprite2D
 
 @onready var player_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -11,6 +14,7 @@ var aim_direction := Vector2.DOWN
 var shot_cooldown_remaining := 0.0
 
 func _ready() -> void:
+	player_sprite.sprite_frames = Looks.current("devils").ceiling
 	player_sprite.frame_changed.connect(_on_sprite_frame_changed)
 	player_sprite.play(&"default")
 	var hud_layer := CanvasLayer.new()
@@ -25,6 +29,9 @@ func _physics_process(delta: float) -> void:
 	velocity.x = movement * speed
 	velocity.y = -speed
 	move_and_slide()
+	if is_instance_valid(arena_top_trim):
+		var riding_line := to_local(arena_top_trim.to_global(Vector2(0, TRIM_RIDING_LINE_Y)))
+		player_sprite.position.y = riding_line.y - UNICYCLE_WHEEL_BOTTOM_Y * player_sprite.scale.y
 
 	shot_cooldown_remaining = move_toward(shot_cooldown_remaining, 0.0, delta)
 	var shooting := player_sprite.animation == &"shooting" and player_sprite.is_playing()
@@ -57,6 +64,7 @@ func _on_sprite_frame_changed() -> void:
 
 
 func _draw() -> void:
+	draw_set_transform(player_sprite.position)
 	var tip := aim_direction * GlobalGame.ball_aim_arrow_length
 	var arrow_base := tip - aim_direction * 28.0
 	var half_width := aim_direction.orthogonal() * 16.0

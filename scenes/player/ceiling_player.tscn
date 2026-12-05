@@ -25,5 +25,3 @@ position = Vector2(0, 34)
 scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("3_unicycle")
 animation = &"default"
-frame = 0
-frame_progress = 0.0

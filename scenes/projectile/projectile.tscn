@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://duubsigqvig13"]
 
 [ext_resource type="Script" uid="uid://bnyvgwyxdkjfh" path="res://scenes/projectile/projectile.gd" id="1_2dulq"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_t8015"]
+[ext_resource type="Texture2D" uid="uid://gec82u8nh2av" path="res://assets/harpoon_tip.png" id="2_2dulq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e66aj"]
 radius = 341.99936
@@ -16,8 +16,8 @@ collision_mask = 3
 script = ExtResource("1_2dulq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1200051093]
-scale = Vector2(0.24999999, 0.24999999)
-texture = ExtResource("1_t8015")
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_2dulq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1313669003]
 scale = Vector2(0.046874996, 0.046874996)
