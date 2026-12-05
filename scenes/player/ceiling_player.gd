@@ -3,7 +3,6 @@ extends CharacterBody2D
 const ARENA_HEALTH_HUD := preload("res://scenes/player/arena_health_hud.gd")
 const TRIM_RIDING_LINE_Y := -12.0
 const UNICYCLE_WHEEL_BOTTOM_Y := 194.5
-const AIR_BLOW_PATH := "res://assets/sounds/player2_air_blow.mp3"
 
 @onready var arena_right_wall := get_node_or_null("../rightWall") as Node2D
 @onready var arena_top_trim := get_node_or_null("../Okvir_gore") as Sprite2D
@@ -25,8 +24,7 @@ func _ready() -> void:
 	air_blow_sound.name = "AirBlowSound"
 	air_blow_sound.bus = &"SFX"
 	air_blow_sound.volume_db = -8.0
-	if ResourceLoader.exists(AIR_BLOW_PATH):
-		air_blow_sound.stream = load(AIR_BLOW_PATH) as AudioStream
+	air_blow_sound.stream = preload("res://assets/sounds/player2_air_blow.wav")
 	add_child(air_blow_sound)
 	var hud_layer := CanvasLayer.new()
 	hud_layer.name = "ArenaHealth"
@@ -78,8 +76,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	preparing_blue_shot = wants_blue
 	player_sprite.flip_h = aim_direction.x < 0.0
 	player_sprite.play(&"shooting")
-	if air_blow_sound.stream != null:
-		air_blow_sound.play()
+	air_blow_sound.play()
 
 
 func _on_sprite_frame_changed() -> void:
