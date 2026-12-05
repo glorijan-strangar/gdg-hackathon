@@ -58,6 +58,14 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left1", "move_right1")
 	if direction and can_move:
 		velocity.x = direction * SPEED * dash_multiplier
+		if is_on_floor():
+			var body_shape := $CollisionShape2D.shape as CircleShape2D
+			var feet_half_width := body_shape.radius * absf(global_scale.x) * 0.5
+			var ice_contact_distance := GlobalGame.blue_ball_ice_width * 0.5 + feet_half_width
+			for ice_patch in get_tree().get_nodes_in_group("blue_ball_ice"):
+				if absf(global_position.x - ice_patch.global_position.x) <= ice_contact_distance:
+					velocity.x *= 1.0 - GlobalGame.blue_ball_ice_slowdown
+					break
 		if direction == 1:
 			if dash_multiplier <= 1:
 				$AnimatedSprite2D.play("walking_right")

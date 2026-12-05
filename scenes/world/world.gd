@@ -22,17 +22,20 @@ func _ready() -> void:
 	)
 	
 	Signals.ball_fired.connect(_on_ceiling_player_ball_fired)
+	Signals.blue_ball_fired.connect(_on_ceiling_player_ball_fired.bind(true))
 
 
-func _on_ceiling_player_ball_fired(spawn_position: Vector2, direction: Vector2) -> void:
-	var ball := BALL_SCENE.instantiate() as RigidBody2D
-	var is_medium := randf() < GlobalGame.ball_medium_shot_chance
-	if is_medium:
-		ball.set_size_factor(GlobalGame.ball_split_scale)
+func _on_ceiling_player_ball_fired(spawn_position: Vector2, direction: Vector2, is_blue := false) -> void:
+	var ball_scene := preload("res://scenes/ball/blue_ball.tscn") if is_blue else BALL_SCENE
+	var ball := ball_scene.instantiate() as RigidBody2D
+	var is_medium := not is_blue and randf() < GlobalGame.ball_medium_shot_chance
 
 	ball.position = to_local(spawn_position)
 	var radius := GlobalGame.ball_base_radius * GlobalGame.ball_large_size_multiplier
-	if is_medium:
+	if is_blue:
+		radius = GlobalGame.ball_base_radius * GlobalGame.ball_min_size * GlobalGame.ball_small_size_multiplier
+	elif is_medium:
+		ball.set_size_factor(GlobalGame.ball_split_scale)
 		radius = GlobalGame.ball_base_radius * GlobalGame.ball_split_scale * GlobalGame.ball_medium_size_multiplier
 	var left_edge := to_local($leftWall/CollisionShape2D.global_position).x
 	var right_edge := to_local($rightWall/CollisionShape2D.global_position).x
@@ -41,7 +44,7 @@ func _on_ceiling_player_ball_fired(spawn_position: Vector2, direction: Vector2) 
 	ball.linear_velocity = direction * GlobalGame.ball_launch_speed
 	add_child(ball)
 
-	if not is_medium:
+	if not is_blue and not is_medium:
 		_play_large_ball_launch_effect(ball.position, direction)
 		_add_large_ball_fire_trail(ball)
 

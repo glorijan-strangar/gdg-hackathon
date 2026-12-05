@@ -12,6 +12,9 @@ const UNICYCLE_WHEEL_BOTTOM_Y := 194.5
 var sweep_phase := 0.0
 var aim_direction := Vector2.DOWN
 var shot_cooldown_remaining := 0.0
+@onready var blue_shot_cooldown_remaining := GlobalGame.blue_ball_shot_cooldown
+var shot_interval_remaining := 0.0
+var preparing_blue_shot := false
 
 func _ready() -> void:
 	player_sprite.sprite_frames = Looks.current("devils").ceiling
@@ -34,13 +37,11 @@ func _physics_process(delta: float) -> void:
 		player_sprite.position.y = riding_line.y - UNICYCLE_WHEEL_BOTTOM_Y * player_sprite.scale.y
 
 	shot_cooldown_remaining = move_toward(shot_cooldown_remaining, 0.0, delta)
+	blue_shot_cooldown_remaining = move_toward(blue_shot_cooldown_remaining, 0.0, delta)
+	shot_interval_remaining = move_toward(shot_interval_remaining, 0.0, delta)
 	var shooting := player_sprite.animation == &"shooting" and player_sprite.is_playing()
 	if not shooting:
-		if is_zero_approx(shot_cooldown_remaining) and Input.is_action_just_pressed("shoot2"):
-			shot_cooldown_remaining = GlobalGame.ball_shot_cooldown
-			player_sprite.flip_h = aim_direction.x < 0.0
-			player_sprite.play(&"shooting")
-		elif not is_zero_approx(movement):
+		if not is_zero_approx(movement):
 			player_sprite.flip_h = movement < 0.0
 			player_sprite.play(&"walking_right")
 		else:
@@ -52,6 +53,22 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.is_action_pressed(&"shoot2"):
+		return
+	if not is_zero_approx(shot_interval_remaining) or (player_sprite.animation == &"shooting" and player_sprite.is_playing()):
+		return
+
+	var wants_blue := (event as InputEventKey).physical_keycode == KEY_UP
+	var remaining := blue_shot_cooldown_remaining if wants_blue else shot_cooldown_remaining
+	if not is_zero_approx(remaining):
+		return
+
+	preparing_blue_shot = wants_blue
+	player_sprite.flip_h = aim_direction.x < 0.0
+	player_sprite.play(&"shooting")
+
+
 func _on_sprite_frame_changed() -> void:
 	if player_sprite.animation != &"shooting":
 		return
@@ -60,7 +77,13 @@ func _on_sprite_frame_changed() -> void:
 	if player_sprite.frame == release_frame:
 		player_sprite.flip_h = aim_direction.x < 0.0
 		var spawn_position := global_position + aim_direction * GlobalGame.ball_spawn_distance
-		Signals.ball_fired.emit(spawn_position, aim_direction)
+		shot_interval_remaining = GlobalGame.ceiling_shot_min_interval
+		if preparing_blue_shot:
+			blue_shot_cooldown_remaining = GlobalGame.blue_ball_shot_cooldown
+			Signals.blue_ball_fired.emit(spawn_position, aim_direction)
+		else:
+			shot_cooldown_remaining = GlobalGame.ball_shot_cooldown
+			Signals.ball_fired.emit(spawn_position, aim_direction)
 
 
 func _draw() -> void:
@@ -75,22 +98,21 @@ func _draw() -> void:
 	draw_line(Vector2.ZERO, arrow_base, outline_color, 15.0, true)
 	draw_line(Vector2.ZERO, arrow_base, arrow_color, 9.0, true)
 	draw_colored_polygon(arrow_head, arrow_color)
-	_draw_shot_cooldown()
-
-
-func _draw_shot_cooldown() -> void:
 	var center := Vector2(94, 0)
 	if is_instance_valid(arena_right_wall) and to_local(arena_right_wall.global_position).x < 125.0:
 		center.x = -center.x
+	_draw_shot_cooldown(center, shot_cooldown_remaining, GlobalGame.ball_shot_cooldown, Color("#ffcb68"), Color("#5be691"))
+	_draw_shot_cooldown(center + Vector2(0, -58), blue_shot_cooldown_remaining, GlobalGame.blue_ball_shot_cooldown, Color("#54a8ff"), Color("#83edff"))
 
-	var cooldown := GlobalGame.ball_shot_cooldown
+
+func _draw_shot_cooldown(center: Vector2, remaining: float, cooldown: float, fill: Color, ready: Color) -> void:
 	var progress := 1.0
 	if cooldown > 0.0:
-		progress = clampf(1.0 - shot_cooldown_remaining / cooldown, 0.0, 1.0)
+		progress = clampf(1.0 - remaining / cooldown, 0.0, 1.0)
 
 	draw_circle(center, 25.0, Color("#171c25"), true, -1.0, true)
 	draw_arc(center, 19.0, 0.0, TAU, 40, Color("#515d6c"), 5.0, true)
 	if is_equal_approx(progress, 1.0):
-		draw_circle(center, 16.0, Color("#5be691"), true, -1.0, true)
+		draw_circle(center, 16.0, ready, true, -1.0, true)
 	elif progress > 0.0:
-		draw_arc(center, 24.0, -PI / 2.0, -PI / 2.0 + TAU * progress, 40, Color("#ffcb68"), 5.0, true)
+		draw_arc(center, 24.0, -PI / 2.0, -PI / 2.0 + TAU * progress, 40, fill, 5.0, true)
