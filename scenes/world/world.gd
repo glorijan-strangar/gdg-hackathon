@@ -1,6 +1,7 @@
 extends Node2D
 
 const BALL_SCENE := preload("res://scenes/ball/ball.tscn")
+const CARPET_FOOTSTEPS := preload("res://scenes/player/carpet_footsteps.gd")
 
 func _enter_tree() -> void:
 	GlobalGame.start_match()
@@ -23,6 +24,17 @@ func _ready() -> void:
 	
 	Signals.ball_fired.connect(_on_ceiling_player_ball_fired)
 	Signals.blue_ball_fired.connect(_on_ceiling_player_ball_fired.bind(true))
+	var footsteps := CARPET_FOOTSTEPS.new()
+	footsteps.name = "CarpetFootsteps"
+	$Player.add_child(footsteps)
+
+	var harpoon_sound := AudioStreamPlayer.new()
+	harpoon_sound.name = "HarpoonLaunchSound"
+	harpoon_sound.stream = preload("res://assets/sounds/harpoon_launch.wav")
+	harpoon_sound.bus = &"SFX"
+	harpoon_sound.volume_db = -8.0
+	add_child(harpoon_sound)
+	Signals.spawn_projectile.connect(func(_position: Vector2): harpoon_sound.play())
 
 
 func _on_ceiling_player_ball_fired(spawn_position: Vector2, direction: Vector2, is_blue := false) -> void:

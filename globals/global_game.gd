@@ -7,14 +7,20 @@ var health_power_up_gain = 2
 
 # Health and damage
 const STARTING_HEALTH := 10
+const PLAYER1_HIT_SOUND := preload("res://assets/sounds/getting_hit_player1.mp3")
+const PLAYER2_HIT_SOUND := preload("res://assets/sounds/getting_hit_player2.mp3")
 
 var max_health = STARTING_HEALTH
 var player1_health := STARTING_HEALTH:
 	set(value):
+		if value < mini(player1_health, max_health) and _match_started_at_msec >= 0:
+			play_match_sound.call_deferred(PLAYER1_HIT_SOUND)
 		player1_health = value
 		_finish_match_if_needed()
 var player2_health := STARTING_HEALTH:
 	set(value):
+		if value < mini(player2_health, max_health) and _match_started_at_msec >= 0:
+			play_match_sound.call_deferred(PLAYER2_HIT_SOUND)
 		player2_health = value
 		_finish_match_if_needed()
 var ball_damage := 1
@@ -65,6 +71,23 @@ var projectile_speed = 25
 var shoot_timer_time = 2
 var dash_time = 0.05
 var dash_cooldown = 3
+
+
+@onready var match_sound_player := AudioStreamPlayer.new()
+
+
+func _ready() -> void:
+	match_sound_player.bus = &"SFX"
+	match_sound_player.volume_db = -8.0
+	add_child(match_sound_player)
+	var menu_sounds := preload("res://scenes/ui/menu_sounds.gd").new()
+	menu_sounds.name = "MenuSounds"
+	add_child(menu_sounds)
+
+
+func play_match_sound(sound: AudioStream) -> void:
+	match_sound_player.stream = sound
+	match_sound_player.play()
 
 
 func start_match() -> void:

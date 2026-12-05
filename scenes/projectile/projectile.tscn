@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://bnyvgwyxdkjfh" path="res://scenes/projectile/projectile.gd" id="1_2dulq"]
 [ext_resource type="Texture2D" uid="uid://gec82u8nh2av" path="res://assets/harpoon_tip.png" id="2_2dulq"]
 [ext_resource type="Texture2D" uid="uid://bfjjjmfhuot62" path="res://assets/harpoon_rope_tile.png" id="3_lw0th"]
-[ext_resource type="Shader" path="res://scenes/projectile/harpoon_rope.gdshader" id="4_rope"]
+[ext_resource type="Shader" uid="uid://dqj6838l5lc78" path="res://scenes/projectile/harpoon_rope.gdshader" id="4_rope"]
+[ext_resource type="AudioStream" uid="uid://c44h3k64qvdmn" path="res://assets/sounds/dragon-studio-pop-402324.mp3" id="5_fnbuj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e66aj"]
 radius = 341.99936
@@ -35,3 +36,10 @@ texture_mode = 1
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=267166611]
 shape = SubResource("RectangleShape2D_2dulq")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1958318297]
+stream = ExtResource("5_fnbuj")
+volume_db = 2.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1258080200]
+stream = ExtResource("5_fnbuj")
