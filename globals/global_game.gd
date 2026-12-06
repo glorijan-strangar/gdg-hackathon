@@ -83,9 +83,17 @@ var ball_large_floor_bounce_height := 675.0
 var ball_medium_floor_bounce_height := 567.0
 var ball_small_floor_bounce_height := 460.6875
 var ball_max_bounce_horizontal_speed := 240.0
-var ball_large_size_multiplier := 1.06
-var ball_medium_size_multiplier := 1.68168
-var ball_small_size_multiplier := 2.812
+#var ball_large_size_multiplier := 1.06
+#var ball_medium_size_multiplier := 1.68168
+#var ball_small_size_multiplier := 2.812
+
+#var ball_large_size_multiplier := 2
+#var ball_medium_size_multiplier := 2.80
+#var ball_small_size_multiplier := 3
+
+var ball_large_size_multiplier := 2
+var ball_medium_size_multiplier := 3
+var ball_small_size_multiplier := 4
 
 var ball_split_scale := 0.5
 var ball_min_size := 0.25

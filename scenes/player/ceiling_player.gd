@@ -5,6 +5,11 @@ const CEILING_HEAL_PICKUP := preload("res://scenes/power_up/ceiling_heal_pickup.
 const TRIM_RIDING_LINE_Y := -12.0
 const UNICYCLE_WHEEL_BOTTOM_Y := 194.5
 
+var still_dir = true
+var sweep_angle = 1
+var was_moving := false
+var stationary_angle := 0.0
+
 @onready var arena_right_wall := get_node_or_null("../rightWall") as Node2D
 @onready var arena_top_trim := get_node_or_null("../Okvir_gore") as Sprite2D
 
@@ -45,6 +50,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var speed := GlobalGame.ceiling_player_move_speed
 	var movement := Input.get_axis("move_left2", "move_right2")
+	#if movement: still_dir = true
 	velocity.x = movement * speed
 	#velocity.y = -speed
 	move_and_slide()
@@ -58,14 +64,30 @@ func _physics_process(delta: float) -> void:
 	var shooting := player_sprite.animation == &"shooting" and player_sprite.is_playing()
 	if not shooting:
 		if not is_zero_approx(movement):
+			#var move_angle := deg_to_rad(30.0) * movement
+			#aim_direction = Vector2.DOWN.rotated(move_angle)
 			player_sprite.flip_h = movement < 0.0
 			player_sprite.play(&"walking_right")
 		else:
 			player_sprite.play(&"default")
+			if was_moving:
+				var rand_sign := -1.0 if randi_range(0, 1) == 0 else 1.0
+				stationary_angle = deg_to_rad(3.0) * rand_sign
+			aim_direction = Vector2.DOWN.rotated(stationary_angle)
 
-	sweep_phase = fposmod(sweep_phase + delta * TAU / GlobalGame.ball_aim_sweep_period, TAU)
-	var sweep_angle := deg_to_rad(GlobalGame.ball_aim_sweep_angle_degrees)
-	aim_direction = Vector2.DOWN.rotated(-sin(sweep_phase) * sweep_angle)
+	#sweep_phase = fposmod(sweep_phase + delta * TAU / GlobalGame.ball_aim_sweep_period, TAU)
+	sweep_phase = deg_to_rad(30)
+	#var sweep_angle := deg_to_rad(GlobalGame.ball_aim_sweep_angle_degrees)
+	if movement:
+		sweep_angle = movement * deg_to_rad(30)
+	#if still_dir:
+	if (Input.is_action_just_released("move_left2") and not Input.is_action_pressed("move_right2")) or (Input.is_action_just_released("move_right2") and not Input.is_action_pressed("move_left2")):
+		var rand = randi_range(0, 1)
+		if rand == 0: rand = -1
+		sweep_angle = deg_to_rad(3) * rand
+		still_dir = false
+	#aim_direction = Vector2.DOWN.rotated(-sin(deg_to_rad(30) * movement) * sweep_angle)
+	aim_direction = Vector2.DOWN.rotated(-sweep_angle)
 	queue_redraw()
 
 
