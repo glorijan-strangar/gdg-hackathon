@@ -10,23 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://bjh4hn4s6f3ic" path="res://assets/ball.png" id="8_logo_ball"]
 [ext_resource type="PackedScene" path="res://scenes/ui/bubble_pile.tscn" id="9_bubble_pile"]
 [ext_resource type="Material" uid="uid://n7mu45vc3qdl" path="res://scenes/ui/ball_mask.tres" id="10_ball_mask"]
+[ext_resource type="Texture2D" uid="uid://bewplbu8xbn0f" path="res://assets/icons/help.svg" id="help"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_poses.tscn" id="menu_poses"]
-[ext_resource type="AudioStream" path="res://assets/sounds/wall_slap.mp3" id="wall_slap"]
-[ext_resource type="Texture2D" path="res://assets/icons/help.svg" id="help"]
+[ext_resource type="AudioStream" uid="uid://d201l4rc1ums7" path="res://assets/sounds/wall_slap.mp3" id="wall_slap"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ekit"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n4uci"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_otr3d"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7suek"]
-bg_color = Color(0, 0, 0, 0.19607843)
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
-
 
 [node name="MainMenu" type="Control" unique_id=1350572383]
 layout_mode = 3
@@ -238,7 +230,7 @@ texture_normal = ExtResource("help")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="LogoWallImpact" type="AudioStreamPlayer" parent="."]
+[node name="LogoWallImpact" type="AudioStreamPlayer" parent="." unique_id=682493141]
 stream = ExtResource("wall_slap")
 volume_db = -7.0
 bus = &"SFX"

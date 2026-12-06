@@ -6,7 +6,7 @@ signal match_finished(winner: int)
 var save_data_path = "user://bubble_vs_trouble.json"
 
 var inventory = {
-	"devil_skins": [],
+	"devil_skins": ["classic"],
 	"ball_skins": [],
 	"current_devil_skin": null
 }

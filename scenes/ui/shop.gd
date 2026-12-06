@@ -21,7 +21,9 @@ func _ready() -> void:
 			var skin: Dictionary = Looks.CATALOG[Looks.category][id]
 			var card := _add_card(skin.name.to_upper(), skin.preview)
 			card.name = id
-			card.get_node("Column/Price").text = "INCLUDED" if id == "clown" else "%d RSD" % Looks.SKIN_PRICE_RSD
+			card.get_node("Column/Price").text = "INCLUDED" if id == "classic" else "%d RSD" % Looks.SKIN_PRICE_RSD
+			if id in GlobalGame.inventory.get("devil_skins"):
+				card.get_node("Column/Price").text = ""
 			card.get_node("Column/Action").pressed.connect(_on_action.bind(id))
 		_refresh_actions()
 	else:
